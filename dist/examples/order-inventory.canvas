@@ -1,0 +1,83 @@
+{
+  "nodes": [
+    {
+      "id": "51cd38b86e8411a9",
+      "type": "text",
+      "text": "## 可售\n\n还有 1 件可以下单。\n\n教学模型 · SHOP L07《下单与库存》",
+      "x": 0,
+      "y": 0,
+      "width": 250,
+      "height": 155,
+      "color": "4"
+    },
+    {
+      "id": "d2a740c60ecf9eb9",
+      "type": "text",
+      "text": "## 已预占\n\n暂时留给一笔待付款订单。",
+      "x": 380,
+      "y": 0,
+      "width": 250,
+      "height": 155,
+      "color": "3"
+    },
+    {
+      "id": "2b352a876cbaf3d0",
+      "type": "text",
+      "text": "## 已售待发\n\n已确认付款，商品仍在仓库。",
+      "x": 760,
+      "y": 0,
+      "width": 250,
+      "height": 155,
+      "color": "5"
+    },
+    {
+      "id": "09b866255cfdf910",
+      "type": "text",
+      "text": "## 已出库\n\n商品已发出。",
+      "x": 1140,
+      "y": 0,
+      "width": 250,
+      "height": 155,
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "b0b41278d7cb6c0a",
+      "fromNode": "51cd38b86e8411a9",
+      "fromSide": "right",
+      "toNode": "d2a740c60ecf9eb9",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "下单成功"
+    },
+    {
+      "id": "8636bb5e16747bb8",
+      "fromNode": "d2a740c60ecf9eb9",
+      "fromSide": "right",
+      "toNode": "2b352a876cbaf3d0",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "付款确认"
+    },
+    {
+      "id": "451d66ad25fee62d",
+      "fromNode": "d2a740c60ecf9eb9",
+      "fromSide": "top",
+      "toNode": "51cd38b86e8411a9",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "color": "2",
+      "label": "未付取消"
+    },
+    {
+      "id": "46712a790a689e71",
+      "fromNode": "2b352a876cbaf3d0",
+      "fromSide": "right",
+      "toNode": "09b866255cfdf910",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "发货"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="给留学生的 GitHub 学习 Skill 目录。查看课件翻译、课程笔记、主动复习、论文研究和数学建模的用法及安装教程。">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta property="og:title" content="留学工具箱 · GitHub 学习 Skill 目录">
+  <meta property="og:description" content="按你用的工具安装学习 Skill，查看课件、建模和论文检索案例。">
+  <meta property="og:type" content="website">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <title>留学工具箱 · GitHub 学习 Skill 目录</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="skill-data.js?v=8" defer></script>
+  <script src="install-guide.js?v=4" defer></script>
+  <script src="catalog.js?v=4" defer></script>
+<link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
+  <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
+  <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">跳到 Skill 目录</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <span>留学工具箱</span>
+      </a>
+      <nav aria-label="网站导航">
+        <a href="#catalog">Skill 目录</a>
+        <a href="#examples">案例</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> GitHub 学习工具目录</p>
+        <h1 id="hero-title">从读论文<br><em>到考前自测</em></h1>
+        <p class="hero-description">从翻译英文课件、整理笔记，到考前自测、论文检索和数学建模。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalog">浏览 Skills</a>
+          
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/library-desk.webp" width="1536" height="1024" alt="图书馆窗边的桌面上摆着论文、笔记本和耳机，一位学生在纸上做笔记。" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="directory" id="catalog" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="catalog-heading">
+          <div>
+            <h2 id="catalog-title">Skill 目录</h2>
+            <p>按任务筛选。「快速上手」提供安装步骤，「查看详情」展示用法和已有案例。</p>
+          </div>
+          <label class="search">
+            <svg aria-hidden="true" viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4 4"></path></svg>
+            <span class="sr-only">搜索技能</span>
+            <input type="search" id="search" placeholder="搜索双语课件、Obsidian、建模…" autocomplete="off">
+          </label>
+        </div>
+        <div class="filter-bar">
+          <div class="filters" aria-label="按用途筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="translate" aria-pressed="false">课件翻译</button>
+            <button type="button" data-filter="notes" aria-pressed="false">笔记整理</button>
+            <button type="button" data-filter="review" aria-pressed="false">主动复习</button>
+            <button type="button" data-filter="research" aria-pressed="false">论文研究</button>
+            <button type="button" data-filter="modeling" aria-pressed="false">数学建模</button>
+            <button type="button" data-filter="explore" aria-pressed="false">课外拓展</button>
+          </div>
+          <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="skill-grid" id="skill-grid"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>没找到匹配的 Skill</h3>
+          <p>试试更短的关键词，或查看全部分类。</p>
+          <button class="button button-plain" type="button" id="reset">清除筛选</button>
+        </div>
+        <noscript><p>启用 JavaScript 即可浏览目录。也可以直接打开各项目的 GitHub 页面。</p><ul><li><a href="https://github.com/zhy-ai0626/pdf_translate">课件翻译</a></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian 笔记与知识图</a></li><li><a href="https://github.com/gdellis/Agent-Skills">练习、闪卡和拓展书单</a></li></ul></noscript>
+      </div>
+    </section>
+
+    <section class="examples shell" id="examples" aria-labelledby="examples-title">
+      <div class="catalog-heading">
+        <div>
+          <h2 id="examples-title">学习笔记案例</h2>
+          <p>看一段自编笔记怎样变成 Obsidian 笔记、可编辑画布或 Anki 闪卡。每项都提供完整示例文件。</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card case-card theme-notes">
+          <h3>用 SQL 统计餐费</h3>
+          <p class="case-source">摘编自《DEV 开发入门》L05 数据库</p>
+          <dl class="case-details">
+            <div><dt>笔记摘编</dt><dd>支出表记录用户、类别和金额。要找餐费合计超过 400 元的用户，先筛吃饭记录，再按用户分组汇总。</dd></div>
+            <div><dt>产出预览</dt><dd>用 <code>[[#分组统计]]</code> 跳到完整查询。<code>WHERE</code> 筛行，<code>HAVING</code> 筛组，文末有一道折叠自测题。</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a class="card-detail" href="examples/sql-where-having.md" download>下载笔记 (.md)</a>
+            <a class="github-link" href="skill.html?skill=obsidian-markdown">查看 Skill</a>
+          </div>
+        </article>
+        <article class="skill-card case-card theme-notes">
+          <h3>一件库存怎么流转</h3>
+          <p class="case-source">摘编自《SHOP 从电商学开发》L07 下单与库存</p>
+          <dl class="case-details">
+            <div><dt>笔记摘编</dt><dd>下单成功先预占一件货，付款后转为已售待发，发货后出库。未付款就取消，预占库存回到可售。</dd></div>
+            <div><dt>产出预览</dt><dd>画布用四个节点连起可售、已预占、已售待发和已出库。未付取消的连线从已预占指回可售。</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a class="card-detail" href="examples/order-inventory.canvas" download>下载画布 (.canvas)</a>
+            <a class="github-link" href="skill.html?skill=json-canvas">查看 Skill</a>
+          </div>
+        </article>
+        <article class="skill-card case-card theme-review">
+          <h3>为什么耳机能降噪</h3>
+          <p class="case-source">摘编自《PHY 生活物理》L06 降噪耳机</p>
+          <dl class="case-details">
+            <div><dt>笔记摘编</dt><dd>同一点的同频正弦声波，等幅且相位差半圈时完全相消。时间误差占周期的比例越大，相位误差越大。</dd></div>
+            <div><dt>产出预览</dt><dd>问：1000 Hz 的声波延迟 0.25 毫秒，对应多大的相位误差？答：90°。CSV 共三张卡。</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a class="card-detail" href="examples/noise-cancelling-anki.csv" download>下载闪卡 (.csv)</a>
+            <a class="github-link" href="skill.html?skill=create-flash-cards">查看 Skill</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="install-entry" id="start" aria-labelledby="start-title">
+      <div class="shell install-entry-inner">
+        <div>
+          <h2 id="start-title">安装教程</h2>
+          <p>安装 Codex、Claude Code、DeepSeek Harness 或 WorkBuddy，再用 Obsidian 打开笔记和概念图。</p>
+        </div>
+        <a class="button button-plain" href="install.html">查看安装教程</a>
+      </div>
+    </section>
+
+    <section class="about-site" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <h2 id="about-title">关于本站</h2>
+        <p>留学工具箱收录 GitHub 上适合日常学习的 Skill，附用法、案例和安装步骤。详情页引用固定 commit，逐字核对引文，案例中的产出经实际运行核验。</p>
+        <p><a href="https://github.com/zhy-ai0626" target="_blank" rel="noopener noreferrer">作者的 GitHub 主页</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-brand" href="#top">留学工具箱</a>
+      <p>每项 Skill 均链接到 GitHub 原始目录。</p>
+      <a class="back-top" href="#top">回到顶部</a>
+    </div>
+  </footer>
+
+  <dialog class="skill-dialog" id="quick-dialog" aria-labelledby="quick-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="close-dialog" aria-label="关闭快速上手" autofocus>×</button></form>
+      <p class="detail-category">快速上手</p>
+      <h2 id="quick-title"></h2>
+      <p class="detail-id" id="quick-id"></p>
+      <div id="quick-install-guide"></div>
+      <div class="quick-platforms">
+        <details class="quick-platform" name="install-platform">
+          <summary>Windows 安装</summary>
+          <ol>
+            <li><a class="quick-archive">下载仓库 ZIP</a>并解压，在资源管理器中找到 <code class="quick-source-path"></code>。</li>
+            <li class="quick-plugin-install" hidden>
+            <li class="quick-manual-install">按你使用的助手安装整个文件夹。
+              <ul>
+                <li>Codex 放入 <code>%USERPROFILE%\.agents\skills\</code>。</li>
+                <li>Claude Code 放入 <code>%USERPROFILE%\.claude\skills\</code>。</li>
+                <li>DSH 放入当前项目根目录下的 <code>.dsh\skills\</code>。</li>
+                <li>WorkBuddy 先把单个 Skill 文件夹压缩为 ZIP，再到「技能」里上传。</li>
+              </ul>
+            </li>
+          </ol>
+        </details>
+        <details class="quick-platform" name="install-platform">
+          <summary>macOS 安装</summary>
+          <ol>
+            <li><a class="quick-archive">下载仓库 ZIP</a>并解压，在访达中找到 <code class="quick-source-path"></code>。按 <kbd>⌘⇧.</kbd> 可显示以点开头的文件夹。</li>
+            <li class="quick-plugin-install" hidden>
+            <li class="quick-manual-install">按你使用的助手安装整个文件夹。
+              <ul>
+                <li>Codex 放入 <code>~/.agents/skills/</code>。</li>
+                <li>Claude Code 放入 <code>~/.claude/skills/</code>。</li>
+                <li>DSH 放入当前项目根目录下的 <code>.dsh/skills/</code>。</li>
+                <li>WorkBuddy 先把单个 Skill 文件夹压缩为 ZIP，再到「技能」里上传。</li>
+              </ul>
+            </li>
+          </ol>
+        </details>
+      </div>
+      <p class="guide-links"><a id="quick-install-page">完整安装教程</a></p>
+    </div>
+  </dialog>
+
+  <template id="skill-card">
+    <article class="skill-card">
+      <div class="card-top"><span class="card-icon" aria-hidden="true"></span><span class="card-category"></span></div>
+      <h3 class="card-name"></h3>
+      <p class="card-id"></p>
+      <p class="card-description"></p>
+      <div class="card-actions">
+        <button type="button" class="card-detail card-quick" aria-haspopup="dialog">快速上手</button>
+        <a class="card-detail card-view">查看详情</a>
+        <a class="github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </article>
+  </template>
+
+</body>
+</html>
