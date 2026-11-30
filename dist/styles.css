@@ -53,6 +53,49 @@ nav a:hover, .back-top:hover { color: var(--wine); text-decoration: underline; t
 .hero-media::before { content: ""; position: absolute; z-index: -1; inset: 10px -10px -10px 10px; border: 1px solid #bd9d83; border-radius: 11px; }
 .hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 1.59; object-fit: cover; object-position: center 62%; border-radius: 10px; }
 
+.flow { padding-block: 12px clamp(38px, 5vw, 65px); scroll-margin-top: 12px; }
+.flow-steps {
+  --flow-gap: clamp(24px, 3vw, 38px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--flow-gap);
+  margin: 23px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-card.flow-step { position: relative; padding: clamp(12px, 1.4vw, 19px); }
+.flow-step:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: calc(100% + var(--flow-gap) / 2);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--wine);
+  font-size: 1.15rem;
+  line-height: 1;
+  content: "→" / "";
+}
+.flow-step h3 { margin: 0; font-size: 1.12rem; line-height: 1.4; }
+.flow-skill { margin: 4px 0 0; color: var(--wine); font-size: .81rem; line-height: 1.5; overflow-wrap: anywhere; }
+.flow-step code { font-family: var(--mono); }
+.flow-description { margin: 10px 0 12px; color: var(--muted); font-size: .9rem; }
+.flow-slide { display: block; width: 100%; height: auto; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.flow-preview {
+  margin: 0 0 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--desk);
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.flow-preview p { margin: 0; }
+.flow-preview p + p { margin-top: 5px; }
+.flow-flashcard dt { color: var(--ink); font-weight: 700; }
+.flow-flashcard dd { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.flow-step .card-actions { justify-content: flex-start; gap: 0 12px; padding-top: 5px; }
+
 .directory { background: var(--desk); border-block: 1px solid var(--line); padding: 54px 0 65px; scroll-margin-top: 12px; }
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 25px; }
 h2 { margin: 0; font-size: clamp(2rem, 3vw, 2.875rem); line-height: 1.25; font-weight: 800; letter-spacing: -.035em; }
@@ -227,6 +270,15 @@ body:has(.skill-dialog[open]) { overflow: hidden; }
   .skill-card { padding: 17px; }
 }
 
+@media (max-width: 760px) {
+  .flow-steps { --flow-gap: 31px; grid-template-columns: minmax(0, 1fr); }
+  .flow-step:not(:last-child)::after {
+    inset-inline-start: 50%;
+    top: calc(100% + var(--flow-gap) / 2);
+    content: "↓" / "";
+  }
+}
+
 @media (max-width: 740px) {
   .shell { width: calc(100% - 40px); }
   .header-inner { min-height: 65px; gap: 10px; }
@@ -258,6 +310,9 @@ body:has(.skill-dialog[open]) { overflow: hidden; }
 @media (max-width: 445px) {
   .shell { width: calc(100% - 32px); }
   nav { gap: 10px; }
+  .home-nav { flex-wrap: wrap; justify-content: flex-end; gap: 3px 10px; }
+  .home-nav a { white-space: nowrap; }
+  .header-inner:has(.home-nav) .brand { flex: none; }
   .filter-bar { align-items: flex-start; flex-direction: column; gap: 9px; }
   .filters { gap: 6px; }
   .filters button { min-height: 37px; padding-inline: 10px; }

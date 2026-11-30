@@ -13,29 +13,35 @@ function detailExternalLink(label, url) {
   return link;
 }
 
-const nextExampleSteps = {
-  "pptx-add-zh-translation": {
-    skillId: "ingest-lecture",
-    label: "把双语课件整理成 Obsidian 笔记",
-  },
-  "ingest-lecture": {
-    skillId: "create-flash-cards",
-    label: "把讲义笔记做成闪卡自测",
-  },
-};
+const exampleSteps = [
+  { id: "pptx-add-zh-translation", label: "把英文课件翻译成双语" },
+  { id: "ingest-lecture", label: "把双语课件整理成讲义" },
+  { id: "create-flash-cards", label: "把讲义笔记做成闪卡自测" },
+];
 
-function renderNextExampleStep(skill, example) {
-  const step = nextExampleSteps[skill.id];
-  if (!step) return;
-  const nextSkill = findSkill(step.skillId);
-  if (!nextSkill) return;
+function exampleStepNav(step, direction, className) {
+  const nav = detailElement("nav", undefined, className);
+  nav.setAttribute("aria-label", `学习流程${direction}`);
+  const link = detailElement("a", `${direction}：${step.label}`, "button button-plain");
+  link.href = `${skillDetailUrl(step)}#courseware`;
+  nav.append(link);
+  return nav;
+}
 
-  const nav = detailElement("nav", undefined, "example-next");
-  nav.setAttribute("aria-label", "学习流程下一步");
-  const link = detailElement("a", step.label, "button button-plain");
-  link.href = `${skillDetailUrl(nextSkill)}#courseware`;
-  nav.append(detailElement("p", "下一步"), link);
-  example.after(nav);
+function renderExampleSteps(skill, example) {
+  const index = exampleSteps.findIndex(({ id }) => id === skill.id);
+  if (index === -1) return;
+
+  const previous = exampleSteps[index - 1];
+  if (previous) example.before(exampleStepNav(previous, "上一步", "example-prev"));
+  example.before(detailElement("p", `学习流程 · 第 ${index + 1} 步 / 共 ${exampleSteps.length} 步`, "example-step"));
+
+  const next = exampleSteps[index + 1];
+  if (!next) return;
+  const nav = exampleStepNav(next, "下一步", "example-next");
+  const secondaryCase = example.querySelector(".pdf-case");
+  if (secondaryCase) secondaryCase.before(nav);
+  else example.after(nav);
 }
 
 function renderHighlights(skill) {
@@ -125,7 +131,7 @@ if (skill) {
     heading.textContent = example.dataset.exampleLabel ?? exampleHeadings[skill.category] ?? heading.textContent;
     const content = document.querySelector("#detail-example");
     content.replaceChildren(example.content.cloneNode(true));
-    renderNextExampleStep(skill, content);
+    renderExampleSteps(skill, content);
     exampleSection.hidden = false;
   }
   document.querySelector("#skill-content").hidden = false;

@@ -12,8 +12,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>留学工具箱 · GitHub 学习 Skill 目录</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="skill-data.js?v=12" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="skill-data.js?v=13" defer></script>
   <script src="catalog.js?v=6" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
@@ -27,7 +27,8 @@
         <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
         <span>留学工具箱</span>
       </a>
-      <nav aria-label="网站导航">
+      <nav class="home-nav" aria-label="网站导航">
+        <a href="#flow">学习流程</a>
         <a href="#catalog">Skill 目录</a>
         <a href="#examples">案例</a>
         
@@ -39,8 +40,8 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> GitHub 学习工具目录</p>
-        <h1 id="hero-title">从读论文<br><em>到考前自测</em></h1>
-        <p class="hero-description">从翻译英文课件、整理笔记，到考前自测、论文检索和数学建模。</p>
+        <h1 id="hero-title">从英文课件<br><em>到闪卡自测</em></h1>
+        <p class="hero-description">先把英文课件翻成同页双语版，再整理成讲义，最后用闪卡做自测。这里也有论文检索和数学建模工具。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#catalog">浏览 Skills</a>
           
@@ -48,6 +49,59 @@
       </div>
       <div class="hero-media">
         <img src="assets/library-desk.webp" width="1536" height="1024" alt="图书馆窗边的桌面上摆着论文、笔记本和耳机，一位学生在纸上做笔记。" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="flow" id="flow" aria-labelledby="flow-title">
+      <div class="shell">
+        <h2 id="flow-title">一份课件走完学习流程</h2>
+        <ol class="flow-steps" role="list">
+          <li class="skill-card flow-step">
+            <h3>英文原稿</h3>
+            <p class="flow-skill"><code>pptx-add-zh-translation</code> 的输入</p>
+            <p class="flow-description">从一份 4 页的英文网络课件开始，第 3 页讲 IPv4 子网掩码。</p>
+            <img class="flow-slide" src="assets/demo/demo-subnet-mask-en.webp" width="2000" height="1125" alt="英文课件第 3 页，介绍 IPv4 子网掩码及二进制算例" loading="lazy">
+            <div class="card-actions">
+              <a class="card-detail" href="examples/demo-network-slides-en.pdf" download>下载英文原稿（PDF）</a>
+            </div>
+          </li>
+          <li class="skill-card flow-step">
+            <h3>同页双语课件</h3>
+            <p class="flow-skill"><code>pptx-add-zh-translation</code></p>
+            <p class="flow-description">在原页保留英文和计算图，补上中文译文。</p>
+            <img class="flow-slide" src="assets/demo/demo-subnet-mask-zh.webp" width="2000" height="1125" alt="双语课件第 3 页，包含 IPv4 子网掩码的中英文说明" loading="lazy">
+            <div class="card-actions">
+              <a class="card-detail" href="skill.html?skill=pptx-add-zh-translation#courseware">查看翻译案例</a>
+              <a class="github-link" href="examples/demo-network-slides-bilingual.pdf" download>下载双语课件（PDF）</a>
+            </div>
+          </li>
+          <li class="skill-card flow-step">
+            <h3>讲透优先讲义</h3>
+            <p class="flow-skill"><code>ingest-lecture</code></p>
+            <p class="flow-description">沿用双语术语，按知识块讲清子网掩码的原理和计算过程。</p>
+            <blockquote class="flow-preview">
+              <p>在“24 个网络位（1）+ 8 个主机位（0）”条件下，求 <code>10.24.56.77</code> 在子网掩码 <code>255.255.255.0</code> 下的网络地址：</p>
+              <p>逐位按位与（AND）：前 24 位与 <code>1</code> 相与保留原值 <code>00001010.00011000.00111000</code>，后 8 位 <code>01001101</code> 与 <code>00000000</code> 相与全部清零为 <code>00000000</code>。</p>
+              <p>转回点分十进制：得到网络地址（按位与）<code>10.24.56.0</code>（p.3）。</p>
+            </blockquote>
+            <div class="card-actions">
+              <a class="card-detail" href="skill.html?skill=ingest-lecture#courseware">查看讲义案例</a>
+              <a class="github-link" href="examples/demo-network-lecture.md" download>下载讲义（.md）</a>
+            </div>
+          </li>
+          <li class="skill-card flow-step">
+            <h3>闪卡自测</h3>
+            <p class="flow-skill"><code>create-flash-cards</code></p>
+            <p class="flow-description">把讲义做成 Anki 闪卡，每张只问一个知识点。</p>
+            <dl class="flow-preview flow-flashcard">
+              <dt>如何根据 IPv4 地址和子网掩码计算出所属的网络地址？</dt>
+              <dd>将 32 位 IPv4 地址与子网掩码执行按位与（AND），清零主机位</dd>
+            </dl>
+            <div class="card-actions">
+              <a class="card-detail" href="skill.html?skill=create-flash-cards#courseware">查看闪卡案例</a>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 

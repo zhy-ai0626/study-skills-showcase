@@ -198,17 +198,213 @@ const skills = [
     },
   },
   {
+    id: "ingest-lecture",
+    category: "notes",
+    source: "courseNotes",
+    icon: "notebook",
+    name: "课程讲义整理",
+    description: "把 PPT 或 PDF 课件整理成按知识块组织的 Obsidian 笔记。",
+    use: "上完课后，想把英文课件整理成能看懂、带推导与原图的中文系统笔记。",
+    input: "课程 PPTX 或 PDF，可提供英文原稿或 pptx-add-zh-translation 产出的双语版。推荐双语版，方便沿用课件的术语译法。请注明课程代码、周次与讲次。",
+    output: "一份结构化的 L## 笔记，含知识结构图、公式代入、常见坑与重命名课件插图，并同步更新课程索引。",
+    prompt: "用 ingest-lecture 整理【双语课件文件名】，课程 NET101 第 1 周 L01。术语沿用课件里的中文译法，保留子网掩码计算图，更新课程索引。",
+    keywords: "lecture 讲义 课件 pptx pdf mineru 课程笔记 cst309",
+    highlights: {
+      tagline: "把课件转为讲透优先的知识块笔记，保留原图",
+      strengths: [
+        {
+          title: "按知识块重组课件",
+          detail: "按概念组织讲义，并补充直觉、推导、代入和常见错误。",
+          evidence: {
+            label: "SKILL.md · Role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#role",
+            quote: "目标：笔记能替代一次补课。"
+          }
+        },
+        {
+          title: "抽取文字并核对原图",
+          detail: "PDF 可用 MinerU 抽取底稿，再对照逐页渲染图补漏。",
+          evidence: {
+            label: "SKILL.md · Step 2: PDF/PPT 处理(MinerU 优先 + vision 兜底)",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-2-pdfppt-处理mineru-优先--vision-兜底",
+            quote: "供 vision 对照 MinerU 结果,补 MinerU 漏抽的内容"
+          }
+        },
+        {
+          title: "多维覆盖与讲解核查",
+          detail: "自动核查课件幻灯片覆盖率，并派只读 Agent 逐段核对原图纠正笔误。",
+          evidence: {
+            label: "SKILL.md · Step 5: 自检",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-5-自检",
+            quote: "对照该段 `_pages/` 里的 PNG 原图逐条核两类问题"
+          }
+        }
+      ],
+      compare: {
+        plain: [
+          "直接让 AI 总结 PPT 往往输出高度精炼但干瘪的摘要，缺失推导细节与计算实例。",
+          "容易丢失课件中的公式排版、关键图表和坐标标注，公式经常出现 OCR 识别错误。"
+        ],
+        skill: [
+          "以「替代补课」为目标，重构为带直觉、动机、数值代入和常见坑的完整知识块。",
+          "结合 MinerU 结构化提取与逐页高精截图比对，原图按编号规范重命名并嵌入。"
+        ]
+      },
+      fit: [
+        "手握整学期英文 PPT/PDF 课件，需要整理出期末能直接复习的中文讲义笔记",
+        "课件公式密集、图表多，需要保留高清图并补充推导过程的工科课程"
+      ],
+      unfit: [
+        "习题集或历年考卷的做题推导（请使用 ingest-tutorial）",
+        "学术论文整理（请使用 ingest-paper）"
+      ],
+      license: "仓库未声明",
+      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
+    }
+  },
+  {
+    id: "ingest-tutorial",
+    online: true,
+    category: "review",
+    source: "courseNotes",
+    icon: "pencil",
+    name: "习题与考卷解答",
+    description: "把习题集或往年考卷整理成固定教学版式解答，带原题图与验算。",
+    use: "做习题或刷往年卷时，希望看到规范的分步推导、核对官方答案并查漏补缺。",
+    input: "习题 PDF、Word（.doc/.docx）或图片，附课程代码与相关讲次。",
+    output: "一份 T## 笔记，含公式速查、原题截图、逐题推导、验算和知识盲区。",
+    prompt: "用 ingest-tutorial 解这份习题里的子网划分与分片题。每题附原题截图、分步计算和最后一步验算，折叠易错点。",
+    keywords: "tutorial 习题 考卷 题解 subnetting 子网划分 验算 cst309",
+    highlights: {
+      tagline: "解习题与考卷，按固定版式输出教学解答与验算",
+      strengths: [
+        {
+          title: "固定的逐题讲解顺序",
+          detail: "从中文翻译和原题图讲起，列出关键规则和已知条件，分步求解并验算。",
+          evidence: {
+            label: "SKILL.md · Role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
+            quote: "每题按固定版式:先中文翻译,再放原题截图"
+          }
+        },
+        {
+          title: "公式速查与知识盲区",
+          detail: "文首汇总公式与数据，文末标出可以回头复习的知识点。",
+          evidence: {
+            label: "SKILL.md · Role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
+            quote: "列知识盲区(用户该复习哪些)"
+          }
+        },
+        {
+          title: "严守学术诚信边界",
+          detail: "明确区分自测学习与计分作业，拒绝为计分作业提供代写解答。",
+          evidence: {
+            label: "SKILL.md · Ethical boundary",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#ethical-boundary",
+            quote: "如果用户说\"这是要交的成绩作业\",拒绝并改为:"
+          }
+        }
+      ],
+      compare: {
+        plain: [
+          "直接让 AI 解题往往只给出一个最终数字或跳步推导，没有对齐原题截图和已知条件。",
+          "解答中经常捏造未注明的物理常数或经验值，且容易直接代写应交的计分作业引发诚信风险。"
+        ],
+        skill: [
+          "严格执行标准教学版式：翻译、截原题图、列已知、分步推演并在末步严格验算。",
+          "自动对齐课程原理公式编号，列出知识盲区报告，并拒绝代做计分作业。"
+        ]
+      },
+      fit: [
+        "期末复习刷课后练习、往年考卷或 Tutorial 练习题单",
+        "需要清晰看懂每一步计算为什么这么列、常数从哪张附表查的学生"
+      ],
+      unfit: [
+        "代做需提交并计入平时成绩的正式课后作业（触发学术诚信拦截）",
+        "纯课件讲义整理（请使用 ingest-lecture）"
+      ],
+      license: "仓库未声明",
+      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
+    }
+  },
+  {
+    id: "distill-principles",
+    category: "notes",
+    source: "courseNotes",
+    icon: "network",
+    name: "课程第一原理蒸馏",
+    description: "把一门课的全部讲义蒸馏成第一原理、推导树与公式索引大纲。",
+    use: "结课或期末总复习时，想把几十个零散公式按公理与推导关系串成一张知识图谱。",
+    input: "课程全部 L## 笔记及相关 Tutorial，说明课程代码。",
+    output: "一份 _principles.md，含根本起点、推导树、双语符号表和带编号的公式索引。",
+    prompt: "用 distill-principles 把 CST309 计算机网络全部讲义读薄。提炼根本公理、绘制推导树，并生成带编号的公式索引总览。",
+    keywords: "principles 第一原理 推导树 公式索引 复习 读薄 cst309",
+    highlights: {
+      tagline: "把课程讲义浓缩为第一原理、推导树与公式索引",
+      strengths: [
+        {
+          title: "第一原理推导树",
+          detail: "提炼 3–5 条守恒或公理作为根本起点，按假设与化简组织成完整推导图谱。",
+          evidence: {
+            label: "SKILL.md · Step 3 · 构建推导树",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-3-构建推导树--线性化成-1--n",
+            quote: "把所有公式按\"原理 → 假设 → 派生\"组织成树"
+          }
+        },
+        {
+          title: "扫描讲义和习题公式",
+          detail: "用脚本提取各讲的公式块和习题速查表，再判断哪些公式应纳入总览。",
+          evidence: {
+            label: "SKILL.md · Step 1.5: 全 lecture 强制扫公式 — 关键步骤",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-15-全-lecture-强制扫公式--关键步骤",
+            quote: "跑脚本自动提取所有公式 + tutorial 速查表"
+          }
+        },
+        {
+          title: "校验公式编号与引用",
+          detail: "脚本检查编号连续性、跨节引用及篇幅。",
+          evidence: {
+            label: "SKILL.md · Step 6: 自检（跑脚本自动校验）",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-6-自检跑脚本自动校验",
+            quote: "跨节引用 `(X.Y)` 都对应已定义的公式"
+          }
+        }
+      ],
+      compare: {
+        plain: [
+          "直接让 AI 做全课程总结通常是把各章节目录和概念机械拼接，缺乏推导逻辑主线。",
+          "各讲次中相同的物理量符号前后冲突，公式只有孤立结论，考场上一旦忘记无法还原。"
+        ],
+        skill: [
+          "以公理和守恒为起点，通过清晰的假设展开推导链，建立整门课的双语统一符号表。",
+          "输出带连续编号的公式索引和推导树，严格控制在 200–400 行干货。"
+        ]
+      },
+      fit: [
+        "学完全学期课程，期末冲刺需要一份串联所有公式的极简「读薄」手册",
+        "需要厘清知识前置后置依赖、搭建宏观概念推导图谱的理工科学生"
+      ],
+      unfit: [
+        "刚学第 1 讲、缺乏全课程素材时的单节课笔记整理",
+        "需要详尽背景故事或大量例题推演的长篇教材"
+      ],
+      license: "仓库未声明",
+      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
+    }
+  },
+  {
     id: "obsidian-markdown",
     online: true,
     category: "notes",
     source: "obsidian",
     icon: "notebook",
     name: "Obsidian 课程笔记",
-    description: "把课堂笔记整理成带标签、双链和提示块的 Obsidian Markdown。",
-    use: "准备把课堂速记放进知识库，或想让旧笔记更容易查找和复习。",
+    description: "把自己的课堂速记、讲义摘录或已有的 .md 整理成带标签、双链和提示块的 Obsidian 笔记。",
+    use: "手头已有课堂速记、讲义摘录或旧笔记，想把它们放进知识库，方便查找和复习。",
     input: "课后笔记、讲义摘录或已有的 .md 文件。要链接现有页面时，附上相关页名。",
     output: "一份可编辑的 .md 文件，可在 Obsidian 中查看属性、内部链接、公式和提示块。",
-    prompt: "用 obsidian-markdown 把【课件文件名】整理成 .md。保留课堂 IP 地址与掩码，加上标签、章节双链和一道折叠自测题。",
+    prompt: "用 obsidian-markdown 整理【我的课堂速记、讲义摘录或 .md 文件】。保留我记下的例子，加上标签、章节双链和一道折叠自测题。",
     keywords: "lecture 课程 讲义 知识库 callout wikilink md 双链 sql 子网掩码",
     highlights: {
       tagline: "规范生成 Obsidian 双链、提示块与属性笔记",
@@ -257,7 +453,8 @@ const skills = [
       ],
       unfit: [
         "发布到不支持 Obsidian 特殊语法的静态博客（纯 CommonMark 环境）",
-        "简单的纯文本临时记事"
+        "简单的纯文本临时记事",
+        "要把整份课件整理成系统讲义（用「课程讲义整理」ingest-lecture）。"
       ],
       license: "MIT",
       author: "obsidianmd"
@@ -656,202 +853,6 @@ const skills = [
       license: "MIT",
       author: "zhy-ai0626"
     },
-  },
-  {
-    id: "ingest-lecture",
-    category: "notes",
-    source: "courseNotes",
-    icon: "notebook",
-    name: "课程讲义整理",
-    description: "把 PPT 或 PDF 课件整理成按知识块组织的 Obsidian 笔记。",
-    use: "上完课后，想把英文课件整理成能看懂、带推导与原图的中文系统笔记。",
-    input: "课程 PPTX 或 PDF 课件，说明课程代码、周次与讲次。",
-    output: "一份结构化的 L## 笔记，含知识结构图、公式代入、常见坑与重命名课件插图，并同步更新课程索引。",
-    prompt: "用 ingest-lecture 整理【课件文件名】。提取知识块并保留子网掩码计算图，更新课程索引。",
-    keywords: "lecture 讲义 课件 pptx pdf mineru 课程笔记 cst309",
-    highlights: {
-      tagline: "把课件转为讲透优先的知识块笔记，保留原图",
-      strengths: [
-        {
-          title: "按知识块重组课件",
-          detail: "按概念组织讲义，并补充直觉、推导、代入和常见错误。",
-          evidence: {
-            label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#role",
-            quote: "目标：笔记能替代一次补课。"
-          }
-        },
-        {
-          title: "抽取文字并核对原图",
-          detail: "PDF 可用 MinerU 抽取底稿，再对照逐页渲染图补漏。",
-          evidence: {
-            label: "SKILL.md · Step 2: PDF/PPT 处理(MinerU 优先 + vision 兜底)",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-2-pdfppt-处理mineru-优先--vision-兜底",
-            quote: "供 vision 对照 MinerU 结果,补 MinerU 漏抽的内容"
-          }
-        },
-        {
-          title: "多维覆盖与讲解核查",
-          detail: "自动核查课件幻灯片覆盖率，并派只读 Agent 逐段核对原图纠正笔误。",
-          evidence: {
-            label: "SKILL.md · Step 5: 自检",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-5-自检",
-            quote: "对照该段 `_pages/` 里的 PNG 原图逐条核两类问题"
-          }
-        }
-      ],
-      compare: {
-        plain: [
-          "直接让 AI 总结 PPT 往往输出高度精炼但干瘪的摘要，缺失推导细节与计算实例。",
-          "容易丢失课件中的公式排版、关键图表和坐标标注，公式经常出现 OCR 识别错误。"
-        ],
-        skill: [
-          "以「替代补课」为目标，重构为带直觉、动机、数值代入和常见坑的完整知识块。",
-          "结合 MinerU 结构化提取与逐页高精截图比对，原图按编号规范重命名并嵌入。"
-        ]
-      },
-      fit: [
-        "手握整学期英文 PPT/PDF 课件，需要整理出期末能直接复习的中文讲义笔记",
-        "课件公式密集、图表多，需要保留高清图并补充推导过程的工科课程"
-      ],
-      unfit: [
-        "习题集或历年考卷的做题推导（请使用 ingest-tutorial）",
-        "学术论文整理（请使用 ingest-paper）"
-      ],
-      license: "仓库未声明",
-      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
-    }
-  },
-  {
-    id: "ingest-tutorial",
-    online: true,
-    category: "review",
-    source: "courseNotes",
-    icon: "pencil",
-    name: "习题与考卷解答",
-    description: "把习题集或往年考卷整理成固定教学版式解答，带原题图与验算。",
-    use: "做习题或刷往年卷时，希望看到规范的分步推导、核对官方答案并查漏补缺。",
-    input: "习题 PDF、Word（.doc/.docx）或图片，附课程代码与相关讲次。",
-    output: "一份 T## 笔记，含公式速查、原题截图、逐题推导、验算和知识盲区。",
-    prompt: "用 ingest-tutorial 解这份习题里的子网划分与分片题。每题附原题截图、分步计算和最后一步验算，折叠易错点。",
-    keywords: "tutorial 习题 考卷 题解 subnetting 子网划分 验算 cst309",
-    highlights: {
-      tagline: "解习题与考卷，按固定版式输出教学解答与验算",
-      strengths: [
-        {
-          title: "固定的逐题讲解顺序",
-          detail: "从中文翻译和原题图讲起，列出关键规则和已知条件，分步求解并验算。",
-          evidence: {
-            label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
-            quote: "每题按固定版式:先中文翻译,再放原题截图"
-          }
-        },
-        {
-          title: "公式速查与知识盲区",
-          detail: "文首汇总公式与数据，文末标出可以回头复习的知识点。",
-          evidence: {
-            label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
-            quote: "列知识盲区(用户该复习哪些)"
-          }
-        },
-        {
-          title: "严守学术诚信边界",
-          detail: "明确区分自测学习与计分作业，拒绝为计分作业提供代写解答。",
-          evidence: {
-            label: "SKILL.md · Ethical boundary",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#ethical-boundary",
-            quote: "如果用户说\"这是要交的成绩作业\",拒绝并改为:"
-          }
-        }
-      ],
-      compare: {
-        plain: [
-          "直接让 AI 解题往往只给出一个最终数字或跳步推导，没有对齐原题截图和已知条件。",
-          "解答中经常捏造未注明的物理常数或经验值，且容易直接代写应交的计分作业引发诚信风险。"
-        ],
-        skill: [
-          "严格执行标准教学版式：翻译、截原题图、列已知、分步推演并在末步严格验算。",
-          "自动对齐课程原理公式编号，列出知识盲区报告，并拒绝代做计分作业。"
-        ]
-      },
-      fit: [
-        "期末复习刷课后练习、往年考卷或 Tutorial 练习题单",
-        "需要清晰看懂每一步计算为什么这么列、常数从哪张附表查的学生"
-      ],
-      unfit: [
-        "代做需提交并计入平时成绩的正式课后作业（触发学术诚信拦截）",
-        "纯课件讲义整理（请使用 ingest-lecture）"
-      ],
-      license: "仓库未声明",
-      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
-    }
-  },
-  {
-    id: "distill-principles",
-    category: "notes",
-    source: "courseNotes",
-    icon: "network",
-    name: "课程第一原理蒸馏",
-    description: "把一门课的全部讲义蒸馏成第一原理、推导树与公式索引大纲。",
-    use: "结课或期末总复习时，想把几十个零散公式按公理与推导关系串成一张知识图谱。",
-    input: "课程全部 L## 笔记及相关 Tutorial，说明课程代码。",
-    output: "一份 _principles.md，含根本起点、推导树、双语符号表和带编号的公式索引。",
-    prompt: "用 distill-principles 把 CST309 计算机网络全部讲义读薄。提炼根本公理、绘制推导树，并生成带编号的公式索引总览。",
-    keywords: "principles 第一原理 推导树 公式索引 复习 读薄 cst309",
-    highlights: {
-      tagline: "把课程讲义浓缩为第一原理、推导树与公式索引",
-      strengths: [
-        {
-          title: "第一原理推导树",
-          detail: "提炼 3–5 条守恒或公理作为根本起点，按假设与化简组织成完整推导图谱。",
-          evidence: {
-            label: "SKILL.md · Step 3 · 构建推导树",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-3-构建推导树--线性化成-1--n",
-            quote: "把所有公式按\"原理 → 假设 → 派生\"组织成树"
-          }
-        },
-        {
-          title: "扫描讲义和习题公式",
-          detail: "用脚本提取各讲的公式块和习题速查表，再判断哪些公式应纳入总览。",
-          evidence: {
-            label: "SKILL.md · Step 1.5: 全 lecture 强制扫公式 — 关键步骤",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-15-全-lecture-强制扫公式--关键步骤",
-            quote: "跑脚本自动提取所有公式 + tutorial 速查表"
-          }
-        },
-        {
-          title: "校验公式编号与引用",
-          detail: "脚本检查编号连续性、跨节引用及篇幅。",
-          evidence: {
-            label: "SKILL.md · Step 6: 自检（跑脚本自动校验）",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-6-自检跑脚本自动校验",
-            quote: "跨节引用 `(X.Y)` 都对应已定义的公式"
-          }
-        }
-      ],
-      compare: {
-        plain: [
-          "直接让 AI 做全课程总结通常是把各章节目录和概念机械拼接，缺乏推导逻辑主线。",
-          "各讲次中相同的物理量符号前后冲突，公式只有孤立结论，考场上一旦忘记无法还原。"
-        ],
-        skill: [
-          "以公理和守恒为起点，通过清晰的假设展开推导链，建立整门课的双语统一符号表。",
-          "输出带连续编号的公式索引和推导树，严格控制在 200–400 行干货。"
-        ]
-      },
-      fit: [
-        "学完全学期课程，期末冲刺需要一份串联所有公式的极简「读薄」手册",
-        "需要厘清知识前置后置依赖、搭建宏观概念推导图谱的理工科学生"
-      ],
-      unfit: [
-        "刚学第 1 讲、缺乏全课程素材时的单节课笔记整理",
-        "需要详尽背景故事或大量例题推演的长篇教材"
-      ],
-      license: "仓库未声明",
-      author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
-    }
   },
   {
     id: "paper-lookup",

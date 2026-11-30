@@ -44,8 +44,19 @@
 #detail-source-ref { font-family: var(--mono); }
 
 .detail-example { margin: 24px 0; padding: clamp(14px, 3vw, 21px); border: 1px solid var(--line); border-radius: 10px; background: #f7f3ea; }
+.example-prev { margin-top: 10px; }
+.example-step {
+  display: inline-block;
+  margin: 12px 0 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f2e0e3;
+  color: var(--wine);
+  font-size: .8rem;
+  font-weight: 700;
+}
 .example-next { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-.example-next p { margin: 0 0 6px; color: var(--muted); font-size: .875rem; }
+.example-prev a, .example-next a { text-align: center; }
 .example-label { margin: 0; font: 700 .875rem/1.4 var(--sans); letter-spacing: normal; color: var(--wine); }
 .example-title { margin: 4px 0 14px; font-size: 1.125rem; line-height: 1.4; font-weight: 730; }
 .example-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
@@ -82,8 +93,21 @@
 .example-download[download] { margin-top: 10px; }
 .example-downloads { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .example-download[download]:hover, .preview-toggle:hover, .canvas-zoom:hover { border-color: var(--wine); background: #f6edf0; }
-.pdf-case-jump { margin: -9px 0 6px; }
-.pdf-case { margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.term-alignment {
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.term-alignment h4 { margin: 0 0 6px; color: var(--ink); font-size: .95rem; }
+.term-alignment p { margin: 0 0 10px; color: var(--muted); font-size: .875rem; }
+.term-alignment .note-table { overflow-wrap: anywhere; }
+.pdf-case { margin-top: 18px; padding-inline: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--desk); scroll-margin-top: 16px; }
+.pdf-case > summary { min-height: 44px; padding-block: 10px; color: var(--wine); font-size: .9rem; font-weight: 700; cursor: pointer; }
+.pdf-case > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pdf-case[open] { padding-bottom: 13px; }
+.pdf-case[open] > summary { margin-bottom: 12px; border-bottom: 1px solid var(--line); }
 .pdf-case-intro { margin: 0 0 14px; color: var(--muted); }
 .pdf-case .prompt { margin: 13px 0 0; }
 .model-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .875rem; }
@@ -100,6 +124,7 @@
 .note-preview, .flashcard-deck, .quiz-list, .reading-stages, .canvas-preview { margin: 0; color: var(--ink); font-size: .925rem; }
 .note-preview { display: flow-root; }
 .example-panel .note-preview > * + * { margin-top: 10px; }
+.note-preview > hr { border: 0; border-top: 1px solid var(--line); }
 .note-preview :is(ul, ol) { margin-bottom: 0; padding-inline-start: 1.4em; }
 .note-preview li + li { margin-top: 5px; }
 .note-preview :is(.note-h1, .note-h2, .note-h3), .quiz-q, .stage-name { font-weight: 730; line-height: 1.45; }
