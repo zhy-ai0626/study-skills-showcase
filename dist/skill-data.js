@@ -94,7 +94,7 @@ const sources = {
   },
   courseNotes: {
     repo: "zhy-ai0626/class_obsidian",
-    projectUrl: "https://github.com/zhy-ai0626",
+    linkToRepository: true,
     ref: "f0955504fe8c5f49fad3c61e24f7c7d5d28a3252",
     folder: "plugins/claudesidian-notes/skills",
     pluginFolder: "plugins/claudesidian-notes/",
@@ -1062,11 +1062,10 @@ function skillFolder(skill) {
 }
 
 function githubUrl(skill, { pinned = false } = {}) {
-  const { repo, ref, projectUrl } = sources[skill.source];
-  if (!pinned && projectUrl) return projectUrl;
+  const { repo, ref, linkToRepository } = sources[skill.source];
   const folder = skillFolder(skill);
   const repository = `https://github.com/${repo}`;
-  if (!folder && !pinned) return repository;
+  if (!pinned && (linkToRepository || !folder)) return repository;
   return `${repository}/tree/${ref}${folder ? `/${folder}` : ""}`;
 }
 
