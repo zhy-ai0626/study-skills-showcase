@@ -95,7 +95,7 @@ const renderCanvasPreview = (() => {
     const height = bottom - top + 32;
     const svg = element("svg", {
       viewBox: `${left - 16} ${top - 16} ${width} ${height}`,
-      width: Math.min(1800, Math.ceil(width * .85)),
+      width: Math.ceil(width),
       role: "img",
       "aria-label": "画布预览",
     });
@@ -143,21 +143,28 @@ const renderCanvasPreview = (() => {
     const button = document.createElement("button");
     button.className = "canvas-zoom";
     button.type = "button";
-    button.textContent = "放大画布";
-    button.setAttribute("aria-pressed", "false");
     button.setAttribute("aria-controls", region.id);
     const hint = document.createElement("span");
-    hint.hidden = true;
-    hint.textContent = "滚动查看节点和连线";
+    hint.textContent = "滑动查看节点和连线";
     tools.append(button, hint);
     region.before(tools);
 
+    let preferReadableSize = true;
+    function update() {
+      const widerThanRegion = width > region.clientWidth;
+      const readableSize = widerThanRegion && preferReadableSize;
+      region.classList.toggle("is-zoomed", readableSize);
+      tools.hidden = !widerThanRegion;
+      button.textContent = readableSize ? "查看全图" : "放大画布";
+      hint.hidden = !readableSize;
+    }
+
     button.addEventListener("click", () => {
-      const zoomed = region.classList.toggle("is-zoomed");
-      button.setAttribute("aria-pressed", String(zoomed));
-      hint.hidden = !zoomed;
+      preferReadableSize = !preferReadableSize;
+      update();
     });
-    const observer = new ResizeObserver(() => { tools.hidden = width <= region.clientWidth; });
+    update();
+    const observer = new ResizeObserver(update);
     observer.observe(region);
   }
 

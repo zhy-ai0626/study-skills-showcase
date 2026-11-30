@@ -44,6 +44,8 @@
 #detail-source-ref { font-family: var(--mono); }
 
 .detail-example { margin: 24px 0; padding: clamp(14px, 3vw, 21px); border: 1px solid var(--line); border-radius: 10px; background: #f7f3ea; }
+.example-next { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.example-next p { margin: 0 0 6px; color: var(--muted); font-size: .875rem; }
 .example-label { margin: 0; font: 700 .875rem/1.4 var(--sans); letter-spacing: normal; color: var(--wine); }
 .example-title { margin: 4px 0 14px; font-size: 1.125rem; line-height: 1.4; font-weight: 730; }
 .example-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
@@ -172,7 +174,7 @@ summary.callout-title { padding-block: 4px; cursor: pointer; }
 .canvas-drawing:not(.is-zoomed) svg { width: 100%; }
 .canvas-drawing.is-zoomed { max-height: 350px; }
 .canvas-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 8px; color: var(--muted); font-size: .85rem; }
-.canvas-zoom[aria-pressed="true"] { border-color: var(--wine); background: var(--wine); color: var(--card); }
+.canvas-tools[hidden] { display: none; }
 .canvas-node { fill: var(--card); stroke: #bca99f; stroke-width: 2; }
 .canvas-group { fill: #f3eef6; stroke: #9b86ab; stroke-width: 2; stroke-dasharray: 8 5; }
 .canvas-edge { fill: none; stroke: #80636a; stroke-width: 2; }

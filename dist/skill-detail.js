@@ -13,6 +13,31 @@ function detailExternalLink(label, url) {
   return link;
 }
 
+const nextExampleSteps = {
+  "pptx-add-zh-translation": {
+    skillId: "ingest-lecture",
+    label: "把双语课件整理成 Obsidian 笔记",
+  },
+  "ingest-lecture": {
+    skillId: "create-flash-cards",
+    label: "把讲义笔记做成闪卡自测",
+  },
+};
+
+function renderNextExampleStep(skill, example) {
+  const step = nextExampleSteps[skill.id];
+  if (!step) return;
+  const nextSkill = findSkill(step.skillId);
+  if (!nextSkill) return;
+
+  const nav = detailElement("nav", undefined, "example-next");
+  nav.setAttribute("aria-label", "学习流程下一步");
+  const link = detailElement("a", step.label, "button button-plain");
+  link.href = `${skillDetailUrl(nextSkill)}#courseware`;
+  nav.append(detailElement("p", "下一步"), link);
+  example.after(nav);
+}
+
 function renderHighlights(skill) {
   const { strengths, compare, fit, unfit, license, author } = skill.highlights;
   const cards = document.querySelector("#detail-strength-cards");
@@ -93,14 +118,20 @@ if (skill) {
   }
   document.querySelector("#detail-github").href = githubUrl(skill);
   const example = document.getElementById(`example-${skill.id}`);
+  const exampleSection = document.querySelector("#courseware");
   if (example) {
     const exampleHeadings = { modeling: "自编建模案例", research: "实测检索案例" };
     const heading = document.querySelector("#detail-example-heading");
     heading.textContent = example.dataset.exampleLabel ?? exampleHeadings[skill.category] ?? heading.textContent;
-    document.querySelector("#detail-example").replaceChildren(example.content.cloneNode(true));
-    document.querySelector("#courseware").hidden = false;
+    const content = document.querySelector("#detail-example");
+    content.replaceChildren(example.content.cloneNode(true));
+    renderNextExampleStep(skill, content);
+    exampleSection.hidden = false;
   }
   document.querySelector("#skill-content").hidden = false;
+  if (example && location.hash === "#courseware") {
+    exampleSection.scrollIntoView({ behavior: "instant" });
+  }
 } else {
   document.querySelector("#missing-skill").hidden = false;
 }
