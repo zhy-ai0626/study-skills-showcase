@@ -16,6 +16,7 @@ const sources = {
     installCommands: [
       {
         label: "用 Git 下载",
+        agents: [],
         command: "git clone https://github.com/zhy-ai0626/pdf_translate.git",
         detail: "复制整个 pptx-add-zh-translation 文件夹。仓库推荐 Codex 和 DeepSeek Harness 放到 ~/.agents/skills/，Claude Code 放到 ~/.claude/skills/。WorkBuddy 也可在客户端上传单个 Skill 的 ZIP。",
       },
@@ -30,15 +31,18 @@ const sources = {
     installCommands: [
       {
         label: "Codex CLI",
+        agents: ["codex"],
         command: "codex plugin marketplace add obsidianmd/obsidian-skills",
         detail: "添加后，在 Codex 或 ChatGPT 桌面端的插件目录安装 Obsidian。",
       },
       {
         label: "Claude Code CLI",
+        agents: ["claude-code"],
         command: "claude plugin marketplace add obsidianmd/obsidian-skills\nclaude plugin install obsidian@obsidian-skills",
       },
       {
         label: "其他兼容 Agent",
+        agents: ["claude-code", "codex"],
         command: "npx skills add https://github.com/obsidianmd/obsidian-skills --skill {skill}",
         detail: "用 Node.js 22.20 或更新版本在终端运行，按提示选择目标 Agent。",
       },
@@ -52,6 +56,7 @@ const sources = {
     installCommands: [
       {
         label: "用 Skills CLI 安装",
+        agents: ["claude-code", "codex"],
         command: "npx skills add gdellis/Agent-Skills --skill {skill}",
         detail: "在当前项目的终端运行，再按提示选择 Agent。仓库说明要求 Node.js 22.20 或更新版本。",
       },
@@ -65,6 +70,7 @@ const sources = {
     installCommands: [
       {
         label: "用 Git 下载",
+        agents: [],
         command: "git clone https://github.com/zhy-ai0626/shumoskill.git cumcm-abc",
         detail: "把整个 cumcm-abc 文件夹放到你使用的 Agent 的技能目录。",
       },
@@ -79,6 +85,7 @@ const sources = {
     installCommands: [
       {
         label: "用 Git 下载",
+        agents: [],
         command: "git clone https://github.com/zhy-ai0626/meisai_skill.git mcm-icm",
         detail: "把整个 mcm-icm 文件夹放到你使用的 Agent 的技能目录。",
       },
@@ -94,6 +101,7 @@ const sources = {
     installCommands: [
       {
         label: "Claude Code CLI",
+        agents: ["claude-code"],
         command: "claude plugin marketplace add zhy-ai0626/class_obsidian\nclaude plugin install claudesidian-notes@class-obsidian --scope user",
         detail: "安装后重启 Claude Code，再从 Obsidian 知识库根目录启动。"
       }
@@ -108,11 +116,13 @@ const sources = {
     installCommands: [
       {
         label: "用 npx skills 安装",
+        agents: ["claude-code", "codex"],
         command: "npx skills add K-Dense-AI/scientific-agent-skills",
         detail: "按提示选择 {skill} 和要使用的 Agent。"
       },
       {
         label: "用 GitHub CLI 安装",
+        agents: ["claude-code", "codex"],
         command: "gh skill install K-Dense-AI/scientific-agent-skills {skill}",
         detail: "需要 GitHub CLI 2.90.0 或更新版本。"
       }
