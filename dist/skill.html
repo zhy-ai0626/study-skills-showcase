@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看学习 Skill 的优势、出处、使用方法和已有案例。">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta property="og:title" content="Skill 详情 · 留学工具箱">
+  <meta property="og:description" content="查看学习 Skill 的优势、出处、使用方法和已有案例。">
+  <meta property="og:type" content="website">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Skill 详情 · 留学工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="detail-examples.css?v=4">
+  <script src="skill-data.js?v=8" defer></script>
+  <script src="skill-detail.js?v=6" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到详情</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <span>留学工具箱</span>
+      </a>
+      <nav aria-label="网站导航">
+        <a href="./#catalog">返回 Skill 目录</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell detail-page" id="main">
+    <article id="skill-content" aria-labelledby="detail-title" hidden>
+      <header class="detail-header">
+        <p class="detail-category" id="detail-category"></p>
+        <h1 id="detail-title"></h1>
+        <p class="detail-id" id="detail-id"></p>
+        <p class="detail-description" id="detail-description"></p>
+        <div class="detail-actions">
+          <a class="button button-primary" id="detail-quick-start">快速上手</a>
+          
+          <a class="button button-plain" id="detail-github" target="_blank" rel="noopener noreferrer">查看 GitHub</a>
+        </div>
+      </header>
+      <section class="detail-section" id="detail-strengths" aria-labelledby="detail-strengths-heading" hidden>
+        <h2 id="detail-strengths-heading">优势与出处</h2>
+        <div class="strength-grid" id="detail-strength-cards"></div>
+      </section>
+      <section class="detail-section" id="detail-compare" aria-labelledby="detail-compare-heading" hidden>
+        <h2 id="detail-compare-heading">使用对照</h2>
+        <div class="detail-compare-grid" id="detail-compare-pairs"></div>
+      </section>
+      <section class="detail-example" id="courseware" aria-labelledby="detail-example-heading" hidden>
+        <h2 class="example-label" id="detail-example-heading">真实课件案例</h2>
+        <div id="detail-example"></div>
+      </section>
+      <section class="detail-usage" aria-labelledby="detail-usage-heading">
+        <h2 id="detail-usage-heading">用法</h2>
+        <dl class="details">
+          <div><dt>什么时候用</dt><dd id="detail-use"></dd></div>
+          <div><dt>你提供</dt><dd id="detail-input"></dd></div>
+          <div><dt>会得到</dt><dd id="detail-output"></dd></div>
+        </dl>
+        <div class="prompt">
+          <p>安装后的试用提问</p>
+          <blockquote id="detail-prompt"></blockquote>
+        </div>
+      </section>
+      <section class="detail-section" id="detail-fit" aria-labelledby="detail-fit-heading" hidden>
+        <h2 id="detail-fit-heading">适用范围</h2>
+        <div class="detail-fit-grid">
+          <div class="detail-fit-panel">
+            <h3>适合</h3>
+            <ul id="detail-fit-list"></ul>
+          </div>
+          <div class="detail-fit-panel">
+            <h3>不适合</h3>
+            <ul id="detail-unfit-list"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="detail-section" id="detail-source" aria-labelledby="detail-source-heading" hidden>
+        <h2 id="detail-source-heading">来源</h2>
+        <dl class="detail-source-list">
+          <div><dt>仓库</dt><dd id="detail-source-repo"></dd></div>
+          <div><dt>固定提交</dt><dd id="detail-source-ref"></dd></div>
+          <div><dt>许可证</dt><dd id="detail-source-license"></dd></div>
+          <div><dt>作者</dt><dd id="detail-source-author"></dd></div>
+        </dl>
+      </section>
+    </article>
+    <section id="missing-skill" class="empty" hidden>
+      <h1>找不到这项 Skill</h1>
+      <p>可以回到目录选择其他学习 Skill。</p>
+      <a class="button button-primary" href="./#catalog">返回 Skill 目录</a>
+    </section>
+    <noscript><p>启用 JavaScript 后即可查看 Skill 详情。</p></noscript>
+  </main>
+
+  <template id="example-pptx-add-zh-translation" data-example-label="示意课件案例"><h3 class="example-title">翻译「分组交换与电路交换」</h3>
+    <a class="example-download pdf-case-jump" href="#pdf-demo">跳到可下载的 PDF 案例</a>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>英文示意课件</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-switching-en.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-switching-en.webp" alt="放大英文示意课件，比较分组交换与电路交换" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+        </figure>
+        <a class="example-download" href="examples/demo-network-slides-en.pdf" download>下载英文原稿（PDF）</a>
+      </div>
+      <div class="example-panel example-output">
+        <h4>同页双语课件</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-switching-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-switching-zh.webp" alt="放大双语示意课件，比较分组交换与电路交换" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+        </figure>
+        <a class="example-download" href="examples/demo-network-slides-bilingual.pdf" download>下载双语成品（PDF）</a>
+      </div>
+    </div>
+    <div class="example-panel translation-example">
+      <h4>逐句翻译示例</h4>
+      <dl class="translation-pairs">
+        <div>
+          <dt lang="en">Packet Switching and Circuit Switching</dt>
+          <dd>分组交换与电路交换</dd>
+        </div>
+        <div>
+          <dt lang="en">Circuit switching reserves end-to-end path resources, including link bandwidth and router buffers, for the entire session.</dt>
+          <dd>电路交换在整个会话期间为端到端路径预留资源，包括链路带宽和路由器缓存。</dd>
+        </div>
+        <div>
+          <dt lang="en">Packet switching shares network links on demand without reserving capacity in advance for any flow.</dt>
+          <dd>分组交换按需共享网络链路，不为任何数据流提前预留容量。</dd>
+        </div>
+        <div>
+          <dt lang="en">When several packets arrive at a busy outgoing link, later packets queue in a buffer and wait for transmission.</dt>
+          <dd>当多个分组到达繁忙的输出链路时，后到的分组必须在缓存队列中排队等候发送。</dd>
+        </div>
+      </dl>
+    </div>
+    <section class="pdf-case" id="pdf-demo" aria-labelledby="pdf-demo-title">
+      <h3 class="example-title" id="pdf-demo-title">用「传输时延」课件复跑 PDF 翻译</h3>
+      <p class="pdf-case-intro">这是一页自编英文课件。打开双语版，看看表头和图中单位怎样补上中文，以及原来的公式和编号在哪里。</p>
+      <div class="example-panels">
+        <div class="example-panel">
+          <h4>英文 PDF 原稿</h4>
+          <figure class="courseware-page">
+            <a href="assets/pdf-examples/transmission-delay-en.webp" target="_blank" rel="noopener noreferrer"><img src="assets/pdf-examples/transmission-delay-en.webp" width="1223" height="757" alt="放大英文原稿，显示传输时延的定义、公式、表格和柱状图" loading="lazy"></a>
+          </figure>
+          <a class="example-download" href="examples/transmission-delay-en.pdf" download>下载英文原稿（PDF）</a>
+        </div>
+        <div class="example-panel example-output">
+          <h4>同页双语 PDF 成品</h4>
+          <figure class="courseware-page">
+            <a href="assets/pdf-examples/transmission-delay-bilingual.webp" target="_blank" rel="noopener noreferrer"><img src="assets/pdf-examples/transmission-delay-bilingual.webp" width="1223" height="757" alt="放大双语成品，中文紧跟英文，图表数据与公式编号保留" loading="lazy"></a>
+          </figure>
+          <a class="example-download" href="examples/transmission-delay-bilingual.pdf" download>下载双语成品（PDF）</a>
+        </div>
+      </div>
+      <div class="prompt pdf-case-prompt">
+        <p>附上英文 PDF 并发送这段提示</p>
+        <blockquote>用 pptx-add-zh-translation 给这页英文 PDF 补简体中文。逐条翻译正文、表头、图注和坐标说明，保留原文、图表数据和公式编号。另存为同页双语 PDF，并渲染检查。</blockquote>
+      </div>
+    </section>
+  </template>
+
+  <template id="example-obsidian-markdown">
+    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  </template>
+
+  <template id="example-json-canvas">
+    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  </template>
+
+  <template id="example-create-flash-cards">
+    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  </template>
+
+  <template id="example-create-quiz" data-example-label="示意课件案例"><h3 class="example-title">用课件里的地址自测 CIDR</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-cidr-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-cidr-zh.webp" alt="放大双语示意课件，以 10.24.56.77/24 说明 CIDR 记法" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+        </figure>
+        <p class="example-note">右侧笔记由真实课程课件生成，这里换成同主题示意页。</p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>学习目标与自测</h4>
+        <p>把 IPv4 前缀长度换算成点分十进制掩码，并求出网络地址。</p>
+        <p>课件里的 <code>10.24.56.77/24</code>，对应的掩码和网络地址分别是什么？</p>
+        <details class="example-reveal"><summary>展开参考答案</summary><p>掩码是 <code>255.255.255.0</code>。前 24 位保留，后 8 位置 0，得到网络地址 <code>10.24.56.0</code>。</p></details>
+      </div>
+    </div>
+  </template>
+
+  <template id="example-create-reading-plan" data-example-label="示意课件案例"><h3 class="example-title">从课件的 CIDR 记法读到路由汇总</h3>
+    <div class="example-panels example-panels-reading">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-cidr-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-cidr-zh.webp" alt="放大双语示意课件，CIDR 斜线后面的数字表示网络前缀位数" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+        </figure>
+        <p class="example-note">右侧笔记由真实课程课件生成，这里换成同主题示意页。</p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>三阶段阅读路线</h4>
+        <ol class="example-reading">
+          <li><strong>核心</strong>　先弄懂 IPv4 前缀与子网。<a href="https://gaia.cs.umass.edu/kurose_ross/videos/4/" target="_blank" rel="noopener noreferrer">Kurose 与 Ross：网络层第 4 章</a></li>
+          <li><strong>延伸</strong>　用前缀记法解释路由如何汇总。<a href="https://www.rfc-editor.org/rfc/rfc4632.html#section-4" target="_blank" rel="noopener noreferrer">RFC 4632 §4：地址分配与路由聚合</a></li>
+          <li><strong>探索</strong>　当目标地址匹配多条路由，理解路由器怎么选。<a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3" target="_blank" rel="noopener noreferrer">RFC 1812 §5.2.4.3：下一跳选择</a></li>
+        </ol>
+      </div>
+    </div>
+  </template>
+  <template id="example-cumcm-abc">
+    <h3 class="example-title">给三栋宿舍选一个饮水点</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>题目与输入</h4>
+        <p>三栋宿舍分别有 80、50、20 位参与者。只能在 A、B 中选一个点，假设每人去一次。</p>
+        <table class="model-table" aria-label="每栋宿舍到候选点的单程时间">
+          <thead><tr><th scope="col">候选点</th><th scope="col">宿舍 1</th><th scope="col">宿舍 2</th><th scope="col">宿舍 3</th></tr></thead>
+          <tbody><tr><th scope="row">A</th><td>2 分钟</td><td>6 分钟</td><td>8 分钟</td></tr><tr><th scope="row">B</th><td>5 分钟</td><td>3 分钟</td><td>4 分钟</td></tr></tbody>
+        </table>
+      </div>
+      <div class="example-panel example-output">
+        <h4>写出模型与检验</h4>
+        <p>把每栋宿舍的人数乘以到候选点的时间，再相加。目标是让所有人的步行时间总和最小。</p>
+        <details class="example-reveal"><summary>宿舍 3 多来 10 人，选址会变吗？</summary><p>会。原来 A 是 620 人·分钟，B 是 630。多 10 人后，A 增至 700，B 增至 670，改选 B。</p></details>
+      </div>
+    </div>
+  </template>
+
+  <template id="example-mcm-icm">
+    <h3 class="example-title">把共享单车补车结果写进美赛摘要和备忘录</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>自编练习与数据</h4>
+        <p>假设题目要求写英文摘要，并给校园交通组提交一份备忘录。在同一天的模拟需求和相同预算下，定时补车遇到缺车 20 次，按预测调度遇到缺车 12 次。</p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>从数值结果到交付材料</h4>
+        <p>摘要说明比较条件、模型和结果。备忘录给交通组写明建议、理由和试点怎么做。</p>
+        <details class="example-reveal"><summary>可以怎么写结果和建议？</summary><p lang="en">Under equal budgets, demand-based redistribution reduced stockouts by 40%, from 20 to 12, in a one-day simulation.</p><p>给交通组的建议可以写成先选少量站点试点，记录多天缺车次数，再判断是否扩大范围。</p></details>
+      </div>
+    </div>
+  </template>
+
+  <template id="example-ingest-lecture">
+    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  </template>
+
+  <template id="example-ingest-tutorial">
+    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  </template>
+
+  <template id="example-distill-principles">
+    <h3 class="example-title">将 9 讲网络笔记蒸馏为第一原理与推导树</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>输入讲次清单（L00–L04C 共 9 讲）</h4>
+        <ol class="example-states" aria-label="输入讲次清单">
+          <li>L00 课程说明与学习路线</li>
+          <li>L01 网络入门（第一部分）</li>
+          <li>L01B 网络入门（第二部分）</li>
+          <li>L02 物理层与信道极限</li>
+          <li>L03 链路层（上）与介质访问</li>
+          <li>L03B 链路层（下）无线局域网</li>
+          <li>L04 网络层（上）IP 地址与子网</li>
+          <li>L04B 网络层（下）IP 与 ICMP</li>
+          <li>L04C 网络层（第三部分）路由</li>
+        </ol>
+        <p>计算机网络体系建立在物理信号限制、统计复用分组交换、分层抽象以及层次化拓扑四个根本公理之上。</p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>第一原理与推导节选</h4>
+        <p><strong>根本公理（分组交换模型）</strong>：网络核心采用分组交换（Packet Switching），报文被切分为长度为 L 的分组独立转发，无须端到端独占物理电路。每个分组推入速率为 R 的物理链路所需耗时定义为传输时延：d<sub>trans</sub> = L / R；介质传播时延定义为 d<sub>prop</sub> = d / s。</p>
+        <p><strong>端到端多跳时延流水线推导</strong>：<br>
+        1. 分组在每一段链路 i 均需完整推入链路，耗费传输时延 L/R<sub>i</sub>。<br>
+        2. 分组在每段链路 i 介质中飞行，耗费传播时延 d<sub>i</sub>/s<sub>i</sub>。<br>
+        3. 沿途 Q-1 台交换机各产生处理时延 d<sub>proc, j</sub>。<br>
+        4. 忽略排队时延，多跳累加即得端到端时延：</p>
+        <p><code>d<sub>end-end</sub> = Σ<sub>i=1..Q</sub> L/R<sub>i</sub> + Σ<sub>i=1..Q</sub> d<sub>i</sub>/s<sub>i</sub> + Σ<sub>j=1..Q−1</sub> d<sub>proc, j</sub></code></p>
+        <details class="example-reveal"><summary>查看常见错警示</summary><p>存储转发网络中前一跳必须发完全部比特后一跳才能转发，因此多跳传输时延是串行累加而非仅取最大值。</p></details>
+      </div>
+    </div>
+    <a class="example-download" href="examples/cst309-principles.md" download>下载课程原理总览（.md）</a>
+  </template>
+
+  <template id="example-paper-lookup">
+    <h3 class="example-title">按 DOI 查 Jacobson 的 1988 年拥塞控制论文</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>实际查询</h4>
+        <p>通过 OpenAlex 按 DOI 查询开放获取和引用数，并用 Crossref 核对会议版的题名、作者和页码。</p>
+        <p><code>GET https://api.openalex.org/works/https://doi.org/10.1145/52324.52356</code></p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>会议论文记录</h4>
+        <p><strong>题名</strong>　Congestion avoidance and control<br><strong>作者</strong>　Van L. Jacobson（OpenAlex）<br><strong>出处</strong>　SIGCOMM ’88，314–329 页<br><strong>DOI</strong>　<code>10.1145/52324.52356</code></p>
+        <details class="example-reveal">
+          <summary>查看开放获取与引用数</summary>
+          <p><strong>引用数</strong>　3,516 次（OpenAlex，2026-11-30 查询）</p>
+          <p>OpenAlex 标记为 bronze，并记录了 <a href="https://dl.acm.org/doi/pdf/10.1145/52324.52356" target="_blank" rel="noopener noreferrer">ACM Digital Library PDF</a> 链接。</p>
+        </details>
+      </div>
+    </div>
+    <a class="example-download" href="examples/jacobson-1988-lookup.json" download>下载检索记录（.json）</a>
+  </template>
+
+  <template id="example-literature-review">
+    <h3 class="example-title">TCP 拥塞控制小型文献梳理</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>Crossref 检索</h4>
+        <p><code>query.bibliographic=TCP congestion control</code></p>
+        <p>发表日期范围为 1988–2016 年。2026-11-30 查询返回 1,217,025 条匹配记录，本次请求读取首页 5 条。</p>
+        <p><a href="https://api.crossref.org/works?query.bibliographic=TCP%20congestion%20control&amp;filter=from-pub-date%3A1988-01-01%2Cuntil-pub-date%3A2016-12-31&amp;rows=5" target="_blank" rel="noopener noreferrer">打开同一条 Crossref 查询</a></p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>人工选定的 5 篇里程碑</h4>
+        <p>按主题人工选定 5 篇文献，并逐篇通过 Crossref 核对 DOI、题名、年份和出处。对照各机制使用的拥塞信号。</p>
+        <details class="example-reveal">
+          <summary>查看所选文献</summary>
+          <ul>
+            <li><a href="https://doi.org/10.1145/52324.52356" target="_blank" rel="noopener noreferrer">Jacobson（1988）</a> · 慢启动与拥塞避免</li>
+            <li><a href="https://doi.org/10.1109/90.251892" target="_blank" rel="noopener noreferrer">Floyd 与 Jacobson（1993）</a> · RED</li>
+            <li><a href="https://doi.org/10.1109/49.464716" target="_blank" rel="noopener noreferrer">Brakmo 与 Peterson（1995）</a> · Vegas</li>
+            <li><a href="https://doi.org/10.1145/1400097.1400105" target="_blank" rel="noopener noreferrer">Ha 等（2008）</a> · CUBIC</li>
+            <li><a href="https://doi.org/10.1145/3012426.3022184" target="_blank" rel="noopener noreferrer">Cardwell 等（2016）</a> · BBR</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <a class="example-download" href="examples/tcp-congestion-control-review.md" download>下载文献梳理与出处（.md）</a>
+  </template>
+
+  <template id="example-citation-management">
+    <h3 class="example-title">把 SIGCOMM ’88 的 DOI 转成 BibTeX</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>输入 DOI</h4>
+        <p><code>10.1145/52324.52356</code></p>
+        <p>用 Crossref 的 BibTeX 导出核对会议论文类型、作者、会议论文集、出版年月和页码。</p>
+        <details class="example-reveal">
+          <summary>查看字段核验</summary>
+          <p>Crossref 将该 DOI 登记为 SIGCOMM ’88 会议论文，页码 314–329。另有同题期刊版，DOI 为 <code>10.1145/52325.52356</code>。</p>
+        </details>
+      </div>
+      <div class="example-panel example-output">
+        <h4>导出的 BibTeX</h4>
+        <pre class="example-code"><code>@inproceedings{Jacobson1988congestion,
+      author    = {Jacobson, V.},
+      title     = {Congestion avoidance and control},
+      booktitle = {Symposium proceedings on Communications architectures and protocols},
+      year      = {1988},
+      month     = aug,
+      pages     = {314--329},
+      publisher = {ACM},
+      series    = {SIGCOMM88},
+      doi       = {10.1145/52324.52356},
+      url       = {https://doi.org/10.1145/52324.52356}
+    }</code></pre>
+      </div>
+    </div>
+    <a class="example-download" href="examples/jacobson-1988.bib" download>下载 BibTeX 文件（.bib）</a>
+  </template>
+</body>
+</html>

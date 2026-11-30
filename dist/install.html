@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 Windows 和 macOS 上安装 AI 助手与 Obsidian，导入学习 Skill，打开示例笔记和画布。">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta property="og:title" content="Agent 与 Obsidian 安装教程 · 留学工具箱">
+  <meta property="og:description" content="在 Windows 和 macOS 上安装 AI 助手与 Obsidian，导入学习 Skill，打开示例笔记和画布。">
+  <meta property="og:type" content="website">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Agent 与 Obsidian 安装教程 · 留学工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="skill-data.js?v=8" defer></script>
+  <script src="install-guide.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#install-title">跳到安装教程</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <span>留学工具箱</span>
+      </a>
+      <nav aria-label="网站导航"><a href="./#catalog">返回 Skill 目录</a></nav>
+    </div>
+  </header>
+
+  <main class="quick-start shell" aria-labelledby="install-title">
+    <div class="install-heading">
+      <h1 id="install-title">Agent 与 Obsidian 安装教程</h1>
+      <p>想用 AI 整理课件，选一个 Agent 安装，再添加需要的 Skill。想打开课程笔记或概念图，可以直接跳到 Obsidian。</p>
+      <nav class="install-nav" aria-label="跳到对应教程">
+        <a href="#skill-install">学习 Skill</a>
+        <a href="#codex">Codex</a>
+        <a href="#claude-code">Claude Code</a>
+        
+        <a href="#workbuddy">WorkBuddy</a>
+        <a href="#obsidian">Obsidian</a>
+      </nav>
+    </div>
+
+    <section class="install-section" id="skill-install" aria-labelledby="skill-install-title">
+      <h2 id="skill-install-title">安装学习 Skill</h2>
+      <div class="platform-guide skill-install-panel" hidden>
+        <label for="install-skill-select">选择要安装的 Skill</label>
+        <select id="install-skill-select"></select>
+        <div id="install-page-guide"></div>
+      </div>
+      <noscript><p>可以直接<a href="#skill-zips">下载 Skill 仓库 ZIP</a>，然后按下方的 Agent 指南安装。</p></noscript>
+    </section>
+
+    <section class="install-section" aria-labelledby="agents-title">
+      <h2 id="agents-title">安装 Agent</h2>
+      <div class="platform-grid">
+        <article class="platform-guide" id="codex">
+          <h3>Codex</h3>
+          <h4>下载安装与首次启动</h4>
+          <ol>
+            <li>从 OpenAI 官方页面下载 ChatGPT 桌面端。<a href="https://learn.chatgpt.com/docs/windows/windows-app#download-the-chatgpt-desktop-app" target="_blank" rel="noopener noreferrer">Windows</a> 版跟随安装程序完成安装。<a href="https://learn.chatgpt.com/docs/app#install-the-chatgpt-desktop-app" target="_blank" rel="noopener noreferrer">Apple 芯片 Mac</a> 打开安装包，把 ChatGPT 拖到「应用程序」。</li>
+            <li>打开应用，用 ChatGPT 账号登录。在左上角的 ChatGPT 下拉菜单切换到 Codex，再打开存放课件的文件夹。</li>
+            <li>新建对话，发送「列出这个文件夹里的课件」试一下。</li>
+          </ol>
+          <h4>安装学习 Skill</h4>
+          <p>把 Skill 详情里的「一句话安装」提示发给 Codex，可用 <code>$skill-installer</code> 协助安装。手动安装时，把完整 Skill 文件夹放进项目的 <code>.agents/skills/</code>。在输入框键入 <code>$</code>，选中技能（例如 <code>$create-flash-cards</code>），附上课件后发送任务。</p>
+          <div class="install-links">
+            <a href="https://learn.chatgpt.com/docs/quickstart?setup=app" target="_blank" rel="noopener noreferrer">官方入门指南</a>
+            <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">官方 Skill 文档</a>
+          </div>
+        </article>
+
+        <article class="platform-guide" id="claude-code">
+          <h3>Claude Code</h3>
+          <h4>在终端安装与首次启动</h4>
+          <ol>
+            <li>打开终端，运行与你系统对应的一条官方安装命令。
+              <div class="install-commands">
+                <div><span>Windows · PowerShell</span><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+                <div><span>macOS · 终端</span><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+              </div>
+            </li>
+            <li>重开终端，运行 <code>claude --version</code>。看到版本号后，用 <code>cd</code> 进入课件所在的文件夹，再运行 <code>claude</code>。</li>
+            <li>首次启动时按提示在浏览器登录。个人用户可使用支持 Claude Code 的 Claude 订阅或 Claude Console 账号。回到终端后输入 <code>/help</code> 查看可用命令。</li>
+          </ol>
+          <h4>安装学习 Skill</h4>
+          <p>把完整 Skill 文件夹放入当前项目的 <code>.claude/skills/</code>，或放进个人目录中的 <code>.claude/skills/</code> 供所有项目使用。在对话中用 <code>/</code> 菜单选中技能，例如 <code>/create-flash-cards</code>，再给出文件名和任务。</p>
+          <div class="install-links">
+            <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener noreferrer">官方安装指南</a>
+            <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">官方 Skill 文档</a>
+          </div>
+        </article>
+
+        
+
+        <article class="platform-guide" id="workbuddy">
+          <h3>WorkBuddy</h3>
+          <h4>下载安装与首次启动</h4>
+          <ol>
+            <li>在 <a href="https://www.workbuddy.cn/" target="_blank" rel="noopener noreferrer">WorkBuddy 官网</a> 点「立即下载」。Windows 双击安装包并跟随向导。macOS 按芯片选 Apple（ARM64）或 Intel（X64），打开 <code>.dmg</code>，把应用拖到「应用程序」。</li>
+            <li>打开客户端，点「登录」，按浏览器页面提示完成登录，再返回客户端。</li>
+            <li>新建任务，添加一份练习课件，请 WorkBuddy 概括其中一页。</li>
+          </ol>
+          <h4>安装学习 Skill</h4>
+          <p>把单个 Skill 的完整文件夹压成 ZIP，或让助手按「一句话安装」提示准备导入包。在「技能」里点「添加技能」再选「上传技能」，导入 ZIP。新建任务，选中已安装的技能并附上课件。</p>
+          <div class="install-links">
+            <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-Win-Guide" target="_blank" rel="noopener noreferrer">Windows 官方指南</a>
+            <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-Mac-Guide" target="_blank" rel="noopener noreferrer">macOS 官方指南</a>
+            <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market" target="_blank" rel="noopener noreferrer">官方 Skill 文档</a>
+          </div>
+        </article>
+      </div>
+      <p class="platform-note">选好 Agent 后，回到<a href="#skill-install">学习 Skill 安装区</a>查看完整提示、上游安装命令和仓库 ZIP。</p>
+    </section>
+
+    <section class="install-section" id="obsidian" aria-labelledby="obsidian-title">
+      <h2 id="obsidian-title">安装 Obsidian</h2>
+      <div class="platform-guide obsidian-guide">
+        <div class="platform-grid">
+          <div>
+            <h3>下载安装与创建笔记库</h3>
+            <ol>
+              <li>到 <a href="https://obsidian.md/zh/download" target="_blank" rel="noopener noreferrer">Obsidian 官网</a> 选对应系统。Windows 双击安装包并按提示完成。macOS 打开安装包，把 Obsidian 拖到「应用程序」。</li>
+              <li>首次打开时，在「新建仓库」（Create new vault）旁点「创建」，取名「课程笔记」并选一个存放位置。Vault 就是你电脑上存放笔记的文件夹。</li>
+              <li>如果电脑上已经有一份笔记目录，选「打开本地仓库」（Open folder as vault），指向那个文件夹。</li>
+            </ol>
+          </div>
+          <div>
+            <h3>打开一份示例</h3>
+            <ol>
+              <li>下载<a href="examples/sql-where-having.md" download>课程笔记（.md）</a>和<a href="examples/order-inventory.canvas" download>概念图画布（.canvas）</a>，用文件资源管理器或 Finder 把它们复制进刚才选的笔记文件夹。</li>
+              <li>在 Obsidian 左侧文件列表点开笔记，再打开画布，试着拖动一个节点。如果画布打不开，到「设置 → 核心插件」检查「白板」（Canvas）是否已启用。</li>
+              <li>用 Agent 生成新笔记或概念图后，把它输出的 <code>.md</code> 或 <code>.canvas</code> 也保存到这个文件夹。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="install-links">
+          <a href="https://obsidian.md/zh/help/install" target="_blank" rel="noopener noreferrer">官方安装指南</a>
+          <a href="https://obsidian.md/zh/help/vault" target="_blank" rel="noopener noreferrer">官方笔记库指南</a>
+          <a href="https://obsidian.md/zh/help/plugins/canvas" target="_blank" rel="noopener noreferrer">官方画布指南</a>
+        </div>
+      </div>
+    </section>
+
+    <details class="install-archives" id="skill-zips">
+      <summary>下载手动安装用的仓库 ZIP</summary>
+      <p>解压后进入对应目录，找到你选的 Skill 文件夹。移动或打包整个文件夹，保留 <code>SKILL.md</code> 和随附文件。</p>
+      <ul>
+        <li><a href="https://github.com/zhy-ai0626/pdf_translate/archive/7e275dc5073590e6c7db413ac999f5e74a0dced1.zip">课件同页双语翻译 ZIP</a><code>pptx-add-zh-translation/</code></li>
+        <li><a href="https://github.com/obsidianmd/obsidian-skills/archive/9c9560a870fd490b0e1a847f2c8401a50e2d931d.zip">Obsidian 笔记与概念图 ZIP</a><code>plugins/obsidian/skills/</code></li>
+        <li><a href="https://github.com/gdellis/Agent-Skills/archive/70ee68a1eff4b7942da1b6f4ef320eb1a7ec9b09.zip">闪卡、自测与阅读路线 ZIP</a><code>skills/learning/</code></li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>

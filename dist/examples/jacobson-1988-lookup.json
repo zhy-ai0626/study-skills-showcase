@@ -1,0 +1,57 @@
+{
+  "query": {
+    "doi": "10.1145/52324.52356",
+    "openalex_endpoint": "https://api.openalex.org/works/https://doi.org/10.1145/52324.52356",
+    "crossref_doi_url": "https://doi.org/10.1145/52324.52356"
+  },
+  "paper": {
+    "id": "https://openalex.org/W4231918747",
+    "doi": "https://doi.org/10.1145/52324.52356",
+    "title": "Congestion avoidance and control",
+    "publication_year": 1988,
+    "publication_date": "1988-08-01",
+    "biblio": {
+      "volume": null,
+      "issue": null,
+      "first_page": "314",
+      "last_page": "329"
+    },
+    "cited_by_count": 3516,
+    "open_access": {
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_url": "https://dl.acm.org/doi/pdf/10.1145/52324.52356",
+      "any_repository_has_fulltext": false
+    }
+  },
+  "openalex_author": "Van L. Jacobson",
+  "crossref_metadata": {
+    "title": "Congestion avoidance and control",
+    "authors": [
+      {
+        "given": "V.",
+        "family": "Jacobson",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Univ. of California, Berkeley"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container_title": "Symposium proceedings on Communications architectures and protocols",
+    "event": "SIGCOMM88: Communication Architecture and Protocols",
+    "publisher": "ACM",
+    "pages": "314-329"
+  },
+  "provenance": {
+    "openalex_query_date": "2026-11-30",
+    "crossref_query_date": "2026-11-30"
+  }
+}
