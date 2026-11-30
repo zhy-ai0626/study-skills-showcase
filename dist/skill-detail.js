@@ -122,7 +122,13 @@ if (skill) {
     onlineTry.href = destination.href;
     onlineTry.hidden = false;
   }
-  document.querySelector("#detail-github").href = githubUrl(skill);
+  const sourceLink = document.querySelector("#detail-github");
+  sourceLink.href = skillSourceUrl(skill);
+  if (sources[skill.source].archive) {
+    sourceLink.textContent = "下载 Skill ZIP";
+    sourceLink.removeAttribute("target");
+    sourceLink.download = "";
+  }
   const example = document.getElementById(`example-${skill.id}`);
   const exampleSection = document.querySelector("#courseware");
   if (example) {

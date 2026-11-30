@@ -16,13 +16,14 @@ function mountInstallGuide(container) {
         <a data-install-docs target="_blank" rel="noopener noreferrer">查看 GitHub 安装说明</a>
         <a data-install-archive>下载仓库 ZIP</a>
       </div>
-      <p class="guide-detail">在解压后的仓库目录中找到 <code data-install-folder></code><span data-install-folder-note></span></p>
+      <p class="guide-detail">在解压后的目录中找到 <code data-install-folder></code><span data-install-folder-note></span></p>
     </div>`;
 
   const prompt = container.querySelector("[data-install-prompt]");
   const status = container.querySelector("[role=status]");
   const commands = container.querySelector(".install-commands");
   const note = container.querySelector("[data-install-note]");
+  const method = container.querySelector(".guide-label");
   const docs = container.querySelector("[data-install-docs]");
   const archive = container.querySelector("[data-install-archive]");
   const folder = container.querySelector("[data-install-folder]");
@@ -50,7 +51,7 @@ function mountInstallGuide(container) {
     const packaging = source.pluginFolder
       ? `请保留 ${source.pluginFolder} 和共享脚本，并按 README 配置插件及依赖。`
       : "如果需要手动上传，请准备只包含该 Skill 的 ZIP。";
-    prompt.textContent = `请从 ${githubUrl(skill, { pinned: true })} 把 ${skill.id} 安装到我当前使用的 Agent，保留 SKILL.md 和随附文件，并告诉我怎么调用。${packaging}`;
+    prompt.textContent = `请从 ${skillInstallSource(skill)} 把 ${skill.id} 安装到我当前使用的 Agent，保留 SKILL.md 和随附文件，并告诉我怎么调用。${packaging}`;
     status.textContent = "";
 
     commands.replaceChildren(...(source.installCommands ?? []).map(({ label, command, detail }) => {
@@ -73,13 +74,17 @@ function mountInstallGuide(container) {
 
     note.hidden = !source.installNote;
     note.textContent = source.installNote ?? "";
+    method.textContent = source.archive ? "安装 Skill ZIP" : "GitHub 安装方法";
     const installDocument = source.installDocument ?? (source.installAnchor ? "README.md" : null);
     const anchor = source.installAnchor ? `#${encodeURIComponent(source.installAnchor)}` : "";
-    docs.href = installDocument
+    docs.href = source.archive ? skillDetailUrl(skill) : installDocument
       ? `https://github.com/${source.repo}/blob/${source.ref}/${installDocument}${anchor}`
-      : githubUrl(skill);
-    docs.textContent = installDocument ? `查看 GitHub ${installDocument}` : "查看 GitHub 原始目录";
+      : skillSourceUrl(skill);
+    docs.textContent = source.archive ? "查看流程说明"
+      : installDocument ? `查看 GitHub ${installDocument}` : "查看 GitHub 原始目录";
     archive.href = skillArchiveUrl(skill);
+    archive.textContent = source.archive ? "下载 Skill ZIP" : "下载仓库 ZIP";
+    archive.toggleAttribute("download", Boolean(source.archive));
     folder.textContent = extractedSkillFolder(skill);
     folderNote.textContent = source.pluginFolder
       ? `，同时保留完整的 ${source.pluginFolder} 插件目录和共享脚本。`

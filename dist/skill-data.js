@@ -8,6 +8,12 @@ const categories = {
 };
 
 const sources = {
+  workflow: {
+    archive: "assets/skills/courseware-learning-flow.zip",
+    folder: "",
+    installCommands: [],
+    installNote: "解压并安装一个文件夹即可。ZIP 已包含同页翻译脚本、讲义和出题流程。翻译 PDF 需要 PyMuPDF，翻译 PPTX 需要 lxml，包内附有 requirements.txt。",
+  },
   translation: {
     repo: "zhy-ai0626/pdf_translate",
     ref: "f64d3d8927022a0605ccd43806ba975115ccfd10",
@@ -136,6 +142,20 @@ const sources = {
 };
 
 const skills = [
+  {
+    id: "courseware-learning-flow",
+    category: "notes",
+    source: "workflow",
+    featured: true,
+    icon: "network",
+    name: "一份课件走完学习流程",
+    description: "一次安装。给一份英文课件，拿到同页双语版、Obsidian 讲义和带解析的模拟题。",
+    use: "刚学完一讲，想把翻译、整理和自测放在同一次任务里完成。",
+    input: "英文 PDF 或 PPTX 课件，可指定页码与模拟题难度。",
+    output: "同页双语课件、按知识点组织的 Obsidian Markdown 讲义，以及一份带答案解析的模拟题。",
+    prompt: "用 courseware-learning-flow 处理这份英文课件。生成同页双语版、Obsidian 讲义和 6 道带答案解析的模拟题。",
+    keywords: "学习流程 一份课件 一次安装 中文版 双语 PDF PPTX 笔记 Obsidian 模拟题 自测",
+  },
   {
     id: "pptx-add-zh-translation",
     category: "translate",
@@ -1065,8 +1085,9 @@ function skillFolder(skill) {
   return folder ? `${folder}/${skill.id}` : skill.id;
 }
 
-function githubUrl(skill, { pinned = false } = {}) {
-  const { repo, ref, linkToRepository } = sources[skill.source];
+function skillSourceUrl(skill, { pinned = false } = {}) {
+  const { archive, repo, ref, linkToRepository } = sources[skill.source];
+  if (archive) return archive;
   const folder = skillFolder(skill);
   const repository = `https://github.com/${repo}`;
   if (!pinned && (linkToRepository || !folder)) return repository;
@@ -1079,8 +1100,15 @@ function extractedSkillFolder(skill) {
 }
 
 function skillArchiveUrl(skill) {
-  const { repo, ref } = sources[skill.source];
+  const { archive, repo, ref } = sources[skill.source];
+  if (archive) return archive;
   return `https://github.com/${repo}/archive/${ref}.zip`;
+}
+
+function skillInstallSource(skill) {
+  const { archive } = sources[skill.source];
+  if (archive) return new URL(archive, "https://liuxue-skills-showcase.moderntoast8.chatgpt.site/").href;
+  return skillSourceUrl(skill, { pinned: true });
 }
 
 function skillDetailUrl(skill) {

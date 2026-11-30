@@ -12,9 +12,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>留学工具箱 · GitHub 学习 Skill 目录</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="skill-data.js?v=13" defer></script>
-  <script src="catalog.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="skill-data.js?v=14" defer></script>
+  <script src="catalog.js?v=7" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -30,7 +30,6 @@
       <nav class="home-nav" aria-label="网站导航">
         <a href="#catalog">Skill 目录</a>
         <a href="#examples">案例</a>
-        <a href="#flow">学习流程</a>
         
       </nav>
     </div>
@@ -83,7 +82,7 @@
           <p>试试更短的关键词，或查看全部分类。</p>
           <button class="button button-plain" type="button" id="reset">清除筛选</button>
         </div>
-        <noscript><p>启用 JavaScript 即可浏览目录。也可以直接打开各项目的 GitHub 页面。</p><ul><li><a href="https://github.com/zhy-ai0626/pdf_translate">课件翻译</a></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian 笔记与知识图</a></li><li><a href="https://github.com/gdellis/Agent-Skills">练习、闪卡和拓展书单</a></li></ul></noscript>
+        <noscript><p>启用 JavaScript 即可浏览完整目录。</p><ul><li><a href="assets/skills/courseware-learning-flow.zip" download>下载「一份课件走完学习流程」</a></li><li><a href="https://github.com/zhy-ai0626/pdf_translate">课件翻译</a></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian 笔记与知识图</a></li><li><a href="https://github.com/gdellis/Agent-Skills">练习、闪卡和拓展书单</a></li></ul></noscript>
       </div>
     </section>
 
@@ -134,15 +133,6 @@
       </div>
     </section>
 
-    <nav class="flow shell" id="flow" aria-label="学习流程">
-      <ol role="list">
-        <li><a href="examples/demo-network-slides-en.pdf" download>原课件</a></li>
-        <li><a href="examples/demo-network-slides-bilingual.pdf" download>中文版</a></li>
-        <li><a href="examples/demo-network-lecture.md" download>笔记</a></li>
-        <li><a href="skill.html?skill=create-quiz#courseware">模拟题</a></li>
-      </ol>
-    </nav>
-
     <section class="install-entry" id="start" aria-labelledby="start-title">
       <div class="shell install-entry-inner">
         <div>
@@ -165,7 +155,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <a class="footer-brand" href="#top">留学工具箱</a>
-      <p>每项 Skill 均附有 GitHub 链接。</p>
+      <p>Skill 目录提供下载链接和安装步骤。</p>
       <a class="back-top" href="#top">回到顶部</a>
     </div>
   </footer>
@@ -207,11 +197,12 @@
           <p class="copy-status" role="status"></p>
         </div>
         <div class="quick-panel" id="quick-workbuddy" hidden>
-          <ol>
+          <ol id="quick-workbuddy-repack">
             <li><a class="quick-archive">下载仓库 ZIP</a>。</li>
             <li>解压后找到 <code class="quick-source-path"></code>。<span class="quick-rename" hidden></span></li>
             <li>把这个 Skill 文件夹单独压缩成 ZIP，在 WorkBuddy「技能」里上传。</li>
           </ol>
+          <p id="quick-workbuddy-direct" hidden><a class="quick-archive">下载 Skill ZIP</a>，然后在 WorkBuddy「技能」里上传这个文件。</p>
           <p class="quick-note quick-plugin-note" hidden></p>
         </div>
         <details class="quick-panel" id="quick-manual">
@@ -230,6 +221,7 @@
           </ol>
           <p class="quick-note quick-plugin-note" hidden></p>
         </details>
+        <p class="quick-note" id="quick-package-note" hidden></p>
       </section>
 
       <section class="quick-section" aria-labelledby="quick-example-heading">

@@ -27,9 +27,14 @@ let activeSkill;
 
 function makeCard(skill) {
   const card = template.content.cloneNode(true);
-  card.querySelector(".skill-card").classList.add(`theme-${skill.category}`);
+  const article = card.querySelector(".skill-card");
+  article.classList.add(`theme-${skill.category}`);
+  if (skill.featured) {
+    article.id = "flow";
+    article.classList.add("featured-skill");
+  }
   card.querySelector(".card-icon").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[skill.icon]}</svg>`;
-  card.querySelector(".card-category").textContent = categories[skill.category];
+  card.querySelector(".card-category").textContent = skill.featured ? "整套流程" : categories[skill.category];
   card.querySelector(".card-name").textContent = skill.name;
   card.querySelector(".card-id").textContent = skill.id;
   card.querySelector(".card-description").textContent = skill.description;
@@ -40,8 +45,14 @@ function makeCard(skill) {
   details.href = skillDetailUrl(skill);
   details.setAttribute("aria-label", `${skill.name} · 查看详情`);
   const source = card.querySelector(".github-link");
-  source.href = githubUrl(skill);
-  source.setAttribute("aria-label", `在 GitHub 查看${skill.name}`);
+  source.href = skillSourceUrl(skill);
+  if (sources[skill.source].archive) {
+    source.textContent = "下载 Skill ZIP";
+    source.removeAttribute("target");
+    source.download = "";
+  } else {
+    source.setAttribute("aria-label", `在 GitHub 查看${skill.name}`);
+  }
   return card;
 }
 
@@ -139,7 +150,7 @@ function renderQuickInstall(skill) {
   dialog.querySelector("#quick-workbuddy").hidden = !isWorkBuddy;
   dialog.querySelector("#quick-prompt-label").textContent = `复制这句话，发给 ${selected.labels[0].textContent}`;
   const url = document.createElement("code");
-  url.textContent = githubUrl(skill, { pinned: true });
+  url.textContent = skillInstallSource(skill);
   const keepPlugin = source.pluginFolder
     ? `它属于 ${source.repo} 插件，请一并保留 ${source.pluginFolder} 和共享脚本。`
     : "";
@@ -167,10 +178,19 @@ function openQuickStart(skill) {
   dialog.querySelector("#quick-install-page").href = `install.html?skill=${encodeURIComponent(skill.id)}#skill-install`;
   dialog.querySelector("#quick-detail-page").href = skillDetailUrl(skill);
 
-  const { pluginFolder } = sources[skill.source];
+  const { archive, pluginFolder } = sources[skill.source];
   const archiveUrl = skillArchiveUrl(skill);
   const folder = extractedSkillFolder(skill);
-  for (const link of dialog.querySelectorAll(".quick-archive")) link.href = archiveUrl;
+  const packageNote = dialog.querySelector("#quick-package-note");
+  packageNote.hidden = !archive;
+  packageNote.textContent = archive ? sources[skill.source].installNote : "";
+  dialog.querySelector("#quick-workbuddy-repack").hidden = Boolean(archive);
+  dialog.querySelector("#quick-workbuddy-direct").hidden = !archive;
+  for (const link of dialog.querySelectorAll(".quick-archive")) {
+    link.href = archiveUrl;
+    link.textContent = archive ? "下载 Skill ZIP" : "下载仓库 ZIP";
+    link.toggleAttribute("download", Boolean(archive));
+  }
   for (const path of dialog.querySelectorAll(".quick-source-path")) path.textContent = folder;
   for (const rename of dialog.querySelectorAll(".quick-rename")) {
     rename.hidden = Boolean(skillFolder(skill));
