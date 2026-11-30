@@ -142,7 +142,7 @@ const skills = [
     use: "学习英文课件时，想在同一页对照英文术语、公式和中文译文。",
     input: "优先提供原始 PPTX。只有 PDF 时也能处理，同样可用于 Word 和 Markdown。",
     output: "另存同页双语 PPTX 或 PDF，保留原文件，并检查出界和重叠。Word 或 Markdown 会在英文段落后补中文。",
-    prompt: "请用 pptx-add-zh-translation 给【英文课件文件名】的第【页码】页逐条补上简体中文。在原页保留英文、图表和页码，另存为双语样稿。",
+    prompt: "请用 pptx-add-zh-translation 给【英文课件文件名】逐条补上简体中文。在原页保留英文、图表和页码，另存为双语样稿。",
     keywords: "pdf pptx 讲义 双语 英译中 英文 docx markdown",
     highlights: {
       tagline: "在原课件上加中文，翻到同一页就能对照",
