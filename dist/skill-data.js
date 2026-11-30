@@ -204,7 +204,7 @@ const skills = [
     use: "准备把课堂速记放进知识库，或想让旧笔记更容易查找和复习。",
     input: "课后笔记、讲义摘录或已有的 .md 文件。要链接现有页面时，附上相关页名。",
     output: "一份可编辑的 .md 文件，可在 Obsidian 中查看属性、内部链接、公式和提示块。",
-    prompt: "用 obsidian-markdown 把我附上的子网掩码课件整理成 .md。保留课堂 IP 地址与掩码，加上标签、章节双链和一道折叠自测题。",
+    prompt: "用 obsidian-markdown 把【课件文件名】整理成 .md。保留课堂 IP 地址与掩码，加上标签、章节双链和一道折叠自测题。",
     keywords: "lecture 课程 讲义 知识库 callout wikilink md 双链 sql 子网掩码",
     highlights: {
       tagline: "规范生成 Obsidian 双链、提示块与属性笔记",
@@ -336,7 +336,7 @@ const skills = [
     use: "要记定义、公式的适用条件，或容易混用的概念，适合隔几天再测一次。",
     input: "一小段笔记、讲义或指定术语。用 Anki 复习时，在请求里写明需要 CSV。",
     output: "默认生成 Markdown 闪卡。指定 Anki 时，输出无表头的两列 CSV，左列是问题，右列是答案。",
-    prompt: "用 create-flash-cards 把我附上的分组交换与电路交换课件做成三张中文 Anki 闪卡。每张只问一个知识点，输出无表头的问答两列 CSV。",
+    prompt: "用 create-flash-cards 把【课件文件名】做成三张中文 Anki 闪卡。每张只问一个知识点，输出无表头的问答两列 CSV。",
     keywords: "生词 间隔复习 spaced repetition flashcards 记忆 卡片 anki 降噪 分组交换",
     highlights: {
       tagline: "按最小信息原则生成 Markdown 或 Anki 闪卡",
@@ -402,7 +402,7 @@ const skills = [
     use: "学完一节后，想检查自己能否解释原因，或把概念用到新情境。",
     input: "主题、具体学习目标和你的学习阶段。可附讲义片段来限定出题范围。",
     output: "一份按学习目标分组的 Markdown 练习，题目和答案一一对应。",
-    prompt: "用 create-quiz 根据这页 CIDR 课件出两道自测题，目标是能把前缀换成掩码并算出网络地址。难度为本科入门，附参考答案。",
+    prompt: "用 create-quiz 根据【课件文件名】出两道自测题，目标是能把前缀换成掩码并算出网络地址。难度为本科入门，附参考答案。",
     keywords: "练习 考试 quiz test recall 题库 主动回忆 cidr",
     highlights: {
       tagline: "围绕学习目标分层出自测题，每目标最多三题",
@@ -468,7 +468,7 @@ const skills = [
     use: "刚对一个课外主题产生兴趣，想知道先读什么、再往哪个方向深入。",
     input: "一个主题或作者。可补充读过的书、目前的基础、感兴趣的问题和可用时间。",
     output: "一份 Markdown 阅读清单，先列核心书籍，再拓展到相关书籍或文章，每项附选择理由。",
-    prompt: "用 create-reading-plan 从这页 CIDR 课件出发，给刚学完子网掩码的学生安排三阶段阅读路线。目标是理解路由汇总与最长前缀匹配，每阶段选一项并附来源。",
+    prompt: "用 create-reading-plan 从【课件文件名】出发，给刚学完子网掩码的学生安排三阶段阅读路线。目标是理解路由汇总与最长前缀匹配，每阶段选一项并附来源。",
     keywords: "书单 阅读计划 自学 roadmap literature 拓展 课外",
     highlights: {
       tagline: "围绕主题分核心、延伸与探索三阶段规划阅读",
@@ -663,7 +663,7 @@ const skills = [
     use: "上完课后，想把英文课件整理成能看懂、带推导与原图的中文系统笔记。",
     input: "课程 PPTX 或 PDF 课件，说明课程代码、周次与讲次。",
     output: "一份结构化的 L## 笔记，含知识结构图、公式代入、常见坑与重命名课件插图，并同步更新课程索引。",
-    prompt: "用 ingest-lecture 整理 CST309 计算机网络第 4 讲课件 Chapter_4_-IP_address.pdf。提取知识块并保留子网掩码计算图，更新课程索引。",
+    prompt: "用 ingest-lecture 整理【课件文件名】。提取知识块并保留子网掩码计算图，更新课程索引。",
     keywords: "lecture 讲义 课件 pptx pdf mineru 课程笔记 cst309",
     highlights: {
       tagline: "把课件转为讲透优先的知识块笔记，保留原图",
