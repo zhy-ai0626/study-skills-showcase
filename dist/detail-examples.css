@@ -61,6 +61,7 @@
 .example-title { margin: 4px 0 14px; font-size: 1.125rem; line-height: 1.4; font-weight: 730; }
 .example-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
 .example-panels:has(.courseware-page), .example-panels-result { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.example-panels.workflow-example-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .example-panels-wide { grid-template-columns: minmax(0, 1fr); }
 .example-panel { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--muted); overflow-wrap: anywhere; }
 .example-output { border-color: #d8cbc0; }
@@ -117,6 +118,11 @@
 .example-reveal { margin-top: 8px; }
 .example-reveal summary { display: list-item; padding-block: 6px; min-height: 42px; color: var(--wine); font-size: .9rem; font-weight: 675; cursor: pointer; }
 .example-reveal p { padding-top: 2px; }
+.workflow-example-copy { margin: 0 0 14px; color: var(--muted); }
+.workflow-example-result { margin-top: 14px; }
+.workflow-example-result h4 { font-size: 1rem; }
+.workflow-example-result .preview-scroll { margin-block: 10px; }
+.workflow-example-result .note-table tbody th { background: transparent; white-space: nowrap; }
 .example-states { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; list-style: none; margin: 0 0 9px; padding: 0; }
 .example-states li { position: relative; padding: 2px 6px; border-radius: 4px; border: 1px solid #ddd1e5; background: #f3eef6; color: #52376c; font-size: .875rem; }
 .example-states li + li::before { position: absolute; left: -11px; top: 50%; width: 9px; border-top: 1px solid #9b86ab; content: ""; }
@@ -240,7 +246,7 @@ summary.callout-title { padding-block: 4px; cursor: pointer; }
   .detail-compare-pair { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
   .detail-compare-pair > :last-child { border-top: 1px solid var(--line); border-left: 0; }
   .detail-source-list { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 12px; }
-  .example-panels, .example-panels:has(.courseware-page), .example-panels-result { grid-template-columns: minmax(0, 1fr); }
+  .example-panels, .example-panels:has(.courseware-page), .example-panels-result, .example-panels.workflow-example-pair { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

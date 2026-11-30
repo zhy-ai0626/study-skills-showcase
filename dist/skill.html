@@ -13,7 +13,7 @@
   <title>Skill 详情 · 留学工具箱</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="detail-examples.css?v=9">
+  <link rel="stylesheet" href="detail-examples.css?v=10">
   <script src="skill-data.js?v=14" defer></script>
   <script src="skill-detail.js?v=9" defer></script>
   <script src="canvas-preview.js?v=3" defer></script>
@@ -105,15 +105,54 @@
     <noscript><p>启用 JavaScript 后即可查看 Skill 详情。</p></noscript>
   </main>
 
-  <template id="example-courseware-learning-flow" data-example-label="流程示例">
-    <h3 class="example-title">用一份 IPv4 课件学习子网掩码</h3>
-    <p>双语稿保留英文和算例，讲义解释为什么按位与会清零主机位，模拟题再换一个前缀长度练习。</p>
-    <ul>
-      <li><a class="example-download" href="examples/demo-network-slides-en.pdf" download>英文原课件（PDF）</a></li>
-      <li><a class="example-download" href="examples/demo-network-slides-bilingual.pdf" download>同页双语版（PDF）</a></li>
-      <li><a class="example-download" href="examples/demo-network-lecture.md" download>讲义笔记（Markdown）</a></li>
-      <li><a class="example-download" href="skill.html?skill=create-quiz#courseware">做模拟题并核对解析</a></li>
-    </ul>
+  <template id="example-courseware-learning-flow" data-example-label="一页课件示例">
+    <h3 class="example-title">单利和复利，为什么第二年开始不一样？</h3>
+    <p class="workflow-example-copy">本金 1,000 元，年利率 5%，存两年。这里用一页自编 Finance 课件展示翻译、讲义和模拟题怎样围绕同一个算例展开。</p>
+
+    <div class="example-panels workflow-example-pair">
+      <div class="example-panel">
+        <h4>英文原页</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/finance-interest-en.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/finance-interest-en.webp" width="1440" height="810" alt="单利和复利的英文课件，对比从 1,000 元起步的两年余额" loading="lazy"></a>
+        </figure>
+        <a class="example-download" href="examples/finance-interest-en.pdf" download>下载英文原页（PDF）</a>
+      </div>
+      <div class="example-panel">
+        <h4>同页双语版</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/finance-interest-bilingual.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/finance-interest-bilingual.webp" width="1440" height="810" alt="同一页课件加入中文，保留原英文及两年余额对比" loading="lazy"></a>
+        </figure>
+        <a class="example-download" href="examples/finance-interest-bilingual.pdf" download>下载双语页（PDF）</a>
+      </div>
+    </div>
+
+    <section class="example-panel workflow-example-result" aria-labelledby="finance-example-notes">
+      <h4 id="finance-example-notes">Obsidian 讲义</h4>
+      <p>先看利息算在哪笔钱上。单利（simple interest）每年用最初的 1,000 元计息，复利（compound interest）每年用那一年的期初余额计息。本例假设利率固定，每年计息一次，中途没有存取款。</p>
+      <table class="note-table">
+        <caption class="sr-only">各时点的余额</caption>
+        <thead><tr><th scope="col">时点</th><th scope="col">单利（元）</th><th scope="col">复利（元）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">开始</th><td>1,000</td><td>1,000</td></tr>
+          <tr><th scope="row">第一年末</th><td>1,050</td><td>1,050</td></tr>
+          <tr><th scope="row">第二年末</th><td>1,100</td><td>1,102.50</td></tr>
+        </tbody>
+      </table>
+      <p><strong>第二年差了 2.50 元。</strong> 单利仍赚 <code>1,000 × 5% = 50</code> 元，复利用 1,050 元作基数，赚 <code>1,050 × 5% = 52.50</code> 元。多出来的钱就是第一年利息 50 元又赚的 5%。</p>
+      <a class="example-download" href="examples/finance-interest-notes.md" download>下载讲义（.md）</a>
+    </section>
+
+    <section class="example-panel workflow-example-result" aria-labelledby="finance-example-practice">
+      <h4 id="finance-example-practice">模拟题</h4>
+      <p>本金仍为 1,000 元，年利率改为 10%，其余条件相同。两年后按单利和复利分别有多少钱？复利多出的部分来自哪里？</p>
+      <details class="example-reveal">
+        <summary>查看答案与解析</summary>
+        <p><strong>单利为 1,200 元。</strong> 每年都赚 <code>1,000 × 10% = 100</code> 元。</p>
+        <p><strong>复利为 1,210 元。</strong> 第一年末有 1,100 元，第二年再按 1,100 元计息，赚 110 元。</p>
+        <p>差额 10 元来自第一年赚的 100 元在第二年继续生息。</p>
+      </details>
+      <a class="example-download" href="examples/finance-interest-practice.md" download>下载模拟题（.md）</a>
+    </section>
   </template>
 
   <template id="example-pptx-add-zh-translation" data-example-label="示意课件案例">
