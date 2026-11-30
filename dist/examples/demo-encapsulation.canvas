@@ -1,0 +1,254 @@
+{
+  "nodes": [
+    {
+      "id": "1a00000000000001",
+      "type": "group",
+      "x": 0,
+      "y": 140,
+      "width": 320,
+      "height": 540,
+      "label": "源端主机 Source Host",
+      "color": "5"
+    },
+    {
+      "id": "1a00000000000002",
+      "type": "group",
+      "x": 400,
+      "y": 440,
+      "width": 300,
+      "height": 240,
+      "label": "交换机 Switch",
+      "color": "3"
+    },
+    {
+      "id": "1a00000000000003",
+      "type": "group",
+      "x": 780,
+      "y": 290,
+      "width": 320,
+      "height": 390,
+      "label": "路由器 Router",
+      "color": "2"
+    },
+    {
+      "id": "1a00000000000004",
+      "type": "group",
+      "x": 1180,
+      "y": 140,
+      "width": 320,
+      "height": 540,
+      "label": "目的端主机 Destination Host",
+      "color": "4"
+    },
+    {
+      "id": "2b00000000000000",
+      "type": "text",
+      "x": 400,
+      "y": 0,
+      "width": 700,
+      "height": 110,
+      "text": "# 协议分层与封装（Protocol Layering and Encapsulation）\n\n发送端每层逐级添加首部（Ht、Hn、Hl）；中间节点仅解封到自身所在层（交换机到链路层，路由器读取 Hn）；接收端自底向上逐层去掉对应首部。",
+      "color": "6"
+    },
+    {
+      "id": "2b00000000000001",
+      "type": "text",
+      "x": 30,
+      "y": 190,
+      "width": 260,
+      "height": 90,
+      "text": "## 应用层 Application\nPDU：报文 message（M）"
+    },
+    {
+      "id": "2b00000000000002",
+      "type": "text",
+      "x": 30,
+      "y": 310,
+      "width": 260,
+      "height": 90,
+      "text": "## 传输层 Transport\nPDU：报文段 segment（Ht + M）"
+    },
+    {
+      "id": "2b00000000000003",
+      "type": "text",
+      "x": 30,
+      "y": 430,
+      "width": 260,
+      "height": 90,
+      "text": "## 网络层 Network\nPDU：数据报 datagram（Hn + Ht + M）"
+    },
+    {
+      "id": "2b00000000000004",
+      "type": "text",
+      "x": 30,
+      "y": 550,
+      "width": 260,
+      "height": 100,
+      "text": "## 链路层 / 物理层 Link & Physical\nPDU：帧 frame（Hl + Hn + Ht + M）"
+    },
+    {
+      "id": "2b00000000000005",
+      "type": "text",
+      "x": 430,
+      "y": 510,
+      "width": 240,
+      "height": 130,
+      "text": "## 链路层 & 物理层\nLink / Physical\n\n检查并转发帧（不解析 Hn）"
+    },
+    {
+      "id": "2b00000000000006",
+      "type": "text",
+      "x": 810,
+      "y": 350,
+      "width": 260,
+      "height": 120,
+      "text": "## 网络层 Network\n读取首部 Hn（Router reads Hn）\n处理数据报 Hn + Ht + M 并选路"
+    },
+    {
+      "id": "2b00000000000007",
+      "type": "text",
+      "x": 810,
+      "y": 530,
+      "width": 260,
+      "height": 110,
+      "text": "## 链路层 & 物理层\nLink / Physical\n收发帧并更新下一跳首部 Hl"
+    },
+    {
+      "id": "2b00000000000008",
+      "type": "text",
+      "x": 1210,
+      "y": 190,
+      "width": 260,
+      "height": 90,
+      "text": "## 应用层 Application\n接收完整报文 message（M）"
+    },
+    {
+      "id": "2b00000000000009",
+      "type": "text",
+      "x": 1210,
+      "y": 310,
+      "width": 260,
+      "height": 90,
+      "text": "## 传输层 Transport\n去掉首部 Ht，上交报文 M"
+    },
+    {
+      "id": "2b0000000000000a",
+      "type": "text",
+      "x": 1210,
+      "y": 430,
+      "width": 260,
+      "height": 90,
+      "text": "## 网络层 Network\n去掉首部 Hn，上交报文段 Ht + M"
+    },
+    {
+      "id": "2b0000000000000b",
+      "type": "text",
+      "x": 1210,
+      "y": 550,
+      "width": 260,
+      "height": 100,
+      "text": "## 链路层 / 物理层 Link & Physical\n去掉首部 Hl，上交数据报 Hn + Ht + M"
+    }
+  ],
+  "edges": [
+    {
+      "id": "3c00000000000001",
+      "fromNode": "2b00000000000001",
+      "fromSide": "bottom",
+      "toNode": "2b00000000000002",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "添加首部 Ht"
+    },
+    {
+      "id": "3c00000000000002",
+      "fromNode": "2b00000000000002",
+      "fromSide": "bottom",
+      "toNode": "2b00000000000003",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "添加首部 Hn"
+    },
+    {
+      "id": "3c00000000000003",
+      "fromNode": "2b00000000000003",
+      "fromSide": "bottom",
+      "toNode": "2b00000000000004",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "添加首部 Hl"
+    },
+    {
+      "id": "3c00000000000004",
+      "fromNode": "2b00000000000004",
+      "fromSide": "right",
+      "toNode": "2b00000000000005",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "发送帧 Hl+Hn+Ht+M"
+    },
+    {
+      "id": "3c00000000000005",
+      "fromNode": "2b00000000000005",
+      "fromSide": "right",
+      "toNode": "2b00000000000007",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "转发帧到路由器"
+    },
+    {
+      "id": "3c00000000000006",
+      "fromNode": "2b00000000000007",
+      "fromSide": "left",
+      "toNode": "2b00000000000006",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "剥离 Hl，读取 Hn"
+    },
+    {
+      "id": "3c00000000000007",
+      "fromNode": "2b00000000000006",
+      "fromSide": "right",
+      "toNode": "2b00000000000007",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "封装新 Hl"
+    },
+    {
+      "id": "3c00000000000008",
+      "fromNode": "2b00000000000007",
+      "fromSide": "right",
+      "toNode": "2b0000000000000b",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "发送帧 Hl+Hn+Ht+M"
+    },
+    {
+      "id": "3c00000000000009",
+      "fromNode": "2b0000000000000b",
+      "fromSide": "top",
+      "toNode": "2b0000000000000a",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "去掉首部 Hl"
+    },
+    {
+      "id": "3c0000000000000a",
+      "fromNode": "2b0000000000000a",
+      "fromSide": "top",
+      "toNode": "2b00000000000009",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "去掉首部 Hn"
+    },
+    {
+      "id": "3c0000000000000b",
+      "fromNode": "2b00000000000009",
+      "fromSide": "top",
+      "toNode": "2b00000000000008",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "去掉首部 Ht"
+    }
+  ]
+}

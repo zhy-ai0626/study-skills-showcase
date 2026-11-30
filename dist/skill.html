@@ -13,9 +13,11 @@
   <title>Skill 详情 · 留学工具箱</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="detail-examples.css?v=4">
+  <link rel="stylesheet" href="detail-examples.css?v=6">
   <script src="skill-data.js?v=9" defer></script>
   <script src="skill-detail.js?v=6" defer></script>
+  <script src="canvas-preview.js?v=2" defer></script>
+  <script src="example-preview.js?v=2" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/skill.html">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/skill.html">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -103,46 +105,49 @@
     <noscript><p>启用 JavaScript 后即可查看 Skill 详情。</p></noscript>
   </main>
 
-  <template id="example-pptx-add-zh-translation" data-example-label="示意课件案例"><h3 class="example-title">翻译「分组交换与电路交换」</h3>
-    <a class="example-download pdf-case-jump" href="#pdf-demo">跳到可下载的 PDF 案例</a>
+  <template id="example-pptx-add-zh-translation" data-example-label="示意课件案例">
+    <h3 class="example-title">翻译「分组交换与电路交换」</h3>
+    <a class="example-download pdf-case-jump" href="#pdf-demo">跳到「传输时延」PDF 案例</a>
     <div class="example-panels">
       <div class="example-panel">
         <h4>英文示意课件</h4>
         <figure class="courseware-page">
           <a href="assets/demo/demo-switching-en.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-switching-en.webp" alt="放大英文示意课件，比较分组交换与电路交换" width="2000" height="1125" loading="lazy"></a>
-          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
         </figure>
-        <a class="example-download" href="examples/demo-network-slides-en.pdf" download>下载英文原稿（PDF）</a>
       </div>
       <div class="example-panel example-output">
         <h4>同页双语课件</h4>
         <figure class="courseware-page">
           <a href="assets/demo/demo-switching-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-switching-zh.webp" alt="放大双语示意课件，比较分组交换与电路交换" width="2000" height="1125" loading="lazy"></a>
-          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
         </figure>
-        <a class="example-download" href="examples/demo-network-slides-bilingual.pdf" download>下载双语成品（PDF）</a>
+        <article class="note-preview">
+          <p class="note-h2">逐句翻译示例</p>
+          <dl class="translation-pairs">
+            <div>
+              <dt lang="en">Packet Switching and Circuit Switching</dt>
+              <dd>分组交换与电路交换</dd>
+            </div>
+            <div>
+              <dt lang="en">Circuit switching reserves end-to-end path resources, including link bandwidth and router buffers, for the entire session.</dt>
+              <dd>电路交换在整个会话期间为端到端路径预留资源，包括链路带宽和路由器缓存。</dd>
+            </div>
+            <div>
+              <dt lang="en">Packet switching shares network links on demand without reserving capacity in advance for any flow.</dt>
+              <dd>分组交换按需共享网络链路，不为任何数据流提前预留容量。</dd>
+            </div>
+            <div>
+              <dt lang="en">When several packets arrive at a busy outgoing link, later packets queue in a buffer and wait for transmission.</dt>
+              <dd>当多个分组到达繁忙的输出链路时，后到的分组必须在缓存队列中排队等候发送。</dd>
+            </div>
+          </dl>
+        </article>
       </div>
     </div>
-    <div class="example-panel translation-example">
-      <h4>逐句翻译示例</h4>
-      <dl class="translation-pairs">
-        <div>
-          <dt lang="en">Packet Switching and Circuit Switching</dt>
-          <dd>分组交换与电路交换</dd>
-        </div>
-        <div>
-          <dt lang="en">Circuit switching reserves end-to-end path resources, including link bandwidth and router buffers, for the entire session.</dt>
-          <dd>电路交换在整个会话期间为端到端路径预留资源，包括链路带宽和路由器缓存。</dd>
-        </div>
-        <div>
-          <dt lang="en">Packet switching shares network links on demand without reserving capacity in advance for any flow.</dt>
-          <dd>分组交换按需共享网络链路，不为任何数据流提前预留容量。</dd>
-        </div>
-        <div>
-          <dt lang="en">When several packets arrive at a busy outgoing link, later packets queue in a buffer and wait for transmission.</dt>
-          <dd>当多个分组到达繁忙的输出链路时，后到的分组必须在缓存队列中排队等候发送。</dd>
-        </div>
-      </dl>
+    <div class="example-downloads">
+      <a class="example-download" href="examples/demo-network-slides-en.pdf" download>下载英文原稿（PDF）</a>
+      <a class="example-download" href="examples/demo-network-slides-bilingual.pdf" download>下载双语成品（PDF）</a>
     </div>
     <section class="pdf-case" id="pdf-demo" aria-labelledby="pdf-demo-title">
       <h3 class="example-title" id="pdf-demo-title">用「传输时延」课件复跑 PDF 翻译</h3>
@@ -153,73 +158,299 @@
           <figure class="courseware-page">
             <a href="assets/pdf-examples/transmission-delay-en.webp" target="_blank" rel="noopener noreferrer"><img src="assets/pdf-examples/transmission-delay-en.webp" width="1223" height="757" alt="放大英文原稿，显示传输时延的定义、公式、表格和柱状图" loading="lazy"></a>
           </figure>
-          <a class="example-download" href="examples/transmission-delay-en.pdf" download>下载英文原稿（PDF）</a>
         </div>
         <div class="example-panel example-output">
           <h4>同页双语 PDF 成品</h4>
           <figure class="courseware-page">
             <a href="assets/pdf-examples/transmission-delay-bilingual.webp" target="_blank" rel="noopener noreferrer"><img src="assets/pdf-examples/transmission-delay-bilingual.webp" width="1223" height="757" alt="放大双语成品，中文紧跟英文，图表数据与公式编号保留" loading="lazy"></a>
           </figure>
-          <a class="example-download" href="examples/transmission-delay-bilingual.pdf" download>下载双语成品（PDF）</a>
+          <article class="note-preview">
+            <p class="note-h1"><span lang="en">Transmission delay</span> 传输时延</p>
+            <dl class="translation-pairs">
+              <div>
+                <dt lang="en">Transmission delay is the time needed to put all bits of a packet onto a link.</dt>
+                <dd>传输时延是把一个分组的所有比特送上链路所需的时间。</dd>
+              </div>
+              <div>
+                <dt lang="en">L is the packet length in bits. R is the link rate in bits per second.</dt>
+                <dd>L 是分组长度，单位为比特。R 是链路速率，单位为比特每秒。</dd>
+              </div>
+            </dl>
+            <p><code>d=L/R</code> (1)</p>
+            <p class="note-h2"><span lang="en">Table 1. Sample packet sizes</span> 表 1 分组长度示例</p>
+            <table class="note-table">
+              <thead><tr><th scope="col"><span lang="en">Packet size (bytes)</span><br>分组长度（字节）</th><th scope="col"><span lang="en">Delay (ms)</span><br>时延（毫秒）</th></tr></thead>
+              <tbody><tr><td>1000</td><td>4</td></tr><tr><td>2000</td><td>8</td></tr><tr><td>3000</td><td>12</td></tr></tbody>
+            </table>
+            <p><span lang="en">This calculation excludes propagation and queuing delays.</span> 本计算不包含传播时延和排队时延。</p>
+          </article>
         </div>
       </div>
       <div class="prompt pdf-case-prompt">
         <p>附上英文 PDF 并发送这段提示</p>
         <blockquote>用 pptx-add-zh-translation 给这页英文 PDF 补简体中文。逐条翻译正文、表头、图注和坐标说明，保留原文、图表数据和公式编号。另存为同页双语 PDF，并渲染检查。</blockquote>
       </div>
+      <div class="example-downloads">
+        <a class="example-download" href="examples/transmission-delay-en.pdf" download>下载英文原稿（PDF）</a>
+        <a class="example-download" href="examples/transmission-delay-bilingual.pdf" download>下载双语成品（PDF）</a>
+      </div>
     </section>
   </template>
 
-  <template id="example-obsidian-markdown">
-    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  <template id="example-obsidian-markdown" data-example-label="示意课件案例">
+    <h3 class="example-title">把「子网掩码与 CIDR」整理成 Obsidian 笔记</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-subnet-mask-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-subnet-mask-zh.webp" alt="放大双语示意课件，子网掩码和 IP 地址的二进制示例" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
+        </figure>
+      </div>
+      <div class="example-panel example-output">
+        <h4>Obsidian 笔记预览</h4>
+<article class="note-preview">
+  <dl class="note-props">
+    <div><dt>title</dt><dd>IPv4 子网掩码与 CIDR 记法</dd></div>
+    <div><dt>date</dt><dd>2026-11-30</dd></div>
+    <div><dt>tags</dt><dd><span class="note-tag">ipv4</span><span class="note-tag">subnet-mask</span><span class="note-tag">cidr</span><span class="note-tag">computer-networks</span></dd></div>
+    <div><dt>aliases</dt><dd>Subnet Mask, CIDR 记法</dd></div>
+    <div><dt>cssclasses</dt><dd>lecture-note</dd></div>
+    <div><dt>related</dt><dd><span class="wikilink">协议分层与封装</span></dd></div>
+  </dl>
+  <p class="note-h1">IPv4 子网掩码与 CIDR 记法</p>
+  <p>本文整理自示意课件第 3–4 页，介绍如何利用 <span class="wikilink">子网掩码</span> 与 <span class="wikilink">无类别域间路由（CIDR）</span> 拆分 32 位 IPv4 地址并计算网络地址。</p>
+  <aside class="callout" data-callout="abstract">
+    <p class="callout-title">核心要点</p>
+    <p>子网掩码用前面连续的 <code>1</code> 标记<span class="wikilink">网络前缀</span>，用后面连续的 <code>0</code> 标记<span class="wikilink">主机标识</span>；将 IP 地址与子网掩码按位与（Bitwise AND），即可清零主机位并得到网络地址。</p>
+  </aside>
+  <p class="note-h2">一、子网掩码的结构与按位与规则</p>
+  <p>一个 32 位 IPv4 地址由<strong>网络前缀（Network Prefix）</strong>和<strong>主机标识（Host Identifier）</strong>两部分组成：</p>
+  <ol>
+    <li><strong>连续前导 1</strong>：子网掩码中前面连续的 <code>1</code> 比特标记网络部分。</li>
+    <li><strong>连续尾随 0</strong>：子网掩码中后面连续的 <code>0</code> 比特标记主机部分。</li>
+    <li><strong>按位与清零</strong>：将 IPv4 地址与子网掩码逐位做逻辑与（AND）运算，主机位与 <code>0</code> 相与后全部清零，从而得到所属网络地址。</li>
+  </ol>
+  <aside class="callout" data-callout="tip">
+    <p class="callout-title">记忆方法</p>
+    <p>按位与运算遵循“见 <code>1</code> 保留、见 <code>0</code> 清零”的规律：掩码中的 <code>1</code> 把网络位原样透传下来，掩码中的 <code>0</code> 把主机位统一擦除为 <code>0</code>。</p>
+  </aside>
+  <p class="note-h2">二、课堂算例</p>
+  <p>以课件中的典型地址 <code>10.24.56.77</code> 与子网掩码 <code>255.255.255.0</code>（24 个网络位 <code>1</code> + 8 个主机位 <code>0</code>）为例，逐位二进制计算如下：</p>
+  <pre class="note-code"><code>IPv4 Address   10.24.56.77       00001010.00011000.00111000.01001101
+Subnet Mask    255.255.255.0     11111111.11111111.11111111.00000000
+---------------------------------------------------------------------
+Network (AND)  10.24.56.0        00001010.00011000.00111000.00000000</code></pre>
+  <table class="note-table">
+    <thead>
+      <tr><th>字段</th><th>点分十进制</th><th>32 位二进制表示</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>IPv4 地址</td><td><code>10.24.56.77</code></td><td><code>00001010.00011000.00111000.01001101</code></td><td>前 24 位为网络部分，后 8 位 <code>01001101</code> 为主机部分</td></tr>
+      <tr><td><span class="wikilink">Subnet Mask</span></td><td><code>255.255.255.0</code></td><td><code>11111111.11111111.11111111.00000000</code></td><td>24 个连续 <code>1</code> 后接 8 个连续 <code>0</code></td></tr>
+      <tr><td>网络地址（AND）</td><td><code>10.24.56.0</code></td><td><code>00001010.00011000.00111000.00000000</code></td><td>主机位清零后的结果，见 <span class="wikilink">#一、子网掩码的结构与按位与规则#^and-rule</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note-h2">三、CIDR 斜线记法</p>
+  <p><strong>无类别域间路由（CIDR, Classless Inter-Domain Routing）</strong> 在 IPv4 地址后附加一个正斜线 <code>/</code> 与网络前缀的比特位数，直接表明对应子网掩码中前面连续 <code>1</code> 的个数。</p>
+  <ul>
+    <li>例如 <code>10.24.56.77/24</code> 中的 <code>/24</code> 表示 24 个前导 <code>1</code>，等价于子网掩码 <code>255.255.255.0</code>；保留前 24 位并清零最后 8 位，同样得到网络地址 <code>10.24.56.0</code>。</li>
+    <li>返回查看二进制对齐过程，可跳转 <span class="wikilink">#二、课堂算例</span>。</li>
+  </ul>
+  <p>常用前缀长度与点分十进制子网掩码对照如下：</p>
+  <table class="note-table">
+    <thead>
+      <tr><th>CIDR 前缀</th><th>前导 1 位数</th><th>对应子网掩码</th><th>所属概念</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/8</code></td><td>8 位</td><td><code>255.0.0.0</code></td><td><span class="wikilink">CIDR 记法</span></td></tr>
+      <tr><td><code>/16</code></td><td>16 位</td><td><code>255.255.0.0</code></td><td><span class="wikilink">CIDR 记法</span></td></tr>
+      <tr><td><code>/24</code></td><td>24 位</td><td><code>255.255.255.0</code></td><td><span class="wikilink">CIDR 记法</span></td></tr>
+    </tbody>
+  </table>
+  <aside class="callout" data-callout="warning">
+    <p class="callout-title">常见误区</p>
+    <p>不要误以为子网掩码只能以 8 位整字节（<code>/8</code>、<code>/16</code>、<code>/24</code>）为边界。CIDR 支持任意前缀长度（如 <code>/26</code> 对应 <code>255.255.255.192</code>），计算时应先转成二进制再执行按位与。</p>
+  </aside>
+  <p class="note-h2">四、课后自测</p>
+  <details class="callout" data-callout="question">
+    <summary class="callout-title">自测 1：255.255.255.0 对应多少位 CIDR 网络前缀？</summary>
+    <p>对应 <code>/24</code>（24 位）。因为点分十进制中的每个 <code>255</code> 在二进制中等于 8 个连续的 <code>1</code>，前三个字节共有 3 × 8 = 24 个 <code>1</code>，最后一个字节 <code>0</code> 全为 <code>0</code>。</p>
+  </details>
+  <details class="callout" data-callout="question">
+    <summary class="callout-title">自测 2：若主机地址写为 10.24.56.77/26，它的子网掩码和网络地址分别是什么？</summary>
+    <p>子网掩码为 <code>255.255.255.192</code>（前 26 位为 <code>1</code>，第 4 字节为 <code>11000000</code> = 192）。第 4 字节 <code>77</code>（<code>01001101</code>）与 <code>11000000</code> 按位与得到 <code>01000000</code> = <code>64</code>，因此网络地址为 <code>10.24.56.64</code>。</p>
+  </details>
+</article>
+      </div>
+    </div>
+    <a class="example-download" href="examples/demo-subnet-mask.md" download>下载课件笔记（.md）</a>
   </template>
 
-  <template id="example-json-canvas">
-    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  <template id="example-json-canvas" data-example-label="示意课件案例">
+    <h3 class="example-title">把「协议分层与封装」画成可编辑画布</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-encapsulation-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-encapsulation-zh.webp" alt="放大双语示意课件，源端到目的端的封装与解封装示意图" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
+        </figure>
+      </div>
+      <div class="example-panel example-output">
+        <h4>画布预览</h4>
+<figure class="canvas-preview" data-canvas-src="examples/demo-encapsulation.canvas">
+  <ol class="canvas-fallback">
+    <li>应用层 Application PDU：报文 message（M）</li>
+    <li>传输层 Transport PDU：报文段 segment（Ht + M）</li>
+    <li>网络层 Network PDU：数据报 datagram（Hn + Ht + M）</li>
+    <li>链路层 / 物理层 Link &amp; Physical PDU：帧 frame（Hl + Hn + Ht + M）</li>
+    <li>链路层 &amp; 物理层 Link / Physical 检查并转发帧（不解析 Hn）</li>
+    <li>网络层 Network 读取首部 Hn（Router reads Hn） 处理数据报 Hn + Ht + M 并选路</li>
+    <li>链路层 / 物理层 Link &amp; Physical 去掉首部 Hl，上交数据报 Hn + Ht + M</li>
+    <li>应用层 Application 接收完整报文 message（M）</li>
+  </ol>
+  <figcaption>发送端每层逐级添加首部（Ht、Hn、Hl）；中间节点仅解封到自身所在层（交换机到链路层，路由器读取 Hn）；接收端自底向上逐层去掉对应首部。</figcaption>
+</figure>
+      </div>
+    </div>
+    <a class="example-download" href="examples/demo-encapsulation.canvas" download>下载封装画布（.canvas）</a>
   </template>
 
-  <template id="example-create-flash-cards">
-    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  <template id="example-create-flash-cards" data-example-label="示意课件案例">
+    <h3 class="example-title">用 10 张 Anki 闪卡复习网络基础</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-switching-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-switching-zh.webp" alt="放大双语示意课件，比较资源预留和按需使用" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
+        </figure>
+      </div>
+      <div class="example-panel example-output">
+        <h4>Anki 闪卡预览（10 张）</h4>
+<ol class="flashcard-deck">
+  <li><details class="flashcard"><summary>正面：传输层在应用层报文 M 前添加首部 Ht 后，形成的数据单元称为什么？</summary><p>背面：报文段（segment）</p></details></li>
+  <li><details class="flashcard"><summary>正面：网络层在报文段前添加首部 Hn 后，形成的数据单元称为什么？</summary><p>背面：数据报（datagram）</p></details></li>
+  <li><details class="flashcard"><summary>正面：链路层在数据报前添加首部 Hl 后，形成的数据单元称为什么？</summary><p>背面：帧（frame）</p></details></li>
+  <li><details class="flashcard"><summary>正面：在五层协议栈中，交换机和路由器分别检查到哪一层？</summary><p>背面：交换机检查到链路层，路由器检查到网络层（读取 Hn）</p></details></li>
+  <li><details class="flashcard"><summary>正面：电路交换与分组交换在路径资源分配上的核心区别是什么？</summary><p>背面：电路交换在整个会话期间预留带宽与缓存；分组交换按需共享链路，不提前预留</p></details></li>
+  <li><details class="flashcard"><summary>正面：在分组交换中，当多个分组同时到达繁忙的输出链路时会发生什么？</summary><p>背面：后到的分组进入输出缓存队列，排队等待发送</p></details></li>
+  <li><details class="flashcard"><summary>正面：IPv4 子网掩码中前面连续的 1 和后面连续的 0 分别标记地址的哪两部分？</summary><p>背面：前面连续的 1 标记网络前缀部分，后面连续的 0 标记主机标识部分</p></details></li>
+  <li><details class="flashcard"><summary>正面：如何根据 IPv4 地址和子网掩码计算出所属的网络地址？</summary><p>背面：将 32 位 IPv4 地址与子网掩码执行按位与（AND），清零主机位</p></details></li>
+  <li><details class="flashcard"><summary>正面：CIDR 记法中斜线后的数字（如 10.24.56.77/24 中的 24）代表什么？</summary><p>背面：对应子网掩码中前面连续 1 的位数（即网络前缀长度）</p></details></li>
+  <li><details class="flashcard"><summary>正面：常见 CIDR 前缀 /8、/16、/24 分别对应什么点分十进制子网掩码？</summary><p>背面：/8 对应 255.0.0.0，/16 对应 255.255.0.0，/24 对应 255.255.255.0</p></details></li>
+</ol>
+      </div>
+    </div>
+    <a class="example-download" href="examples/demo-network-anki.csv" download>下载 10 张课件闪卡（.csv）</a>
   </template>
 
-  <template id="example-create-quiz" data-example-label="示意课件案例"><h3 class="example-title">用课件里的地址自测 CIDR</h3>
+  <template id="example-create-quiz" data-example-label="示意课件案例">
+    <h3 class="example-title">用 6 道选择与计算题自测子网与 CIDR</h3>
     <div class="example-panels">
       <div class="example-panel">
         <h4>示意课件（双语）</h4>
         <figure class="courseware-page">
           <a href="assets/demo/demo-cidr-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-cidr-zh.webp" alt="放大双语示意课件，以 10.24.56.77/24 说明 CIDR 记法" width="2000" height="1125" loading="lazy"></a>
-          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
         </figure>
-        <p class="example-note">右侧笔记由真实课程课件生成，这里换成同主题示意页。</p>
       </div>
       <div class="example-panel example-output">
-        <h4>学习目标与自测</h4>
-        <p>把 IPv4 前缀长度换算成点分十进制掩码，并求出网络地址。</p>
-        <p>课件里的 <code>10.24.56.77/24</code>，对应的掩码和网络地址分别是什么？</p>
-        <details class="example-reveal"><summary>展开参考答案</summary><p>掩码是 <code>255.255.255.0</code>。前 24 位保留，后 8 位置 0，得到网络地址 <code>10.24.56.0</code>。</p></details>
+        <h4>自测题预览（6 题）</h4>
+<ol class="quiz-list">
+  <li>
+    <p class="quiz-q">（选择题）关于 32 位 IPv4 子网掩码的结构，下列哪项描述是正确的？</p>
+    <ol class="quiz-options" type="A">
+      <li>前面连续的 1 标记主机部分，后面连续的 0 标记网络部分</li>
+      <li>前面连续的 1 标记网络前缀部分，后面连续的 0 标记主机标识部分</li>
+      <li>1 和 0 可以交替出现在掩码的任意位置以灵活分配主机</li>
+      <li>将 IP 地址与掩码按位或（OR）即可清零主机位得到网络地址</li>
+    </ol>
+    <details class="example-reveal"><summary>参考答案</summary><p>B。解析：子网掩码用前面连续的 1 标记网络部分，用后面连续的 0 标记主机部分；将 32 位 IPv4 地址与子网掩码执行按位与（AND）运算，主机位与 0 相与后被清零，从而得到所属网络地址。</p></details>
+  </li>
+  <li>
+    <p class="quiz-q">（选择题）以下哪一个 32 位二进制序列是合法的 IPv4 子网掩码？</p>
+    <ol class="quiz-options" type="A">
+      <li>11111111.11111111.11110000.00000000</li>
+      <li>11111111.11111111.00001111.00000000</li>
+      <li>11111111.11111110.11111111.00000000</li>
+      <li>00000000.11111111.11111111.11111111</li>
+    </ol>
+    <details class="example-reveal"><summary>参考答案</summary><p>A。解析：合法的 IPv4 子网掩码必须满足“前导连续为 1、尾随连续为 0”。选项 A 为 20 个连续的 1 后接 12 个连续的 0（对应 255.255.240.0）；选项 B 与 C 的 1 比特不连续，选项 D 为前导 0，均不符合子网掩码定义。</p></details>
+  </li>
+  <li>
+    <p class="quiz-q">（计算题）已知主机 IPv4 地址为 10.24.56.77，子网掩码为 255.255.255.0。请写出两者的 32 位二进制表示，并计算按位与（AND）后的网络地址。</p>
+    <details class="example-reveal"><summary>参考答案</summary><p>网络地址为 10.24.56.0。解析：IPv4 地址 10.24.56.77 的二进制为 00001010.00011000.00111000.01001101，子网掩码 255.255.255.0 的二进制为 11111111.11111111.11111111.00000000。逐位执行 AND 后，前 24 位保持不变，最后 8 位 01001101 &amp; 00000000 清零为 00000000，合起来是 00001010.00011000.00111000.00000000，即点分十进制 10.24.56.0。</p></details>
+  </li>
+  <li>
+    <p class="quiz-q">（选择题）CIDR 记法 172.16.35.42/20 中的前缀长度 /20 对应的点分十进制子网掩码是哪一个？</p>
+    <ol class="quiz-options" type="A">
+      <li>255.255.0.0</li>
+      <li>255.255.240.0</li>
+      <li>255.255.248.0</li>
+      <li>255.255.255.0</li>
+    </ol>
+    <details class="example-reveal"><summary>参考答案</summary><p>B。解析：前缀 /20 表示掩码前 20 位为连续的 1（即前两个字节各 8 位全 1，第三个字节前 4 位为 1、后 4 位为 0，第四个字节全 0）。第三个字节二进制 11110000 等于 128 + 64 + 32 + 16 = 240，因此对应子网掩码为 255.255.240.0。</p></details>
+  </li>
+  <li>
+    <p class="quiz-q">（计算题）请计算 10.24.56.77/26 对应的点分十进制子网掩码、网络地址以及该子网最多可分配给主机使用的 IP 地址数量。</p>
+    <details class="example-reveal"><summary>参考答案</summary><p>子网掩码为 255.255.255.192，网络地址为 10.24.56.64，可用主机数为 62 个。解析：/26 表示前 26 位为 1，第四个字节掩码为 11000000（128 + 64 = 192）。第 4 字节 77（二进制 01001101）与 11000000 按位与得 01000000（64），故网络地址为 10.24.56.64。主机位共有 32 - 26 = 6 位，总地址数为 2<sup>6</sup> = 64 个，减去全 0 网络地址和全 1 广播地址（10.24.56.127），共 62 个可用主机地址。</p></details>
+  </li>
+  <li>
+    <p class="quiz-q">（计算题）两台主机分别配置为 172.16.35.42/20 与 172.16.45.10/20。它们是否位于同一个 IPv4 子网中？请通过计算网络地址说明理由。</p>
+    <details class="example-reveal"><summary>参考答案</summary><p>位于同一个子网中（网络地址均为 172.16.32.0）。解析：/20 对应的子网掩码为 255.255.240.0，第 3 字节掩码为 11110000。第一台主机第 3 字节 35（00100011）与 11110000 按位与得 00100000（32）；第二台主机第 3 字节 45（00101101）与 11110000 按位与同样得 00100000（32）。两者网络地址均为 172.16.32.0，因此属于同一子网。</p></details>
+  </li>
+</ol>
       </div>
     </div>
+    <a class="example-download" href="examples/demo-cidr-quiz.md" download>下载 CIDR 自测题（.md）</a>
   </template>
 
-  <template id="example-create-reading-plan" data-example-label="示意课件案例"><h3 class="example-title">从课件的 CIDR 记法读到路由汇总</h3>
-    <div class="example-panels example-panels-reading">
+  <template id="example-create-reading-plan" data-example-label="示意课件案例">
+    <h3 class="example-title">从子网掩码与 CIDR 延伸到三阶段阅读路线</h3>
+    <div class="example-panels">
       <div class="example-panel">
         <h4>示意课件（双语）</h4>
         <figure class="courseware-page">
           <a href="assets/demo/demo-cidr-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-cidr-zh.webp" alt="放大双语示意课件，CIDR 斜线后面的数字表示网络前缀位数" width="2000" height="1125" loading="lazy"></a>
-          <figcaption>示意课件 · 为公开展示自制的同主题页面</figcaption>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
         </figure>
-        <p class="example-note">右侧笔记由真实课程课件生成，这里换成同主题示意页。</p>
       </div>
       <div class="example-panel example-output">
         <h4>三阶段阅读路线</h4>
-        <ol class="example-reading">
-          <li><strong>核心</strong>　先弄懂 IPv4 前缀与子网。<a href="https://gaia.cs.umass.edu/kurose_ross/videos/4/" target="_blank" rel="noopener noreferrer">Kurose 与 Ross：网络层第 4 章</a></li>
-          <li><strong>延伸</strong>　用前缀记法解释路由如何汇总。<a href="https://www.rfc-editor.org/rfc/rfc4632.html#section-4" target="_blank" rel="noopener noreferrer">RFC 4632 §4：地址分配与路由聚合</a></li>
-          <li><strong>探索</strong>　当目标地址匹配多条路由，理解路由器怎么选。<a href="https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3" target="_blank" rel="noopener noreferrer">RFC 1812 §5.2.4.3：下一跳选择</a></li>
-        </ol>
+<ol class="reading-stages">
+  <li>
+    <p class="stage-name">核心（PHASE 1: Core Reading）</p>
+    <p>先通过公开教材与课程视频，把子网掩码、CIDR 前缀与 IP 转发基础概念连成体系。</p>
+    <ul>
+      <li><a href="https://book.systemsapproach.org/internetworking/basic-ip.html" target="_blank" rel="noopener noreferrer">Computer Networks: A Systems Approach · 3.3 Internet (IP)</a> — 选读原因：精读 <code>3.3.5 Subnetting and Classless Addressing</code>，把掩码按位与和无类别编址衔接到 IP 转发流程。</li>
+      <li><a href="https://intronetworks.cs.luc.edu/current2/uhtml/ipv4.html" target="_blank" rel="noopener noreferrer">An Introduction to Computer Networks · 9 IP version 4</a> — 选读原因：精读 <code>9.5 The Classless IP Delivery Algorithm</code> 与 <code>9.6 IPv4 Subnets</code>，手把手练熟非整字节前缀划分。</li>
+      <li><a href="https://gaia.cs.umass.edu/kurose_ross/videos/4/" target="_blank" rel="noopener noreferrer">Kurose &amp; Ross：Network Layer - Data Plane</a> — 选读原因：观看 <code>The Internet Protocol.</code> 配套讲解视频，直观巩固 IPv4 地址结构与 CIDR 前缀记法。</li>
+    </ul>
+  </li>
+  <li>
+    <p class="stage-name">延伸（PHASE 2: Extended Reading）</p>
+    <p>阅读制定 CIDR 与子网划分的一手 RFC 文档，理解前缀聚合和私有地址分配背后的设计动机。</p>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc4632.html" target="_blank" rel="noopener noreferrer">RFC 4632 · Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan</a> — 选读原因：读 Section 3 与 Section 4，理解前缀聚合怎样压缩互联网骨干路由表规模。</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc950.html" target="_blank" rel="noopener noreferrer">RFC 950 · Internet Standard Subnetting Procedure</a> — 选读原因：读 Section 2，回顾早期有类网络内部引入子网掩码位运算的设计动机与标准步骤。</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc1918.html" target="_blank" rel="noopener noreferrer">RFC 1918 · Address Allocation for Private Internets</a> — 选读原因：读 Section 3，了解算例 <code>10.24.56.77/24</code> 所属的私有地址空间如何在局域网内自由划分子网。</li>
+    </ul>
+  </li>
+  <li>
+    <p class="stage-name">探索（PHASE 3: Exploratory Reading）</p>
+    <p>进一步探索路由器最长前缀匹配实现、CIDR 历史演进与特殊前缀工程实践。</p>
+    <ul>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc1812.html" target="_blank" rel="noopener noreferrer">RFC 1812 · Requirements for IP Version 4 Routers</a> — 选读原因：查阅 Section 5.2.4.3（<code>Next Hop Address</code>），掌握多条 CIDR 路由重叠时如何执行最长前缀匹配。</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc1519.html" target="_blank" rel="noopener noreferrer">RFC 1519 · Classless Inter-Domain Routing (CIDR): an Address Assignment and Aggregation Strategy</a> — 选读原因：读 Section 1 与 Section 3，体会 1993 年应对 IPv4 地址枯竭与路由表膨胀的工程权衡。</li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc3021.html" target="_blank" rel="noopener noreferrer">RFC 3021 · Using 31-Bit Prefixes on IPv4 Point-to-Point Links</a> — 选读原因：读 Section 1–2，探索点对点链路如何突破“减去网络与广播地址”的常规限制并采用 <code>/31</code>。</li>
+    </ul>
+  </li>
+</ol>
       </div>
     </div>
+    <a class="example-download" href="examples/demo-cidr-reading-plan.md" download>下载阅读路线（.md）</a>
   </template>
   <template id="example-cumcm-abc">
     <h3 class="example-title">给三栋宿舍选一个饮水点</h3>
@@ -234,8 +465,13 @@
       </div>
       <div class="example-panel example-output">
         <h4>写出模型与检验</h4>
-        <p>把每栋宿舍的人数乘以到候选点的时间，再相加。目标是让所有人的步行时间总和最小。</p>
-        <details class="example-reveal"><summary>宿舍 3 多来 10 人，选址会变吗？</summary><p>会。原来 A 是 620 人·分钟，B 是 630。多 10 人后，A 增至 700，B 增至 670，改选 B。</p></details>
+        <article class="note-preview">
+          <p>把每栋宿舍的人数乘以到候选点的时间，再相加。目标是让所有人的步行时间总和最小。</p>
+          <details class="callout" data-callout="question">
+            <summary class="callout-title">宿舍 3 多来 10 人，选址会变吗？</summary>
+            <p>会。原来 A 是 620 人·分钟，B 是 630。多 10 人后，A 增至 700，B 增至 670，改选 B。</p>
+          </details>
+        </article>
       </div>
     </div>
   </template>
@@ -249,14 +485,184 @@
       </div>
       <div class="example-panel example-output">
         <h4>从数值结果到交付材料</h4>
-        <p>摘要说明比较条件、模型和结果。备忘录给交通组写明建议、理由和试点怎么做。</p>
-        <details class="example-reveal"><summary>可以怎么写结果和建议？</summary><p lang="en">Under equal budgets, demand-based redistribution reduced stockouts by 40%, from 20 to 12, in a one-day simulation.</p><p>给交通组的建议可以写成先选少量站点试点，记录多天缺车次数，再判断是否扩大范围。</p></details>
+        <article class="note-preview">
+          <p>摘要说明比较条件、模型和结果。备忘录给交通组写明建议、理由和试点怎么做。</p>
+          <details class="callout" data-callout="example">
+            <summary class="callout-title">可以怎么写结果和建议？</summary>
+            <p lang="en">Under equal budgets, demand-based redistribution reduced stockouts by 40%, from 20 to 12, in a one-day simulation.</p>
+            <p>给交通组的建议可以写成先选少量站点试点，记录多天缺车次数，再判断是否扩大范围。</p>
+          </details>
+        </article>
       </div>
     </div>
   </template>
 
-  <template id="example-ingest-lecture">
-    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  <template id="example-ingest-lecture" data-example-label="示意课件案例">
+    <h3 class="example-title">把整份示意课件整理成讲透优先讲义</h3>
+    <div class="example-panels">
+      <div class="example-panel">
+        <h4>示意课件（双语）</h4>
+        <figure class="courseware-page">
+          <a href="assets/demo/demo-subnet-mask-zh.webp" target="_blank" rel="noopener noreferrer"><img src="assets/demo/demo-subnet-mask-zh.webp" alt="放大双语示意课件，子网掩码和 IP 地址的二进制示例" width="2000" height="1125" loading="lazy"></a>
+          <figcaption>示意课件 · 为公开展示自制</figcaption>
+        </figure>
+      </div>
+      <div class="example-panel example-output">
+        <h4>讲透优先讲义预览</h4>
+<article class="note-preview">
+  <dl class="note-props">
+    <div><dt>type</dt><dd>lecture</dd></div>
+    <div><dt>course</dt><dd>NET101</dd></div>
+    <div><dt>week</dt><dd>1</dd></div>
+    <div><dt>lecture</dt><dd>L01</dd></div>
+    <div><dt>title_zh</dt><dd>协议分层、交换方式与 IPv4 寻址</dd></div>
+    <div><dt>date</dt><dd>2026-11-30</dd></div>
+  </dl>
+  <p class="note-h1">协议分层、交换方式与 IPv4 寻址 / Protocol Layering, Switching, and IPv4 Addressing</p>
+  <aside class="callout" data-callout="abstract">
+    <p class="callout-title">本节定位</p>
+    <ul>
+      <li><strong>在课程中的位置</strong>: 第 1 周, L01</li>
+      <li><strong>前置知识</strong>: <span class="wikilink">计算机系统基础</span>, <span class="wikilink">二进制与位运算</span></li>
+      <li><strong>本节核心</strong>: 理解网络数据如何逐层封装、链路如何在电路交换与分组交换之间权衡共享，以及如何用子网掩码与 CIDR 划分 IPv4 地址。</li>
+      <li><strong>后续联系</strong>: 为传输层可靠传输、网络层最长前缀匹配（LPM）与路由聚合提供基础模型。</li>
+    </ul>
+  </aside>
+  <p class="note-h2">知识块 1 — 协议分层与端到端封装 / 解封（p.1）</p>
+  <p><strong>一句话直觉</strong>: 寄国际包裹时，里层写信（应用层），外面套信封写收件人端口（传输层），再装进纸箱写目的地城市（网络层），最后贴上本段快递单（链路层）；途中中转站只拆最外几层看地址，收件人再由外向内逐层拆开。</p>
+  <p><strong>为什么需要它</strong>: 如果所有网络硬件与软件细节都混成一团，每换一种物理媒介（光纤、Wi-Fi、以太网）就要重写上层应用程序。分层后，每一层只需专注自己的职责并向上一层提供标准服务，各层之间通过首部（Header）传递控制信息。</p>
+  <p>根据课件示意的五层协议栈（p.1），从上到下依次为：<span class="wikilink">应用层（Application）</span>、<span class="wikilink">传输层（Transport）</span>、<span class="wikilink">网络层（Network）</span>、<span class="wikilink">链路层（Link）</span> 和 <span class="wikilink">物理层（Physical）</span>。各层数据单元（PDU，Protocol Data Unit）名称与封装过程如下：</p>
+  <ul>
+    <li><strong>发送端封装（Encapsulation）</strong>：应用层生成原始报文 <strong>message（M）</strong>；传输层添加传输层首部 <code>Ht</code> 形成 <strong>segment（报文段）</strong>；网络层添加网络层首部 <code>Hn</code> 形成 <strong>datagram（数据报）</strong>；链路层添加链路层首部 <code>Hl</code> 形成 <strong>frame（帧）</strong>，随后交由物理层发送（p.1）。</li>
+    <li><strong>中间节点按层查看</strong>：并非所有设备都要处理全部五层。<span class="wikilink">交换机（Switch）</span> 仅包含链路层与物理层；<span class="wikilink">路由器（Router）</span> 包含网络层、链路层与物理层，因此路由器只读取并处理网络层首部 <code>Hn</code>（<code>Router reads Hn</code>，p.1），无需拆解传输层首部 <code>Ht</code> 或应用层载荷 <code>M</code>。</li>
+    <li><strong>接收端解封（Decapsulation）</strong>：目的主机（Destination Host）自物理层向上逐层剥离与本层匹配的首部——链路层去掉 <code>Hl</code>、网络层去掉 <code>Hn</code>、传输层去掉 <code>Ht</code>，最终将纯净的应用层报文 <code>M</code> 交给应用程序（p.1）。</li>
+  </ul>
+  <p><strong>走一遍例子</strong>: 假设 Source Host 发送一份包含网页请求的报文 <code>M</code> 到 Destination Host：</p>
+  <ol>
+    <li>Source Host 自顶向下封装：<code>M</code> → <code>Ht | M</code>（segment）→ <code>Hn | Ht | M</code>（datagram）→ <code>Hl | Hn | Ht | M</code>（frame），从物理层发出。</li>
+    <li>帧到达 Switch：Switch 解封到链路层检查 <code>Hl</code> 后将其转发，不解析 <code>Hn</code> 和 <code>Ht</code>。</li>
+    <li>数据进入 Router：Router 自物理层、链路层向上处理到网络层，读取 <code>Hn</code> 中的目的 IP 地址完成选路，再重新封装新的链路层首部发往下一跳（p.1 图示展示路由器拆出 <code>Hn | Ht | M</code> 读取 <code>Hn</code>）。</li>
+    <li>Destination Host 收到帧后，自底向上依次剥离 <code>Hl</code>、<code>Hn</code>、<code>Ht</code>，把还原出的 <code>M</code> 交给目标应用进程。</li>
+  </ol>
+  <aside class="callout" data-callout="warning">
+    <p class="callout-title">常见坑</p>
+    <ol>
+      <li><strong>误以为路由器会检查应用数据 <code>M</code> 或传输层端口 <code>Ht</code></strong>：在标准分层模型中，传统三层路由器只看网络层首部 <code>Hn</code> 做转发决策，不介入端到端传输层状态。</li>
+      <li><strong>把每层的 PDU 名字混用</strong>：<code>message</code> 属于应用层、<code>segment</code> 属于传输层、<code>datagram</code> 属于网络层、<code>frame</code> 属于链路层，考试和排错时常通过名称直接区分所在层级。</li>
+    </ol>
+  </aside>
+  <p class="note-h2">知识块 2 — 电路交换与分组交换（p.2）</p>
+  <p><strong>一句话直觉</strong>: 电路交换像打电话前先为你单独包下整条专属车道，不管你此刻有没有说话车道都占着；分组交换像所有快递包裹混装上同一条高速公路，谁有货谁上路，车多时就在收费站排队。</p>
+  <p><strong>为什么需要它</strong>: 早期电话网面向恒定速率的语音通话，需要严格稳定的带宽和极小抖动；而计算机数据通信大多是突发性的（例如刷网页时点一下加载几秒、随后静默阅读几十秒）。如果为突发流量长期预留整条路径，链路利用率会极低，因此需要按需共享的分组交换。</p>
+  <ul>
+    <li><strong><span class="wikilink">电路交换（Circuit Switching）</span></strong>：在整个通信会话期间，为端到端路径预先保留专用资源，包括链路带宽与路由器缓存（p.2）。若链路当前可用资源已满，新的会话请求将被直接阻塞（New session blocked if full）。</li>
+    <li><strong><span class="wikilink">分组交换（Packet Switching）</span></strong>：不预先为任何数据流预留容量，所有用户按需共享网络链路（p.2）。数据切分为一个个独立分组发送；当多个分组同时到达一条繁忙的输出链路时，后到的分组先进入输出端口的缓存队列（Buffer Queue）排队，等待逐个发送（p.2）。</li>
+  </ul>
+  <p><strong>代入算一次</strong>: 假设一条共享链路的传输速率为 10 Mbps，每位用户活跃发送时需要 1 Mbps，且平时仅在 10% 的时间发送数据：</p>
+  <ul>
+    <li>采用<strong>电路交换</strong>：链路必须为每位用户固定预留 1 Mbps 带宽，因此同时最多只允许 10 个会话接入；第 11 位用户发起会话时会被阻塞，即使其余 10 位用户此时大多数处于静默状态。</li>
+    <li>采用<strong>分组交换</strong>：由于每位用户同时活跃的概率只有 0.1，系统可以接入远多于 10 个用户（例如 35 个用户同时活跃超过 10 人的概率极低），链路在绝大多数时刻都能按需共享；偶尔瞬时并发超过 10 个分组时，多余分组暂存缓存队列依次发送。</li>
+  </ul>
+  <table class="note-table">
+    <thead>
+      <tr><th>对比维度</th><th>电路交换（Circuit Switching）</th><th>分组交换（Packet Switching）</th><th>什么时候用哪个 / 怎么区分</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>路径资源分配</td><td>整个会话期间预留链路带宽与缓存（p.2）</td><td>按需共享网络链路，不提前预留（p.2）</td><td>看建链阶段是否锁定专用带宽</td></tr>
+      <tr><td>输出链路繁忙时</td><td>资源已满时新会话被阻塞（p.2）</td><td>后到分组进入缓存队列排队等待发送（p.2）</td><td>电路交换“拒之门外”，分组交换“进队等候”</td></tr>
+      <tr><td>适用特征</td><td>连续恒定流量、要求零排队抖动（如传统语音电路）</td><td>突发性互联网数据流，追求高链路利用率</td><td>现代互联网核心采用分组交换</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout" data-callout="warning">
+    <p class="callout-title">常见坑</p>
+    <p>分组交换“不预留资源”并不等于“永远不会拥塞或丢包”。当多个分组集中涌向同一繁忙输出链路时，缓存队列变长会导致<strong>排队时延</strong>增加；如果并发突发流量持续超出缓存队列容量，后续到达的分组甚至会被丢弃。</p>
+  </aside>
+  <p class="note-h2">知识块 3 — IPv4 子网掩码与 CIDR 记法（pp.3–4）</p>
+  <p><strong>一句话直觉</strong>: 子网掩码就像一把“二进制尺子”，用左边一串连续的 <code>1</code> 框出“所在街道（网络前缀）”，用右边一串连续的 <code>0</code> 留给“门牌号（主机标识）”；CIDR 斜线后面的数字，只是直接报出这把尺子里有几个 <code>1</code>。</p>
+  <p><strong>为什么需要它</strong>: 路由器转发表不需要记住全球几十亿台具体主机的地址，只需知道“发往某一片网络前缀的流量走哪个出口”。把 32 位 IPv4 地址切分成网络前缀和主机标识两部分，就能让同属一个子网的主机共享同一条路由表项。</p>
+  <p class="note-h3">3.1 子网掩码与按位与运算（p.3）</p>
+  <ul>
+    <li><strong>结构规则</strong>：<span class="wikilink">子网掩码（Subnet Mask）</span> 同样是一个 32 位二进制数，前面连续的 <code>1</code> 比特标记<strong>网络部分（Network Prefix）</strong>，后面连续的 <code>0</code> 比特标记<strong>主机部分（Host Identifier）</strong>（p.3）。</li>
+    <li><strong>求网络地址</strong>：将 32 位 IPv4 地址与 32 位子网掩码做<strong>按位与（Bitwise AND）</strong>运算。任何比特与 <code>1</code> 相与保持不变，与 <code>0</code> 相与必定归 <code>0</code>，从而清零主机位、直接得到该主机所在的网络地址（p.3）。</li>
+  </ul>
+  <pre class="note-code"><code>Network Address = IP Address &amp; Subnet Mask</code></pre>
+  <p><strong>解读</strong>: IP Address 为主机的 32 位 IPv4 地址，Subnet Mask 为 32 位子网掩码，&amp; 表示逐比特执行逻辑与运算。</p>
+  <p><strong>走一遍例子（Slide 3 二进制算例）</strong>: 计算 <code>10.24.56.77</code> 在掩码 <code>255.255.255.0</code>（24 个网络位 <code>1</code> + 8 个主机位 <code>0</code>）下的网络地址：</p>
+  <ol>
+    <li>转为二进制：
+      <ul>
+        <li>IPv4 地址 <code>10.24.56.77</code> = <code>00001010.00011000.00111000.01001101</code></li>
+        <li>子网掩码 <code>255.255.255.0</code> = <code>11111111.11111111.11111111.00000000</code></li>
+      </ul>
+    </li>
+    <li>逐位做 AND：前 24 位与 <code>1</code> 相与保持原值 <code>00001010.00011000.00111000</code>，最后 8 位 <code>01001101</code> 与 <code>00000000</code> 相与全部清零为 <code>00000000</code>。</li>
+    <li>转回点分十进制：得到网络地址 <code>10.24.56.0</code>（p.3）。</li>
+  </ol>
+  <p class="note-h3">3.2 CIDR 无类别域间路由记法（p.4）</p>
+  <ul>
+    <li><strong>定义</strong>：<span class="wikilink">无类别域间路由（Classless Inter-Domain Routing, CIDR）</span> 记法在 IPv4 地址后添加一个正斜线 <code>/</code> 和网络前缀的比特位数 p（即 <code>a.b.c.d/p</code>），用来直接指明对应子网掩码中前面连续 <code>1</code> 的数量（p.4）。</li>
+    <li><strong>示例</strong>：<code>10.24.56.77/24</code> 中，前缀 <code>/24</code> 表示 24 个连续的 <code>1</code>，对应子网掩码 <code>255.255.255.0</code>；保留前 24 位、将后 8 位置 0，得到网络地址 <code>10.24.56.0</code>（p.4）。</li>
+  </ul>
+  <p>该子网的可用主机数公式为：Usable Hosts = 2<sup>32 - p</sup> - 2</p>
+  <p><strong>解读</strong>: p 为 CIDR 前缀长度（网络位位数），32 - p 为主机位位数；2<sup>32-p</sup> 是子网总地址数，减去的 2 个特殊地址分别是全 <code>0</code> 主机位的<strong>网络地址</strong>和全 <code>1</code> 主机位的<strong>广播地址</strong>。</p>
+  <p><strong>代入算一次</strong>:</p>
+  <ul>
+    <li>对课件示例 <code>/24</code>：主机位 32 - 24 = 8 位，共有 2<sup>8</sup> - 2 = 254 个可用主机地址（网络地址 <code>10.24.56.0</code>，广播地址 <code>10.24.56.255</code>）。</li>
+    <li>拓展非整字节掩码 <code>/26</code>：若同一 IP 写成 <code>10.24.56.77/26</code>，前 26 位为 <code>1</code>（掩码第四字节为 <code>11000000</code> = 128+64 = 192，即 <code>255.255.255.192</code>）。第 4 字节 <code>77</code>（<code>01001101</code>）保留前 2 位 <code>01</code>、清零后 6 位得 <code>01000000</code> = <code>64</code>，故网络地址为 <code>10.24.56.64</code>，可用主机数为 2<sup>32-26</sup> - 2 = 62 个。</li>
+  </ul>
+  <p>课件给出的常用前缀与掩码对照（p.4）：</p>
+  <table class="note-table">
+    <thead>
+      <tr><th>CIDR 前缀</th><th>网络位 1 个数</th><th>主机位 0 个数</th><th>点分十进制子网掩码</th><th>总地址数 (2<sup>32-p</sup>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/8</code></td><td>8</td><td>24</td><td><code>255.0.0.0</code></td><td>16,777,216</td></tr>
+      <tr><td><code>/16</code></td><td>16</td><td>16</td><td><code>255.255.0.0</code></td><td>65,536</td></tr>
+      <tr><td><code>/24</code></td><td>24</td><td>8</td><td><code>255.255.255.0</code></td><td>256</td></tr>
+    </tbody>
+  </table>
+  <aside class="callout" data-callout="warning">
+    <p class="callout-title">常见坑</p>
+    <ol>
+      <li><strong>误把子网掩码当成只能 8 位一整段划分</strong>：虽然 <code>/8</code>、<code>/16</code>、<code>/24</code> 最常见，但 CIDR 之所以叫“无类别（Classless）”，就是因为它支持从 <code>0</code> 到 <code>32</code> 之间任意长度的前缀（如 <code>/20</code> 对应 <code>255.255.240.0</code>、<code>/26</code> 对应 <code>255.255.255.192</code>）。</li>
+      <li><strong>忘记减去网络地址与广播地址</strong>：题目问“最多能分配给多少台主机”时，必须用 2<sup>32-p</sup> - 2，而不是直接写 2<sup>32-p</sup>。</li>
+    </ol>
+  </aside>
+  <aside class="callout" data-callout="tip">
+    <p class="callout-title">延伸（非 PPT 内容）</p>
+    <p>在路由器转发表中，使用 CIDR 后不同前缀可能发生重叠；路由器通过<strong>最长前缀匹配（Longest Prefix Matching, LPM）</strong>选择匹配位数最多的表项转发，并能将多个连续小前缀聚合成一条大前缀通告，从而缩减全球路由表规模。</p>
+  </aside>
+  <p class="note-h2">对比与总结</p>
+  <table class="note-table">
+    <thead>
+      <tr><th>核心主题</th><th>关键机制</th><th>常见误区</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>协议分层与封装（p.1）</td><td>发送端逐层加 <code>Ht</code>/<code>Hn</code>/<code>Hl</code>；交换机看到链路层，路由器读取 <code>Hn</code>；接收端逐层去首部</td><td>误以为路由器会解封装并读取传输层首部 <code>Ht</code></td></tr>
+      <tr><td>电路 vs 分组交换（p.2）</td><td>电路交换预留带宽与缓存（满则阻塞）；分组交换按需共享（忙则入队等待）</td><td>误以为分组交换完全不会出现延迟或拥塞</td></tr>
+      <tr><td>子网掩码与 CIDR（pp.3–4）</td><td>连续 <code>1</code> 标网络位、<code>0</code> 标主机位；IP 与掩码按位与得网络地址；<code>/p</code> 指定前缀位数</td><td>把 <code>/24</code> 与 IP 相与后误写成 <code>.1</code> 或忘记广播地址不可分配</td></tr>
+    </tbody>
+  </table>
+  <p class="note-h2">我的疑问</p>
+  <aside class="callout" data-callout="question">
+    <p class="callout-title">我的疑问</p>
+    <ol>
+      <li>在 p.1 封装示意中，为什么路由器只需读取 <code>Hn</code> 而不必处理 <code>Ht</code>？如果路由器上启用了基于端口号的防火墙或 NAT，它是否需要额外读取 <code>Ht</code>？</li>
+      <li>在 p.2 分组交换缓存队列满之后，路由器通常会采用哪种丢包策略（如尾丢弃 Tail Drop 或主动队列管理 AQM）？</li>
+      <li>如果两台主机分别配置为 <code>10.24.56.77/24</code> 与 <code>10.24.56.10/26</code>，它们分别算出的网络地址相同吗，直接通信时会不会出现路由不一致？</li>
+    </ol>
+  </aside>
+  <details class="callout" data-callout="note">
+    <summary class="callout-title">PPT 原文（Slides 1–4）</summary>
+    <p><strong>Slide 1 — Protocol Layering and Encapsulation</strong>: At the sender, each layer prepends a header; intermediate nodes inspect up to their layer; the receiver strips headers. Source Host (Application, Transport, Network, Link, Physical; message M, segment Ht+M, datagram Hn+Ht+M, frame Hl+Hn+Ht+M) → Switch (Link, Physical) → Router (Network, Link, Physical; Router reads Hn) → Destination Host. Encapsulation at sender: transport adds Ht, network adds Hn, and link adds Hl. Decapsulation at receiver: each layer strips its matching header on the way up.</p>
+    <p><strong>Slide 2 — Packet Switching and Circuit Switching</strong>: Circuit switching reserves end-to-end path resources, including link bandwidth and router buffers, for the entire session. Packet switching shares network links on demand without reserving capacity in advance for any flow. When several packets arrive at a busy outgoing link, later packets queue in a buffer and wait for transmission. Table: Property (Path resources / Busy outgoing link), Circuit Switching (Reserved for full session / New session blocked if full), Packet Switching (Shared on demand / Packets wait in buffer queue).</p>
+    <p><strong>Slide 3 — IPv4 Subnet Masks</strong>: A subnet mask splits a 32-bit IPv4 address into a network prefix and a host identifier. Leading consecutive 1 bits mark the network portion, while trailing 0 bits mark the host portion. Taking a bitwise AND of the IP address and mask clears the host bits to yield the network address. Binary Example: 24 network bits (1s) + 8 host bits (0s): IPv4 Address 10.24.56.77 (00001010.00011000.00111000.01001101), Subnet Mask 255.255.255.0 (11111111.11111111.11111111.00000000), Network (AND) 10.24.56.0 (00001010.00011000.00111000.00000000).</p>
+    <p><strong>Slide 4 — Classless Inter-Domain Routing (CIDR)</strong>: CIDR notation appends a forward slash and the network prefix bit count after an IPv4 address. The prefix length tells how many leading 1 bits appear in the corresponding subnet mask. Example: 10.24.56.77/24 — Prefix /24 means twenty-four 1 bits, matching subnet mask 255.255.255.0; Keeping the first 24 bits and clearing the last 8 bits yields network address 10.24.56.0. Common prefixes: /8 -&gt; 255.0.0.0, /16 -&gt; 255.255.0.0, /24 -&gt; 255.255.255.0.</p>
+  </details>
+</article>
+      </div>
+    </div>
+    <a class="example-download" href="examples/demo-network-lecture.md" download>下载完整讲义笔记（.md）</a>
   </template>
 
   <template id="example-ingest-tutorial">
@@ -265,7 +671,7 @@
 
   <template id="example-distill-principles">
     <h3 class="example-title">将 9 讲网络笔记蒸馏为第一原理与推导树</h3>
-    <div class="example-panels">
+    <div class="example-panels example-panels-result">
       <div class="example-panel">
         <h4>输入讲次清单（L00–L04C 共 9 讲）</h4>
         <ol class="example-states" aria-label="输入讲次清单">
@@ -283,14 +689,29 @@
       </div>
       <div class="example-panel example-output">
         <h4>第一原理与推导节选</h4>
-        <p><strong>根本公理（分组交换模型）</strong>：网络核心采用分组交换（Packet Switching），报文被切分为长度为 L 的分组独立转发，无须端到端独占物理电路。每个分组推入速率为 R 的物理链路所需耗时定义为传输时延：d<sub>trans</sub> = L / R；介质传播时延定义为 d<sub>prop</sub> = d / s。</p>
-        <p><strong>端到端多跳时延流水线推导</strong>：<br>
-        1. 分组在每一段链路 i 均需完整推入链路，耗费传输时延 L/R<sub>i</sub>。<br>
-        2. 分组在每段链路 i 介质中飞行，耗费传播时延 d<sub>i</sub>/s<sub>i</sub>。<br>
-        3. 沿途 Q-1 台交换机各产生处理时延 d<sub>proc, j</sub>。<br>
-        4. 忽略排队时延，多跳累加即得端到端时延：</p>
-        <p><code>d<sub>end-end</sub> = Σ<sub>i=1..Q</sub> L/R<sub>i</sub> + Σ<sub>i=1..Q</sub> d<sub>i</sub>/s<sub>i</sub> + Σ<sub>j=1..Q−1</sub> d<sub>proc, j</sub></code></p>
-        <details class="example-reveal"><summary>查看常见错警示</summary><p>存储转发网络中前一跳必须发完全部比特后一跳才能转发，因此多跳传输时延是串行累加而非仅取最大值。</p></details>
+        <article class="note-preview">
+          <p class="note-h1">§4 层次化子网划分与 MTU 分片推导</p>
+          <p>本章由层次化寻址公理 (1.7) 及分层封装公理 (1.6) 派生。</p>
+          <p class="note-h2">§4.1 子网借位与可用主机容量</p>
+          <p>给定前缀长度为 p 的无分类网段（CIDR），地址空间按 32 位全长细分。</p>
+          <p><strong>推导</strong>：</p>
+          <ol>
+            <li>剩余主机位数为 32 - p。</li>
+            <li>该网段所覆盖的连续 IP 地址总块大小为 2<sup>32-p</sup>：<p><code>B = 2<sup>32-p</sup> (4.1)</code></p></li>
+            <li>扣除全 0 网络地址与全 1 广播地址两个特殊保留项，实际可用主机数为：<p><code>N<sub>usable</sub> = 2<sup>32-p</sup> - 2 = B - 2 (4.2)</code></p></li>
+            <li>若需将前缀为 p 的网络划分为至少 K 个子网，需向主机位借取 b 位，借位数由对数向上取整决定：<p><code>b = ⌈log<sub>2</sub> K⌉ (4.3)</code></p></li>
+          </ol>
+          <p>此时新子网前缀扩展为 p<sub>new</sub> = p + b。</p>
+          <p class="note-h2">§6 公式索引</p>
+          <table class="note-table">
+            <thead><tr><th scope="col">主题</th><th scope="col">公式编号</th><th scope="col">物理意义与核心规则</th><th scope="col">出处</th></tr></thead>
+            <tbody>
+              <tr><td>寻址与子网</td><td>(4.1)</td><td>CIDR 子网地址区块总容量</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
+              <tr><td>寻址与子网</td><td>(4.2)</td><td>子网实际可用主机数（扣除网络与广播）</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T07_ip_subnetting_ensp</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
+              <tr><td>寻址与子网</td><td>(4.3)</td><td>划分 K 个子网需借取的主机位数</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
+            </tbody>
+          </table>
+        </article>
       </div>
     </div>
     <a class="example-download" href="examples/cst309-principles.md" download>下载课程原理总览（.md）</a>
@@ -298,7 +719,7 @@
 
   <template id="example-paper-lookup">
     <h3 class="example-title">按 DOI 查 Jacobson 的 1988 年拥塞控制论文</h3>
-    <div class="example-panels">
+    <div class="example-panels example-panels-result">
       <div class="example-panel">
         <h4>实际查询</h4>
         <p>通过 OpenAlex 按 DOI 查询开放获取和引用数，并用 Crossref 核对会议版的题名、作者和页码。</p>
@@ -306,12 +727,33 @@
       </div>
       <div class="example-panel example-output">
         <h4>会议论文记录</h4>
-        <p><strong>题名</strong>　Congestion avoidance and control<br><strong>作者</strong>　Van L. Jacobson（OpenAlex）<br><strong>出处</strong>　SIGCOMM ’88，314–329 页<br><strong>DOI</strong>　<code>10.1145/52324.52356</code></p>
-        <details class="example-reveal">
-          <summary>查看开放获取与引用数</summary>
-          <p><strong>引用数</strong>　3,516 次（OpenAlex，2026-11-30 查询）</p>
-          <p>OpenAlex 标记为 bronze，并记录了 <a href="https://dl.acm.org/doi/pdf/10.1145/52324.52356" target="_blank" rel="noopener noreferrer">ACM Digital Library PDF</a> 链接。</p>
-        </details>
+        <pre class="note-code"><code>{
+  "paper": {
+    "id": "https://openalex.org/W4231918747",
+    "doi": "https://doi.org/10.1145/52324.52356",
+    "title": "Congestion avoidance and control",
+    "publication_year": 1988,
+    "publication_date": "1988-08-01",
+    "cited_by_count": 3516,
+    "open_access": {
+      "is_oa": true,
+      "oa_status": "bronze",
+      "oa_url": "https://dl.acm.org/doi/pdf/10.1145/52324.52356",
+      "any_repository_has_fulltext": false
+    }
+  },
+  "openalex_author": "Van L. Jacobson",
+  "crossref_metadata": {
+    "container_title": "Symposium proceedings on Communications architectures and protocols",
+    "event": "SIGCOMM88: Communication Architecture and Protocols",
+    "publisher": "ACM",
+    "pages": "314-329"
+  },
+  "provenance": {
+    "openalex_query_date": "2026-11-30",
+    "crossref_query_date": "2026-11-30"
+  }
+}</code></pre>
       </div>
     </div>
     <a class="example-download" href="examples/jacobson-1988-lookup.json" download>下载检索记录（.json）</a>
@@ -319,7 +761,7 @@
 
   <template id="example-literature-review">
     <h3 class="example-title">TCP 拥塞控制小型文献梳理</h3>
-    <div class="example-panels">
+    <div class="example-panels example-panels-wide">
       <div class="example-panel">
         <h4>Crossref 检索</h4>
         <p><code>query.bibliographic=TCP congestion control</code></p>
@@ -327,18 +769,22 @@
         <p><a href="https://api.crossref.org/works?query.bibliographic=TCP%20congestion%20control&amp;filter=from-pub-date%3A1988-01-01%2Cuntil-pub-date%3A2016-12-31&amp;rows=5" target="_blank" rel="noopener noreferrer">打开同一条 Crossref 查询</a></p>
       </div>
       <div class="example-panel example-output">
-        <h4>人工选定的 5 篇里程碑</h4>
-        <p>按主题人工选定 5 篇文献，并逐篇通过 Crossref 核对 DOI、题名、年份和出处。对照各机制使用的拥塞信号。</p>
-        <details class="example-reveal">
-          <summary>查看所选文献</summary>
-          <ul>
-            <li><a href="https://doi.org/10.1145/52324.52356" target="_blank" rel="noopener noreferrer">Jacobson（1988）</a> · 慢启动与拥塞避免</li>
-            <li><a href="https://doi.org/10.1109/90.251892" target="_blank" rel="noopener noreferrer">Floyd 与 Jacobson（1993）</a> · RED</li>
-            <li><a href="https://doi.org/10.1109/49.464716" target="_blank" rel="noopener noreferrer">Brakmo 与 Peterson（1995）</a> · Vegas</li>
-            <li><a href="https://doi.org/10.1145/1400097.1400105" target="_blank" rel="noopener noreferrer">Ha 等（2008）</a> · CUBIC</li>
-            <li><a href="https://doi.org/10.1145/3012426.3022184" target="_blank" rel="noopener noreferrer">Cardwell 等（2016）</a> · BBR</li>
-          </ul>
-        </details>
+        <h4>人工选定的里程碑</h4>
+        <article class="note-preview">
+          <p>下表的 5 篇论文按主题人工选定，与检索接口返回的排序和首页结果独立。每篇 DOI 均通过 Crossref 内容协商复核题名、年份和出处。</p>
+          <table class="note-table">
+            <thead><tr><th scope="col">作者与年份</th><th scope="col">论文标题</th><th scope="col">出处</th><th scope="col">机制与观察信号</th><th scope="col">DOI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jacobson（1988）</th><td lang="en">Congestion avoidance and control</td><td>Symposium proceedings on Communications architectures and protocols（SIGCOMM ’88 会议论文集）</td><td>慢启动与拥塞避免。发送端借助 ACK 维持发送节奏，并在推断出拥塞后收缩窗口。</td><td><a href="https://doi.org/10.1145/52324.52356" target="_blank" rel="noopener noreferrer">10.1145/52324.52356</a></td></tr>
+              <tr><th scope="row">Floyd 与 Jacobson（1993）</th><td lang="en">Random early detection gateways for congestion avoidance</td><td lang="en">IEEE/ACM Transactions on Networking</td><td>RED。路由器根据平均队列长度，在队列满之前以概率方式发出拥塞信号。</td><td><a href="https://doi.org/10.1109/90.251892" target="_blank" rel="noopener noreferrer">10.1109/90.251892</a></td></tr>
+              <tr><th scope="row">Brakmo 与 Peterson（1995）</th><td lang="en">TCP Vegas: end to end congestion avoidance on a global Internet</td><td lang="en">IEEE Journal on Selected Areas in Communications</td><td>Vegas。发送端比较预期与实际吞吐量，利用随往返时延上升产生的差异判断排队。</td><td><a href="https://doi.org/10.1109/49.464716" target="_blank" rel="noopener noreferrer">10.1109/49.464716</a></td></tr>
+              <tr><th scope="row">Ha 等（2008）</th><td lang="en">CUBIC: a new TCP-friendly high-speed TCP variant</td><td lang="en">ACM SIGOPS Operating Systems Review</td><td>CUBIC。拥塞窗口以距上次拥塞事件的时间为自变量，按三次函数增长。</td><td><a href="https://doi.org/10.1145/1400097.1400105" target="_blank" rel="noopener noreferrer">10.1145/1400097.1400105</a></td></tr>
+              <tr><th scope="row">Cardwell 等（2016）</th><td lang="en">BBR: Congestion-Based Congestion Control</td><td lang="en">Queue</td><td>BBR。发送端估计瓶颈带宽与往返传播时延，据此调整发送速率和在途数据。</td><td><a href="https://doi.org/10.1145/3012426.3022184" target="_blank" rel="noopener noreferrer">10.1145/3012426.3022184</a></td></tr>
+            </tbody>
+          </table>
+          <p class="note-h2">从信号理解五篇论文</p>
+          <p>Jacobson 的工作讨论发送端如何在网络拥塞时调整窗口。RED 从路由器的队列观察出发，在缓冲区填满前发出信号。Vegas 在发送端利用往返时延反映排队状态。CUBIC 调整丢包后窗口的增长曲线，BBR 则用瓶颈带宽和传播时延估计指导发送。这组文献提供了理解这些机制的起点。各论文的实验环境与对照条件不同，表中的机制描述无法直接用于排序性能。</p>
+        </article>
       </div>
     </div>
     <a class="example-download" href="examples/tcp-congestion-control-review.md" download>下载文献梳理与出处（.md）</a>
@@ -346,7 +792,7 @@
 
   <template id="example-citation-management">
     <h3 class="example-title">把 SIGCOMM ’88 的 DOI 转成 BibTeX</h3>
-    <div class="example-panels">
+    <div class="example-panels example-panels-result">
       <div class="example-panel">
         <h4>输入 DOI</h4>
         <p><code>10.1145/52324.52356</code></p>
@@ -358,18 +804,19 @@
       </div>
       <div class="example-panel example-output">
         <h4>导出的 BibTeX</h4>
-        <pre class="example-code"><code>@inproceedings{Jacobson1988congestion,
-      author    = {Jacobson, V.},
-      title     = {Congestion avoidance and control},
-      booktitle = {Symposium proceedings on Communications architectures and protocols},
-      year      = {1988},
-      month     = aug,
-      pages     = {314--329},
-      publisher = {ACM},
-      series    = {SIGCOMM88},
-      doi       = {10.1145/52324.52356},
-      url       = {https://doi.org/10.1145/52324.52356}
-    }</code></pre>
+        <pre class="note-code"><code>@inproceedings{Jacobson1988congestion,
+  author    = {Jacobson, V.},
+  title     = {Congestion avoidance and control},
+  booktitle = {Symposium proceedings on Communications architectures and protocols},
+  year      = {1988},
+  month     = aug,
+  pages     = {314--329},
+  publisher = {ACM},
+  series    = {SIGCOMM88},
+  doi       = {10.1145/52324.52356},
+  url       = {https://doi.org/10.1145/52324.52356}
+}
+</code></pre>
       </div>
     </div>
     <a class="example-download" href="examples/jacobson-1988.bib" download>下载 BibTeX 文件（.bib）</a>
