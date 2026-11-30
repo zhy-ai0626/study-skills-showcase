@@ -10,8 +10,9 @@ const categories = {
 const sources = {
   translation: {
     repo: "zhy-ai0626/pdf_translate",
-    ref: "7e275dc5073590e6c7db413ac999f5e74a0dced1",
+    ref: "f64d3d8927022a0605ccd43806ba975115ccfd10",
     folder: "",
+    installDocument: "README.zh-CN.md",
     installAnchor: "安装",
     installCommands: [
       {
@@ -64,7 +65,7 @@ const sources = {
   },
   cumcm: {
     repo: "zhy-ai0626/shumoskill",
-    ref: "b7737e067453abc6ae89069abdce6aa081b7e5f3",
+    ref: "0947526da184fecea9b1345507c226f54193ed71",
     folder: null,
     installDocument: "SKILL.md",
     installCommands: [
@@ -79,9 +80,10 @@ const sources = {
   },
   mcm: {
     repo: "zhy-ai0626/meisai_skill",
-    ref: "a6ecd8ed90496f53c413f8c13a441b026b4c9ed7",
+    ref: "5057ad820b3e76a61ddfd97cd1073de4c0131367",
     folder: null,
-    installAnchor: "quick-start",
+    installDocument: "README.zh-CN.md",
+    installAnchor: "快速开始",
     installCommands: [
       {
         label: "用 Git 下载",
@@ -95,10 +97,11 @@ const sources = {
   courseNotes: {
     repo: "zhy-ai0626/class_obsidian",
     linkToRepository: true,
-    ref: "f0955504fe8c5f49fad3c61e24f7c7d5d28a3252",
+    ref: "634320a41735512a3d4d08c8a1f157219027f6a5",
     folder: "plugins/claudesidian-notes/skills",
     pluginFolder: "plugins/claudesidian-notes/",
-    installAnchor: "installation",
+    installDocument: "README.zh-CN.md",
+    installAnchor: "安装",
     installCommands: [
       {
         label: "Claude Code CLI",
@@ -153,7 +156,7 @@ const skills = [
           detail: "逐条补译标题、要点、表格单元格和图中重要标注，另存为双语课件。",
           evidence: {
             label: "SKILL.md · 不可违反的规则",
-            url: "https://github.com/zhy-ai0626/pdf_translate/blob/7e275dc5073590e6c7db413ac999f5e74a0dced1/pptx-add-zh-translation/SKILL.md#不可违反的规则",
+            url: "https://github.com/zhy-ai0626/pdf_translate/blob/f64d3d8927022a0605ccd43806ba975115ccfd10/pptx-add-zh-translation/SKILL.md#不可违反的规则",
             quote: "中文与英文在同一页。",
           },
         },
@@ -162,7 +165,7 @@ const skills = [
           detail: "用原页片段重排来给中文腾位置，PDF 中原本可选中的英文仍可选中。",
           evidence: {
             label: "pdf-mode.md · 原理",
-            url: "https://github.com/zhy-ai0626/pdf_translate/blob/7e275dc5073590e6c7db413ac999f5e74a0dced1/pptx-add-zh-translation/references/pdf-mode.md#原理写计划前要知道",
+            url: "https://github.com/zhy-ai0626/pdf_translate/blob/f64d3d8927022a0605ccd43806ba975115ccfd10/pptx-add-zh-translation/references/pdf-mode.md#原理写计划前要知道",
             quote: "英文保持矢量、可选中，不会被转成图片。",
           },
         },
@@ -171,7 +174,7 @@ const skills = [
           detail: "输出前检查文字越界、重叠、压图和中文字号，再逐页看图确认译文位置。",
           evidence: {
             label: "SKILL.md · 流程",
-            url: "https://github.com/zhy-ai0626/pdf_translate/blob/7e275dc5073590e6c7db413ac999f5e74a0dced1/pptx-add-zh-translation/SKILL.md#流程",
+            url: "https://github.com/zhy-ai0626/pdf_translate/blob/f64d3d8927022a0605ccd43806ba975115ccfd10/pptx-add-zh-translation/SKILL.md#流程",
             quote: "然后**打开每个改动过的页的 PNG 亲眼看**（检查器只管几何，不管\"中文是不是对着正确的英文\"\"公式是否和要点对齐\"）。",
           },
         },
@@ -544,7 +547,7 @@ const skills = [
           detail: "把 72 小时赛期拆解为 10 个阶段，状态落盘支持中断恢复与口径锁定。",
           evidence: {
             label: "SKILL.md · cumcm-abc — CUMCM 本科组 A/B/C 题工作流 (v6.1)",
-            url: "https://github.com/zhy-ai0626/shumoskill/blob/b7737e067453abc6ae89069abdce6aa081b7e5f3/SKILL.md#cumcm-abc--cumcm-本科组-abc-题工作流-v61",
+            url: "https://github.com/zhy-ai0626/shumoskill/blob/0947526da184fecea9b1345507c226f54193ed71/SKILL.md#cumcm-abc--cumcm-本科组-abc-题工作流-v61",
             quote: "10 阶段把 72 小时的竞赛协作变成可恢复、可检查的流程。"
           }
         },
@@ -553,7 +556,7 @@ const skills = [
           detail: "用 18 份官方讲评全文和 112 篇 ABC 题论文提炼常见错误与评审要点。",
           evidence: {
             label: "SKILL.md · CUMCM 本科组 ABC 题工作流",
-            url: "https://github.com/zhy-ai0626/shumoskill/blob/b7737e067453abc6ae89069abdce6aa081b7e5f3/SKILL.md#cumcm-abc--cumcm-本科组-abc-题工作流-v61",
+            url: "https://github.com/zhy-ai0626/shumoskill/blob/0947526da184fecea9b1345507c226f54193ed71/SKILL.md#cumcm-abc--cumcm-本科组-abc-题工作流-v61",
             quote: "18 份官方讲评全文 + 112 篇 ABC 论文"
           }
         },
@@ -562,7 +565,7 @@ const skills = [
           detail: "全程问答编号交互，关键决策自带推荐兜底，无需选手手敲复杂脚本。",
           evidence: {
             label: "SKILL.md · 问答式优先 (Friendly Mode)",
-            url: "https://github.com/zhy-ai0626/shumoskill/blob/b7737e067453abc6ae89069abdce6aa081b7e5f3/SKILL.md#问答式优先-friendly-mode",
+            url: "https://github.com/zhy-ai0626/shumoskill/blob/0947526da184fecea9b1345507c226f54193ed71/SKILL.md#问答式优先-friendly-mode",
             quote: "用户只需回答编号问题, 不应被要求手敲 bash / python"
           }
         }
@@ -609,7 +612,7 @@ const skills = [
           detail: "从 2018–2025 年特等奖论文提取常见结构和写作特征。",
           evidence: {
             label: "SKILL.md · mcm-icm — 美赛 MCM/ICM 工作流 (v1.0)",
-            url: "https://github.com/zhy-ai0626/meisai_skill/blob/a6ecd8ed90496f53c413f8c13a441b026b4c9ed7/SKILL.md#mcm-icm--美赛-mcmicm-工作流-v10",
+            url: "https://github.com/zhy-ai0626/meisai_skill/blob/5057ad820b3e76a61ddfd97cd1073de4c0131367/SKILL.md#mcm-icm--美赛-mcmicm-工作流-v10",
             quote: "279 篇 O 奖论文（2018–2025，逐年对照官方 Outstanding 名单核对）"
           }
         },
@@ -618,7 +621,7 @@ const skills = [
           detail: "核对 Summary Sheet、题目要求的 Letter 或 Memo、AI 使用披露，以及仓库收录的 2027 年规则。",
           evidence: {
             label: "SKILL.md · 美赛特化层（优先读这里）",
-            url: "https://github.com/zhy-ai0626/meisai_skill/blob/a6ecd8ed90496f53c413f8c13a441b026b4c9ed7/SKILL.md#美赛特化层优先读这里",
+            url: "https://github.com/zhy-ai0626/meisai_skill/blob/5057ad820b3e76a61ddfd97cd1073de4c0131367/SKILL.md#美赛特化层优先读这里",
             quote: "25 页上限的覆盖范围、页眉控制号、≥12pt、匿名"
           }
         },
@@ -627,7 +630,7 @@ const skills = [
           detail: "支持 fast、standard 与 championship 三种模式，依据比赛倒计时动态切换。",
           evidence: {
             label: "SKILL.md · 三模式",
-            url: "https://github.com/zhy-ai0626/meisai_skill/blob/a6ecd8ed90496f53c413f8c13a441b026b4c9ed7/SKILL.md#三模式",
+            url: "https://github.com/zhy-ai0626/meisai_skill/blob/5057ad820b3e76a61ddfd97cd1073de4c0131367/SKILL.md#三模式",
             quote: "按距截止剩余时间推荐：> 72h standard（最后 8h 升 championship）；24–72h standard"
           }
         }
@@ -674,7 +677,7 @@ const skills = [
           detail: "按概念组织讲义，并补充直觉、推导、代入和常见错误。",
           evidence: {
             label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#role",
             quote: "目标：笔记能替代一次补课。"
           }
         },
@@ -683,7 +686,7 @@ const skills = [
           detail: "PDF 可用 MinerU 抽取底稿，再对照逐页渲染图补漏。",
           evidence: {
             label: "SKILL.md · Step 2: PDF/PPT 处理(MinerU 优先 + vision 兜底)",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-2-pdfppt-处理mineru-优先--vision-兜底",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-2-pdfppt-处理mineru-优先--vision-兜底",
             quote: "供 vision 对照 MinerU 结果,补 MinerU 漏抽的内容"
           }
         },
@@ -692,7 +695,7 @@ const skills = [
           detail: "自动核查课件幻灯片覆盖率，并派只读 Agent 逐段核对原图纠正笔误。",
           evidence: {
             label: "SKILL.md · Step 5: 自检",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-5-自检",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-lecture/SKILL.md#step-5-自检",
             quote: "对照该段 `_pages/` 里的 PNG 原图逐条核两类问题"
           }
         }
@@ -740,7 +743,7 @@ const skills = [
           detail: "从中文翻译和原题图讲起，列出关键规则和已知条件，分步求解并验算。",
           evidence: {
             label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
             quote: "每题按固定版式:先中文翻译,再放原题截图"
           }
         },
@@ -749,7 +752,7 @@ const skills = [
           detail: "文首汇总公式与数据，文末标出可以回头复习的知识点。",
           evidence: {
             label: "SKILL.md · Role",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#role",
             quote: "列知识盲区(用户该复习哪些)"
           }
         },
@@ -758,7 +761,7 @@ const skills = [
           detail: "明确区分自测学习与计分作业，拒绝为计分作业提供代写解答。",
           evidence: {
             label: "SKILL.md · Ethical boundary",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#ethical-boundary",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/ingest-tutorial/SKILL.md#ethical-boundary",
             quote: "如果用户说\"这是要交的成绩作业\",拒绝并改为:"
           }
         }
@@ -805,7 +808,7 @@ const skills = [
           detail: "提炼 3–5 条守恒或公理作为根本起点，按假设与化简组织成完整推导图谱。",
           evidence: {
             label: "SKILL.md · Step 3 · 构建推导树",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-3-构建推导树--线性化成-1--n",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-3-构建推导树--线性化成-1--n",
             quote: "把所有公式按\"原理 → 假设 → 派生\"组织成树"
           }
         },
@@ -814,7 +817,7 @@ const skills = [
           detail: "用脚本提取各讲的公式块和习题速查表，再判断哪些公式应纳入总览。",
           evidence: {
             label: "SKILL.md · Step 1.5: 全 lecture 强制扫公式 — 关键步骤",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-15-全-lecture-强制扫公式--关键步骤",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-15-全-lecture-强制扫公式--关键步骤",
             quote: "跑脚本自动提取所有公式 + tutorial 速查表"
           }
         },
@@ -823,7 +826,7 @@ const skills = [
           detail: "脚本检查编号连续性、跨节引用及篇幅。",
           evidence: {
             label: "SKILL.md · Step 6: 自检（跑脚本自动校验）",
-            url: "https://github.com/zhy-ai0626/class_obsidian/blob/f0955504fe8c5f49fad3c61e24f7c7d5d28a3252/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-6-自检跑脚本自动校验",
+            url: "https://github.com/zhy-ai0626/class_obsidian/blob/634320a41735512a3d4d08c8a1f157219027f6a5/plugins/claudesidian-notes/skills/distill-principles/SKILL.md#step-6-自检跑脚本自动校验",
             quote: "跨节引用 `(X.Y)` 都对应已定义的公式"
           }
         }
