@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=10">
   <script src="skill-data.js?v=14" defer></script>
-  <script src="install-guide.js?v=7" defer></script>
+  <script src="install-guide.js?v=8" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/install.html">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/install.html">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -150,7 +150,12 @@
             <li>新建任务，添加一份练习课件，请 WorkBuddy 概括其中一页。</li>
           </ol>
           <h4>安装学习 Skill</h4>
-          <p>把单个 Skill 的完整文件夹压成 ZIP，或让助手按「一句话安装」提示准备导入包。在「技能」里点「添加技能」再选「上传技能」，导入 ZIP。新建任务，选中已安装的技能并附上课件。</p>
+          <ol>
+            <li><a id="workbuddy-quick-start" href="./?start=pptx-add-zh-translation&amp;agent=workbuddy">打开所选 Skill 的 WorkBuddy 安装提示</a>，复制到桌面端对话。WorkBuddy 可按提示克隆仓库、安装到用户级技能目录并补齐脚本依赖。macOS 的目录为 <code>~/.workbuddy-ai/skills/</code>。</li>
+            <li>也可以把含 <code>SKILL.md</code> 和随附文件的完整技能目录压成 ZIP，在「技能」里点「添加技能」并选择「上传技能」。</li>
+            <li>装好后新建任务，明确指定技能名，并附上测试文件。比如传一页英文 PDF，发送「用 <code>pptx-add-zh-translation</code> 给这份课件加中文，保留原页英文」，检查双语 PDF。</li>
+          </ol>
+          <p>如果克隆时提示分支不存在，请用仓库默认分支定位目标提交。依赖导入失败时，确认 WorkBuddy 使用的 Python 环境与安装依赖时一致。遇到写入权限问题时，检查技能目录是否属于当前登录账号，也可以改用客户端上传 ZIP。若列表暂未显示新技能，重开 WorkBuddy 后再用新任务试一次。</p>
           <div class="install-links">
             <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-Win-Guide" target="_blank" rel="noopener noreferrer">Windows 官方指南</a>
             <a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Installation-Mac-Guide" target="_blank" rel="noopener noreferrer">macOS 官方指南</a>

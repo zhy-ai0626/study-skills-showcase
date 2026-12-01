@@ -6,6 +6,7 @@ const dialog = document.querySelector("#quick-dialog");
 const agentOptions = [...dialog.querySelectorAll('input[name="quick-agent"]')];
 const osOptions = [...dialog.querySelectorAll('input[name="quick-os"]')];
 const manualInstall = dialog.querySelector("#quick-manual");
+const workBuddyImport = dialog.querySelector("#quick-workbuddy");
 const copyResets = [...dialog.querySelectorAll("[data-copy-target]")].map(bindQuickCopy);
 const manualPaths = {
   "claude-code": { windows: "%USERPROFILE%\\.claude\\skills\\", macos: "~/.claude/skills/" },
@@ -132,21 +133,39 @@ function renderQuickInstall(skill) {
   const agent = selected.value;
   const isWorkBuddy = agent === "workbuddy";
   const source = sources[skill.source];
-  const assisted = dialog.querySelector("#quick-assisted");
   const terminal = dialog.querySelector("#quick-terminal");
-  assisted.hidden = isWorkBuddy;
   manualInstall.hidden = isWorkBuddy;
-  dialog.querySelector("#quick-workbuddy").hidden = !isWorkBuddy;
+  workBuddyImport.hidden = !isWorkBuddy;
+  dialog.querySelector("#quick-workbuddy-verify").hidden = !isWorkBuddy;
+  const guideSection = isWorkBuddy ? "workbuddy" : "skill-install";
+  dialog.querySelector("#quick-install-page").href = `install.html?skill=${encodeURIComponent(skill.id)}#${guideSection}`;
   dialog.querySelector("#quick-prompt-label").textContent = `复制这句话，发给 ${selected.labels[0].textContent}`;
   const url = document.createElement("code");
-  url.textContent = skillInstallSource(skill);
   const keepPlugin = source.pluginFolder
-    ? `它属于 ${source.repo} 插件，请一并保留 ${source.pluginFolder} 和共享脚本。`
+    ? `请一并保留 ${source.pluginFolder} 插件目录和共享脚本。`
     : "";
-  dialog.querySelector("#quick-install-prompt").replaceChildren(
-    `帮我安装 ${skill.id} 这个 Skill：`, url,
-    `。请保留整个文件夹（SKILL.md 和随附文件），装好后告诉我怎么用。${keepPlugin}`,
-  );
+  const prompt = dialog.querySelector("#quick-install-prompt");
+  if (isWorkBuddy) {
+    url.textContent = source.archive ? skillInstallSource(skill) : `https://github.com/${source.repo}.git`;
+    const fetchSource = source.archive ? "下载并解压技能 ZIP" : "克隆仓库";
+    const folder = skillFolder(skill);
+    const checkout = source.archive ? "" : `请检出提交 ${source.ref}，技能目录为${folder ? ` ${folder}/` : "仓库根目录"}。`;
+    prompt.replaceChildren(
+      `请帮我在 WorkBuddy 安装 ${skill.id}。${fetchSource} `, url,
+      `。${checkout}将含 SKILL.md 和随附文件的完整技能目录装到 WorkBuddy 用户级技能目录（macOS 为 ~/.workbuddy-ai/skills/）。${keepPlugin}已有同名技能时先备份，按 README 或 SKILL.md 补齐依赖。装好后确认 WorkBuddy 已识别，并告诉我怎么调用。`,
+    );
+  } else {
+    url.textContent = skillInstallSource(skill);
+    prompt.replaceChildren(
+      `帮我安装 ${skill.id} 这个 Skill：`, url,
+      `。请保留整个文件夹（SKILL.md 和随附文件），装好后告诉我怎么用。${keepPlugin}`,
+    );
+  }
+
+  const packageNote = dialog.querySelector("#quick-package-note");
+  const installNote = source.archive || isWorkBuddy ? source.installNote : "";
+  packageNote.hidden = !installNote;
+  packageNote.textContent = installNote ?? "";
 
   const entry = isWorkBuddy ? undefined : source.installCommands.find(({ agents }) => agents.includes(agent));
   terminal.hidden = !entry;
@@ -164,15 +183,11 @@ function openQuickStart(skill) {
   dialog.querySelector("#quick-title").textContent = skill.name;
   dialog.querySelector("#quick-description").textContent = skill.description;
   dialog.querySelector("#quick-example").textContent = skill.prompt;
-  dialog.querySelector("#quick-install-page").href = `install.html?skill=${encodeURIComponent(skill.id)}#skill-install`;
   dialog.querySelector("#quick-detail-page").href = skillDetailUrl(skill);
 
   const { archive, pluginFolder } = sources[skill.source];
   const archiveUrl = skillArchiveUrl(skill);
   const folder = extractedSkillFolder(skill);
-  const packageNote = dialog.querySelector("#quick-package-note");
-  packageNote.hidden = !archive;
-  packageNote.textContent = archive ? sources[skill.source].installNote : "";
   dialog.querySelector("#quick-workbuddy-repack").hidden = Boolean(archive);
   dialog.querySelector("#quick-workbuddy-direct").hidden = !archive;
   for (const link of dialog.querySelectorAll(".quick-archive")) {
@@ -194,6 +209,7 @@ function openQuickStart(skill) {
         : `请同时保留完整的 ${pluginFolder} 插件目录和共享脚本。`;
   }
   manualInstall.open = false;
+  workBuddyImport.open = false;
   renderQuickInstall(skill);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -238,6 +254,7 @@ dialog.addEventListener("close", () => {
   const url = new URL(location.href);
   if (activeSkill && findSkill(url.searchParams.get("start")) === activeSkill) {
     url.searchParams.delete("start");
+    url.searchParams.delete("agent");
     history.replaceState(null, "", url);
   }
 });
@@ -250,5 +267,9 @@ if (previousDetail) {
   const requestedCategory = params.get("category");
   setCategory(Object.hasOwn(categories, requestedCategory) ? requestedCategory : "all");
   const linkedQuickStart = findSkill(params.get("start"));
-  if (linkedQuickStart) openQuickStart(linkedQuickStart);
+  if (linkedQuickStart) {
+    const linkedAgent = agentOptions.find((option) => option.value === params.get("agent"));
+    if (linkedAgent) linkedAgent.checked = true;
+    openQuickStart(linkedQuickStart);
+  }
 }

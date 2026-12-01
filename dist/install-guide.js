@@ -79,10 +79,16 @@ function mountInstallGuide(container) {
 const skillSelect = document.querySelector("#install-skill-select");
 if (skillSelect) {
   const showSkill = mountInstallGuide(document.querySelector("#install-page-guide"));
+  const workBuddyQuickStart = document.querySelector("#workbuddy-quick-start");
+  function showSelectedSkill() {
+    const skill = findSkill(skillSelect.value);
+    showSkill(skill);
+    workBuddyQuickStart.href = `./?start=${encodeURIComponent(skill.id)}&agent=workbuddy`;
+  }
   skillSelect.replaceChildren(...skills.map((skill) => new Option(skill.name, skill.id)));
   const requestedSkill = findSkill(new URLSearchParams(location.search).get("skill"));
   skillSelect.value = (requestedSkill ?? skills[0]).id;
-  showSkill(findSkill(skillSelect.value));
-  skillSelect.addEventListener("change", () => showSkill(findSkill(skillSelect.value)));
+  showSelectedSkill();
+  skillSelect.addEventListener("change", showSelectedSkill);
   document.querySelector(".skill-install-panel").hidden = false;
 }

@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=10">
   <script src="skill-data.js?v=14" defer></script>
-  <script src="catalog.js?v=8" defer></script>
+  <script src="catalog.js?v=9" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -209,7 +209,8 @@
           <p class="quick-note" id="quick-command-note" hidden></p>
           <p class="copy-status" role="status"></p>
         </div>
-        <div class="quick-panel" id="quick-workbuddy" hidden>
+        <details class="quick-panel" id="quick-workbuddy" hidden>
+          <summary>手动安装（上传 ZIP）</summary>
           <ol id="quick-workbuddy-repack">
             <li><a class="quick-archive">下载仓库 ZIP</a>。</li>
             <li>解压后找到 <code class="quick-source-path"></code>。<span class="quick-rename" hidden></span></li>
@@ -217,7 +218,7 @@
           </ol>
           <p id="quick-workbuddy-direct" hidden><a class="quick-archive">下载 Skill ZIP</a>，然后在 WorkBuddy「技能」里上传这个文件。</p>
           <p class="quick-note quick-plugin-note" hidden></p>
-        </div>
+        </details>
         <details class="quick-panel" id="quick-manual">
           <summary>手动安装（下载 ZIP）</summary>
           <fieldset class="quick-os-picker">
@@ -243,6 +244,7 @@
             <h3 class="quick-step" id="quick-example-heading">③ 装好后试试</h3>
             <button class="button button-plain quick-copy" type="button" data-copy-target="quick-example" aria-label="复制试用提示">复制</button>
           </div>
+          <p class="quick-note" id="quick-workbuddy-verify" hidden>安装后新建 WorkBuddy 任务，附上示例需要的文件，再发送下面这句话。</p>
           <p id="quick-example" tabindex="-1"></p>
           <p class="copy-status" role="status"></p>
         </div>
