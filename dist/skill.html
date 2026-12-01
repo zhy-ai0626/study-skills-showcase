@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="查看学习 Skill 的优势、出处、使用方法和已有案例。">
-  <meta name="theme-color" content="#f7f3e9">
+  <meta name="theme-color" content="#F6F3EA">
   <meta property="og:title" content="Skill 详情 · 留学工具箱">
   <meta property="og:description" content="查看学习 Skill 的优势、出处、使用方法和已有案例。">
   <meta property="og:type" content="website">
@@ -12,10 +12,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Skill 详情 · 留学工具箱</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="detail-examples.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="detail-examples.css?v=12">
   <script src="skill-data.js?v=14" defer></script>
-  <script src="skill-detail.js?v=9" defer></script>
+  <script src="skill-detail.js?v=11" defer></script>
   <script src="canvas-preview.js?v=3" defer></script>
   <script src="example-preview.js?v=2" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/skill.html">
@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
         <span>留学工具箱</span>
       </a>
       <nav aria-label="网站导航">
@@ -40,9 +40,11 @@
   <main class="shell detail-page" id="main">
     <article id="skill-content" aria-labelledby="detail-title" hidden>
       <header class="detail-header">
-        <p class="detail-category" id="detail-category"></p>
         <h1 id="detail-title"></h1>
-        <p class="detail-id" id="detail-id"></p>
+        <p class="detail-id-line">
+          <span class="detail-id" id="detail-id" lang="en"></span>
+          <span class="detail-category" id="detail-category"></span>
+        </p>
         <p class="detail-description" id="detail-description"></p>
         <div class="detail-actions">
           <a class="button button-primary" id="detail-quick-start">快速上手</a>
@@ -50,19 +52,26 @@
           <a class="button button-plain" id="detail-github" target="_blank" rel="noopener noreferrer">查看 GitHub</a>
         </div>
       </header>
+      <aside class="page-index">
+        <nav class="page-nav" aria-label="本页目录">
+          <strong>本页目录</strong>
+          <div class="toc-links"></div>
+        </nav>
+      </aside>
+      <div class="detail-body">
       <section class="detail-section" id="detail-strengths" aria-labelledby="detail-strengths-heading" hidden>
         <h2 id="detail-strengths-heading">优势与出处</h2>
-        <div class="strength-grid" id="detail-strength-cards"></div>
+        <ol class="strength-grid" id="detail-strength-cards"></ol>
       </section>
       <section class="detail-section" id="detail-compare" aria-labelledby="detail-compare-heading" hidden>
         <h2 id="detail-compare-heading">使用对照</h2>
-        <div class="detail-compare-grid" id="detail-compare-pairs"></div>
+        <table class="detail-compare-grid" id="detail-compare-pairs" aria-labelledby="detail-compare-heading"></table>
       </section>
       <section class="detail-example" id="courseware" aria-labelledby="detail-example-heading" hidden>
         <h2 class="example-label" id="detail-example-heading">真实课件案例</h2>
         <div id="detail-example"></div>
       </section>
-      <section class="detail-usage" aria-labelledby="detail-usage-heading">
+      <section id="detail-usage" class="detail-usage" aria-labelledby="detail-usage-heading">
         <h2 id="detail-usage-heading">用法</h2>
         <dl class="details">
           <div><dt>什么时候用</dt><dd id="detail-use"></dd></div>
@@ -78,11 +87,11 @@
         <h2 id="detail-fit-heading">适用范围</h2>
         <div class="detail-fit-grid">
           <div class="detail-fit-panel">
-            <h3>适合</h3>
+            <h3><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"></path></svg>适合</h3>
             <ul id="detail-fit-list"></ul>
           </div>
           <div class="detail-fit-panel">
-            <h3>不适合</h3>
+            <h3><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"></path></svg>不适合</h3>
             <ul id="detail-unfit-list"></ul>
           </div>
         </div>
@@ -96,6 +105,7 @@
           <div><dt>作者</dt><dd id="detail-source-author"></dd></div>
         </dl>
       </section>
+      </div>
     </article>
     <section id="missing-skill" class="empty" hidden>
       <h1>找不到这项 Skill</h1>
@@ -104,6 +114,12 @@
     </section>
     <noscript><p>启用 JavaScript 后即可查看 Skill 详情。</p></noscript>
   </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>留学工具箱 · GitHub 学习 Skill 目录</p>
+    </div>
+  </footer>
 
   <template id="example-courseware-learning-flow" data-example-label="一页课件示例">
     <h3 class="example-title">单利和复利，为什么第二年开始不一样？</h3>

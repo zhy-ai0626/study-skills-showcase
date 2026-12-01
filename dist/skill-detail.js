@@ -48,26 +48,25 @@ function renderHighlights(skill) {
   const { strengths, compare, fit, unfit, license, author } = skill.highlights;
   const cards = document.querySelector("#detail-strength-cards");
   for (const { title, detail, evidence } of strengths) {
-    const card = detailElement("div", undefined, "strength-card");
-    const link = detailExternalLink(`${evidence.label} ↗`, evidence.url);
+    const card = detailElement("li", undefined, "strength-card");
+    const link = detailExternalLink(evidence.label, evidence.url);
     card.append(detailElement("h3", title), detailElement("p", detail), link);
     cards.append(card);
   }
 
   const pairs = document.querySelector("#detail-compare-pairs");
   const labels = ["直接问 AI", "用这个 Skill"];
-  const headings = detailElement("div", undefined, "detail-compare-headings");
-  headings.setAttribute("aria-hidden", "true");
-  headings.append(...labels.map((label) => detailElement("span", label)));
-  pairs.append(headings);
+  const header = pairs.createTHead().insertRow();
+  for (const label of labels) {
+    const column = detailElement("th", label);
+    column.scope = "col";
+    header.append(column);
+  }
+  const body = pairs.createTBody();
   compare.plain.forEach((plain, index) => {
-    const pair = detailElement("dl", undefined, "detail-compare-pair");
-    [plain, compare.skill[index]].forEach((value, column) => {
-      const cell = document.createElement("div");
-      cell.append(detailElement("dt", labels[column]), detailElement("dd", value));
-      pair.append(cell);
-    });
-    pairs.append(pair);
+    const row = body.insertRow();
+    row.insertCell().textContent = plain;
+    row.insertCell().textContent = compare.skill[index];
   });
 
   document.querySelector("#detail-fit-list").append(...fit.map((item) => detailElement("li", item)));
@@ -87,6 +86,31 @@ function renderHighlights(skill) {
   }
 }
 
+function buildDetailIndex() {
+  const links = document.querySelector(".toc-links");
+  const sections = [...document.querySelectorAll(".detail-body > section:not([hidden])")];
+  const entries = sections.map((section) => {
+    const link = detailElement("a", section.querySelector("h2").textContent);
+    link.href = `#${section.id}`;
+    links.append(link);
+    return link;
+  });
+
+  function markCurrent() {
+    const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    const index = atEnd ? sections.length - 1 : Math.max(0, sections.findLastIndex(
+      (section) => section.getBoundingClientRect().top <= window.innerHeight * 0.15
+    ));
+    entries.forEach((entry, i) => {
+      if (i === index) entry.setAttribute("aria-current", "location");
+      else entry.removeAttribute("aria-current");
+    });
+  }
+  markCurrent();
+  window.addEventListener("scroll", markCurrent, { passive: true });
+  new ResizeObserver(markCurrent).observe(document.querySelector(".detail-body"));
+}
+
 const skillId = new URLSearchParams(location.search).get("skill");
 const skill = findSkill(skillId);
 
@@ -101,7 +125,7 @@ if (skill) {
     canonical.href = new URL(skillDetailUrl(skill), canonical.href).href;
     document.querySelector('meta[property="og:url"]').content = canonical.href;
   }
-  document.querySelector("#detail-category").textContent = categories[skill.category];
+  document.querySelector("#detail-category").textContent = skill.featured ? "整套流程" : categories[skill.category];
   document.querySelector("#detail-title").textContent = skill.name;
   document.querySelector("#detail-id").textContent = skill.id;
   const description = document.querySelector("#detail-description");
@@ -141,6 +165,7 @@ if (skill) {
     exampleSection.hidden = false;
   }
   document.querySelector("#skill-content").hidden = false;
+  buildDetailIndex();
   if (example && location.hash === "#courseware") {
     exampleSection.scrollIntoView({ behavior: "instant" });
   }

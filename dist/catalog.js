@@ -1,13 +1,3 @@
-const icons = {
-  file: '<path d="M7 3h7l4 4v14H6V3h1Z"/><path d="M14 3v5h5M9 12h6m-6 4h6"/>',
-  notebook: '<rect x="6" y="3" width="14" height="18" rx="2"/><path d="M4 7h4m-4 5h4m-4 5h4m4-9h5m-5 4h5"/>',
-  network: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/>',
-  cards: '<rect x="7" y="6" width="14" height="13" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10v1m-4 7h6m-6 4h4"/>',
-  pencil: '<path d="M4 20h4L20 8l-4-4L4 16zM13.5 6.5l4 4M4 16l4 4"/>',
-  compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.3 5.7L8 16l2.3-5.7L16 8Z"/>',
-  search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
-};
-
 const grid = document.querySelector("#skill-grid");
 const template = document.querySelector("#skill-card");
 const search = document.querySelector("#search");
@@ -33,7 +23,6 @@ function makeCard(skill) {
     article.id = "flow";
     article.classList.add("featured-skill");
   }
-  card.querySelector(".card-icon").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[skill.icon]}</svg>`;
   card.querySelector(".card-category").textContent = skill.featured ? "整套流程" : categories[skill.category];
   card.querySelector(".card-name").textContent = skill.name;
   card.querySelector(".card-id").textContent = skill.id;
@@ -232,6 +221,10 @@ for (const option of agentOptions) {
 for (const option of osOptions) option.addEventListener("change", renderQuickManualPath);
 
 for (const button of filters) {
+  const count = document.createElement("span");
+  count.className = "filter-count";
+  count.textContent = skills.filter((item) => button.dataset.filter === "all" || item.category === button.dataset.filter).length;
+  button.append(count);
   button.addEventListener("click", () => setCategory(button.dataset.filter));
 }
 search.addEventListener("input", renderCatalog);

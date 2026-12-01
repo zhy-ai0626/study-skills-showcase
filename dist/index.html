@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="给留学生的 GitHub 学习 Skill 目录。查看课件翻译、课程笔记、主动复习、论文研究和数学建模的用法及安装教程。">
-  <meta name="theme-color" content="#f7f3e9">
+  <meta name="theme-color" content="#F6F3EA">
   <meta property="og:title" content="留学工具箱 · GitHub 学习 Skill 目录">
   <meta property="og:description" content="按你用的工具安装学习 Skill，查看课件、建模和论文检索案例。">
   <meta property="og:type" content="website">
@@ -12,9 +12,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>留学工具箱 · GitHub 学习 Skill 目录</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script src="skill-data.js?v=14" defer></script>
-  <script src="catalog.js?v=7" defer></script>
+  <script src="catalog.js?v=8" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -24,7 +24,7 @@
   <header class="site-header" id="top">
     <div class="shell header-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
         <span>留学工具箱</span>
       </a>
       <nav class="home-nav" aria-label="网站导航">
@@ -38,7 +38,6 @@
   <main>
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> GitHub 学习工具目录</p>
         <h1 id="hero-title">从英文课件<br><em>到考前自测</em></h1>
         <p class="hero-description">先把英文课件翻成同页双语版，再整理成讲义，最后做模拟题。这里也有论文检索和数学建模工具。</p>
         <div class="hero-actions">
@@ -46,9 +45,17 @@
           
         </div>
       </div>
-      <div class="hero-media">
-        <img src="assets/library-desk.webp" width="1536" height="1024" alt="图书馆窗边的桌面上摆着论文、笔记本和耳机，一位学生在纸上做笔记。" fetchpriority="high">
-      </div>
+      <figure class="hero-media">
+        <div class="slide-pair">
+          <img src="assets/demo/demo-subnet-mask-en.webp" width="2000" height="1125" alt="子网掩码英文原页，用二进制位区分网络与主机。" fetchpriority="high">
+          <img src="assets/demo/demo-subnet-mask-zh.webp" width="2000" height="1125" alt="同一页子网掩码课件，在英文说明下逐条补充中文。">
+        </div>
+        <figcaption class="hero-steps">
+          <a href="skill.html?skill=courseware-learning-flow#courseware">英文课件</a><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
+          <a href="skill.html?skill=pptx-add-zh-translation#courseware">同页双语</a><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
+          <a href="skill.html?skill=ingest-lecture#courseware">讲义与自测</a>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="directory" id="catalog" aria-labelledby="catalog-title">
@@ -59,12 +66,13 @@
             <p>按任务筛选。「快速上手」提供安装步骤，「查看详情」展示用法和已有案例。</p>
           </div>
           <label class="search">
-            <svg aria-hidden="true" viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4 4"></path></svg>
+            <svg aria-hidden="true" viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4 4"></path></svg>
             <span class="sr-only">搜索技能</span>
             <input type="search" id="search" placeholder="搜索双语课件、Obsidian、建模…" autocomplete="off">
           </label>
         </div>
-        <div class="filter-bar">
+        <div class="directory-layout">
+          <div class="filter-bar">
           <div class="filters" aria-label="按用途筛选">
             <button type="button" data-filter="all" aria-pressed="true">全部</button>
             <button type="button" data-filter="translate" aria-pressed="false">课件翻译</button>
@@ -74,8 +82,9 @@
             <button type="button" data-filter="modeling" aria-pressed="false">数学建模</button>
             <button type="button" data-filter="explore" aria-pressed="false">课外拓展</button>
           </div>
+          </div>
+          <div class="catalog-results">
           <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
-        </div>
         <div class="skill-grid" id="skill-grid"></div>
         <div class="empty" id="empty" hidden>
           <h3>没找到匹配的 Skill</h3>
@@ -83,6 +92,8 @@
           <button class="button button-plain" type="button" id="reset">清除筛选</button>
         </div>
         <noscript><p>启用 JavaScript 即可浏览完整目录。</p><ul><li><a href="assets/skills/courseware-learning-flow.zip" download>下载「一份课件走完学习流程」</a></li><li><a href="https://github.com/zhy-ai0626/pdf_translate">课件翻译</a></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian 笔记与知识图</a></li><li><a href="https://github.com/gdellis/Agent-Skills">练习、闪卡和拓展书单</a></li></ul></noscript>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -93,44 +104,44 @@
           <p>看一段自编笔记怎样变成 Obsidian 笔记、可编辑画布或 Anki 闪卡。每项都提供完整示例文件。</p>
         </div>
       </div>
-      <div class="skill-grid">
-        <article class="skill-card case-card theme-notes">
-          <h3>用 SQL 统计餐费</h3>
-          <p class="case-source">摘编自《DEV 开发入门》L05 数据库</p>
-          <dl class="case-details">
-            <div><dt>笔记摘编</dt><dd>支出表记录用户、类别和金额。要找餐费合计超过 400 元的用户，先筛吃饭记录，再按用户分组汇总。</dd></div>
-            <div><dt>产出预览</dt><dd>用 <code>[[#分组统计]]</code> 跳到完整查询。<code>WHERE</code> 筛行，<code>HAVING</code> 筛组，文末有一道折叠自测题。</dd></div>
-          </dl>
-          <div class="card-actions">
+      <table class="case-table" aria-labelledby="examples-title">
+        <thead><tr><th scope="col">案例</th><th scope="col">笔记摘编</th><th scope="col">产出预览</th></tr></thead>
+        <tbody>
+          <tr class="skill-card case-card theme-notes">
+            <th scope="row"><span class="mobile-label" aria-hidden="true">案例</span><h3><span class="case-mark">例</span>用 SQL 统计餐费</h3>
+              <p class="case-source">摘编自《DEV 开发入门》L05 数据库</p>
+              <div class="card-actions">
             <a class="card-detail" href="examples/sql-where-having.md" download>下载笔记 (.md)</a>
             <a class="github-link" href="skill.html?skill=obsidian-markdown">查看 Skill</a>
           </div>
-        </article>
-        <article class="skill-card case-card theme-notes">
-          <h3>一件库存怎么流转</h3>
-          <p class="case-source">摘编自《SHOP 从电商学开发》L07 下单与库存</p>
-          <dl class="case-details">
-            <div><dt>笔记摘编</dt><dd>下单成功先预占一件货，付款后转为已售待发，发货后出库。未付款就取消，预占库存回到可售。</dd></div>
-            <div><dt>产出预览</dt><dd>画布用四个节点连起可售、已预占、已售待发和已出库。未付取消的连线从已预占指回可售。</dd></div>
-          </dl>
-          <div class="card-actions">
+            </th>
+            <td><span class="mobile-label" aria-hidden="true">笔记摘编</span>支出表记录用户、类别和金额。要找餐费合计超过 400 元的用户，先筛吃饭记录，再按用户分组汇总。</td>
+            <td><span class="mobile-label" aria-hidden="true">产出预览</span>用 <code>[[#分组统计]]</code> 跳到完整查询。<code>WHERE</code> 筛行，<code>HAVING</code> 筛组，文末有一道折叠自测题。</td>
+          </tr>
+          <tr class="skill-card case-card theme-notes">
+            <th scope="row"><span class="mobile-label" aria-hidden="true">案例</span><h3><span class="case-mark">例</span>一件库存怎么流转</h3>
+              <p class="case-source">摘编自《SHOP 从电商学开发》L07 下单与库存</p>
+              <div class="card-actions">
             <a class="card-detail" href="examples/order-inventory.canvas" download>下载画布 (.canvas)</a>
             <a class="github-link" href="skill.html?skill=json-canvas">查看 Skill</a>
           </div>
-        </article>
-        <article class="skill-card case-card theme-review">
-          <h3>为什么耳机能降噪</h3>
-          <p class="case-source">摘编自《PHY 生活物理》L06 降噪耳机</p>
-          <dl class="case-details">
-            <div><dt>笔记摘编</dt><dd>同一点的同频正弦声波，等幅且相位差半圈时完全相消。时间误差占周期的比例越大，相位误差越大。</dd></div>
-            <div><dt>产出预览</dt><dd>问：1000 Hz 的声波延迟 0.25 毫秒，对应多大的相位误差？答：90°。CSV 共三张卡。</dd></div>
-          </dl>
-          <div class="card-actions">
+            </th>
+            <td><span class="mobile-label" aria-hidden="true">笔记摘编</span>下单成功先预占一件货，付款后转为已售待发，发货后出库。未付款就取消，预占库存回到可售。</td>
+            <td><span class="mobile-label" aria-hidden="true">产出预览</span>画布用四个节点连起可售、已预占、已售待发和已出库。未付取消的连线从已预占指回可售。</td>
+          </tr>
+          <tr class="skill-card case-card theme-review">
+            <th scope="row"><span class="mobile-label" aria-hidden="true">案例</span><h3><span class="case-mark">例</span>为什么耳机能降噪</h3>
+              <p class="case-source">摘编自《PHY 生活物理》L06 降噪耳机</p>
+              <div class="card-actions">
             <a class="card-detail" href="examples/noise-cancelling-anki.csv" download>下载闪卡 (.csv)</a>
             <a class="github-link" href="skill.html?skill=create-flash-cards">查看 Skill</a>
           </div>
-        </article>
-      </div>
+            </th>
+            <td><span class="mobile-label" aria-hidden="true">笔记摘编</span>同一点的同频正弦声波，等幅且相位差半圈时完全相消。时间误差占周期的比例越大，相位误差越大。</td>
+            <td><span class="mobile-label" aria-hidden="true">产出预览</span>问：1000 Hz 的声波延迟 0.25 毫秒，对应多大的相位误差？答：90°。CSV 共三张卡。</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="install-entry" id="start" aria-labelledby="start-title">
@@ -162,9 +173,11 @@
 
   <dialog class="skill-dialog" id="quick-dialog" aria-labelledby="quick-heading quick-title" aria-describedby="quick-description">
     <div class="dialog-inner">
-      <form method="dialog"><button class="close-dialog" aria-label="关闭快速上手" autofocus>×</button></form>
-      <p class="detail-category" id="quick-heading">快速上手</p>
+      <header class="dialog-heading">
+        <form method="dialog"><button class="close-dialog" aria-label="关闭快速上手" autofocus><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"></path></svg></button></form>
+      <p class="sr-only" id="quick-heading">快速上手</p>
       <h2 id="quick-title"></h2>
+      </header>
       <p id="quick-description"></p>
 
       <fieldset class="quick-agent-picker">
@@ -236,17 +249,19 @@
       </section>
 
       <div class="guide-links quick-links">
-        <a id="quick-install-page">完整安装教程 <span aria-hidden="true">→</span></a>
-        <a id="quick-detail-page">查看详情 <span aria-hidden="true">→</span></a>
+        <a id="quick-install-page">完整安装教程 <svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
+        <a id="quick-detail-page">查看详情 <svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
       </div>
     </div>
   </dialog>
 
   <template id="skill-card">
     <article class="skill-card">
-      <div class="card-top"><span class="card-icon" aria-hidden="true"></span><span class="card-category"></span></div>
-      <h3 class="card-name"></h3>
-      <p class="card-id"></p>
+      <div class="card-top">
+        <h3 class="card-name"></h3>
+        <span class="card-id" lang="en"></span>
+        <span class="card-category"></span>
+      </div>
       <p class="card-description"></p>
       <div class="card-actions">
         <button type="button" class="card-detail card-quick" aria-haspopup="dialog">快速上手</button>

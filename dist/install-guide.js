@@ -1,23 +1,4 @@
 function mountInstallGuide(container) {
-  container.innerHTML = `
-    <div class="prompt install-prompt">
-      <p>一句话安装参考</p>
-      <blockquote data-install-prompt tabindex="-1"></blockquote>
-    </div>
-    <div class="guide-actions">
-      <button class="button button-primary" type="button">复制安装提示</button>
-      <p class="copy-status" role="status"></p>
-    </div>
-    <div class="github-install">
-      <p class="guide-label">GitHub 安装方法</p>
-      <div class="install-commands"></div>
-      <p class="guide-detail" data-install-note></p>
-      <div class="guide-links">
-        <a data-install-docs target="_blank" rel="noopener noreferrer">查看 GitHub 安装说明</a>
-        <a data-install-archive>下载仓库 ZIP</a>
-      </div>
-      <p class="guide-detail">在解压后的目录中找到 <code data-install-folder></code><span data-install-folder-note></span></p>
-    </div>`;
 
   const prompt = container.querySelector("[data-install-prompt]");
   const status = container.querySelector("[role=status]");
@@ -47,6 +28,9 @@ function mountInstallGuide(container) {
   });
 
   return (skill) => {
+    document.querySelector("#selected-id").textContent = skill.id;
+    document.querySelector("#selected-category").textContent = skill.featured ? "整套流程" : categories[skill.category];
+    document.querySelector("#selected-description").textContent = skill.description;
     const source = sources[skill.source];
     const packaging = source.pluginFolder
       ? `请保留 ${source.pluginFolder} 和共享脚本，并按 README 配置插件及依赖。`
