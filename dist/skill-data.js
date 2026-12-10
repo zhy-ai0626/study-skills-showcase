@@ -547,6 +547,7 @@ const skills = [
   },
   {
     id: "create-flash-cards",
+    online: true,
     category: "review",
     source: "learning",
     icon: "cards",
@@ -612,6 +613,7 @@ const skills = [
   },
   {
     id: "create-quiz",
+    online: true,
     category: "review",
     source: "learning",
     icon: "pencil",
