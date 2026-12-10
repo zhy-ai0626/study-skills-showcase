@@ -158,6 +158,7 @@ const skills = [
   },
   {
     id: "pptx-add-zh-translation",
+    online: true,
     category: "translate",
     source: "translation",
     icon: "file",
@@ -219,6 +220,7 @@ const skills = [
   },
   {
     id: "ingest-lecture",
+    online: true,
     category: "notes",
     source: "courseNotes",
     icon: "notebook",
@@ -284,7 +286,6 @@ const skills = [
   },
   {
     id: "ingest-tutorial",
-    online: true,
     category: "review",
     source: "courseNotes",
     icon: "pencil",
@@ -415,7 +416,6 @@ const skills = [
   },
   {
     id: "obsidian-markdown",
-    online: true,
     category: "notes",
     source: "obsidian",
     icon: "notebook",
@@ -482,7 +482,6 @@ const skills = [
   },
   {
     id: "json-canvas",
-    online: true,
     category: "notes",
     source: "obsidian",
     icon: "network",
@@ -548,7 +547,6 @@ const skills = [
   },
   {
     id: "create-flash-cards",
-    online: true,
     category: "review",
     source: "learning",
     icon: "cards",
@@ -614,7 +612,6 @@ const skills = [
   },
   {
     id: "create-quiz",
-    online: true,
     category: "review",
     source: "learning",
     icon: "pencil",
@@ -680,7 +677,6 @@ const skills = [
   },
   {
     id: "create-reading-plan",
-    online: true,
     category: "explore",
     source: "learning",
     icon: "compass",
@@ -876,7 +872,6 @@ const skills = [
   },
   {
     id: "paper-lookup",
-    online: true,
     category: "research",
     source: "scientific",
     icon: "search",
@@ -942,7 +937,6 @@ const skills = [
   },
   {
     id: "literature-review",
-    online: true,
     category: "research",
     source: "scientific",
     icon: "notebook",
@@ -1008,7 +1002,6 @@ const skills = [
   },
   {
     id: "citation-management",
-    online: true,
     category: "research",
     source: "scientific",
     icon: "file",
