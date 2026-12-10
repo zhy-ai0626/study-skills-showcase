@@ -1100,7 +1100,8 @@ function skillArchiveUrl(skill) {
 
 function skillInstallSource(skill) {
   const { archive } = sources[skill.source];
-  if (archive) return new URL(archive, "https://liuxue-skills-showcase.moderntoast8.chatgpt.site/").href;
+  // Resolve against the page being viewed, so each deployment points at its own copy of the ZIP.
+  if (archive) return new URL(archive, document.baseURI).href;
   return skillSourceUrl(skill, { pinned: true });
 }
 
