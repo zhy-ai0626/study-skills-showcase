@@ -5,3 +5,4 @@
 !/.openai/
 /.openai/*
 !/.openai/hosting.json
+!/README.md
