@@ -20,6 +20,14 @@ function makeCard(skill) {
   const card = template.content.cloneNode(true);
   const article = card.querySelector(".skill-card");
   article.classList.add(`theme-${skill.category}`);
+  const icon = skill.featured ? "flow" : skill.category === "translate" ? "translate" : skill.icon;
+  card.querySelector(".skill-icon use").setAttribute("href", `assets/study-icons.svg#${icon}`);
+  const trial = card.querySelector(".card-try");
+  if (skill.online && trial) {
+    trial.hidden = false;
+    trial.href += `?skill=${encodeURIComponent(skill.id)}`;
+    trial.setAttribute("aria-label", `${skill.name} · 在线使用`);
+  }
   if (skill.featured) {
     article.id = "flow";
     article.classList.add("featured-skill");
@@ -141,9 +149,7 @@ function renderQuickInstall(skill) {
   dialog.querySelector("#quick-install-page").href = `install.html?skill=${encodeURIComponent(skill.id)}#${guideSection}`;
   dialog.querySelector("#quick-prompt-label").textContent = `复制这句话，发给 ${selected.labels[0].textContent}`;
   const url = document.createElement("code");
-  const keepPlugin = source.pluginFolder
-    ? `请一并保留 ${source.pluginFolder} 插件目录和共享脚本。`
-    : "";
+  const layout = skillLayoutNote(skill);
   const prompt = dialog.querySelector("#quick-install-prompt");
   if (isWorkBuddy) {
     url.textContent = source.archive ? skillInstallSource(skill) : `https://github.com/${source.repo}.git`;
@@ -152,18 +158,18 @@ function renderQuickInstall(skill) {
     const checkout = source.archive ? "" : `请检出提交 ${source.ref}，技能目录为${folder ? ` ${folder}/` : "仓库根目录"}。`;
     prompt.replaceChildren(
       `请帮我在 WorkBuddy 安装 ${skill.id}。${fetchSource} `, url,
-      `。${checkout}将含 SKILL.md 和随附文件的完整技能目录装到 WorkBuddy 用户级技能目录（macOS 为 ~/.workbuddy-ai/skills/）。${keepPlugin}已有同名技能时先备份，按 README 或 SKILL.md 补齐依赖。装好后确认 WorkBuddy 已识别，并告诉我怎么调用。`,
+      `。${checkout}将含 SKILL.md 和随附文件的完整技能目录装到 WorkBuddy 用户级技能目录（macOS 为 ~/.workbuddy-ai/skills/）。${layout}已有同名技能时先备份，按 README 或 SKILL.md 补齐依赖。装好后确认 WorkBuddy 已识别，并告诉我怎么调用。`,
     );
   } else {
     url.textContent = skillInstallSource(skill);
     prompt.replaceChildren(
       `帮我安装 ${skill.id} 这个 Skill：`, url,
-      `。请保留整个文件夹（SKILL.md 和随附文件），装好后告诉我怎么用。${keepPlugin}`,
+      `。请安装 SKILL.md 和随附文件，已有安装时先备份。${layout}装好后告诉我怎么用。`,
     );
   }
 
   const packageNote = dialog.querySelector("#quick-package-note");
-  const installNote = source.archive || isWorkBuddy ? source.installNote : "";
+  const installNote = source.archive || source.pluginFolder || isWorkBuddy ? source.installNote : "";
   packageNote.hidden = !installNote;
   packageNote.textContent = installNote ?? "";
 
@@ -186,9 +192,12 @@ function openQuickStart(skill) {
   dialog.querySelector("#quick-detail-page").href = skillDetailUrl(skill);
 
   const { archive, pluginFolder } = sources[skill.source];
+  const layout = skillLayoutNote(skill);
   const archiveUrl = skillArchiveUrl(skill);
   const folder = extractedSkillFolder(skill);
-  dialog.querySelector("#quick-workbuddy-repack").hidden = Boolean(archive);
+  dialog.querySelector("#quick-workbuddy-repack").hidden = Boolean(archive || pluginFolder);
+  dialog.querySelector("#quick-workbuddy-plugin").hidden = !pluginFolder;
+  workBuddyImport.querySelector("summary").textContent = pluginFolder ? "手动安装（含共享脚本）" : "手动安装（上传 ZIP）";
   dialog.querySelector("#quick-workbuddy-direct").hidden = !archive;
   for (const link of dialog.querySelectorAll(".quick-archive")) {
     link.href = archiveUrl;
@@ -201,12 +210,8 @@ function openQuickStart(skill) {
     rename.textContent = `将文件夹名改为 ${skill.id}。`;
   }
   for (const note of dialog.querySelectorAll(".quick-plugin-note")) {
-    note.hidden = !pluginFolder;
-    const inWorkBuddy = Boolean(note.closest("#quick-workbuddy"));
-    note.textContent = !pluginFolder ? ""
-      : inWorkBuddy
-        ? `注意：这个 Skill 要用 ${pluginFolder} 里的共享脚本，单独上传后部分功能可能用不了。更稳妥的是在 Claude Code 里用插件命令安装。`
-        : `请同时保留完整的 ${pluginFolder} 插件目录和共享脚本。`;
+    note.hidden = !layout;
+    note.textContent = layout;
   }
   manualInstall.open = false;
   workBuddyImport.open = false;
@@ -272,4 +277,14 @@ if (previousDetail) {
     if (linkedAgent) linkedAgent.checked = true;
     openQuickStart(linkedQuickStart);
   }
+}
+
+const slideButtons = document.querySelectorAll(".slide-switch button");
+for (const button of slideButtons) {
+  button.addEventListener("click", () => {
+    for (const choice of slideButtons) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+      document.getElementById(choice.getAttribute("aria-controls")).hidden = choice !== button;
+    }
+  });
 }

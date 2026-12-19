@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
   <meta name="description" content="给留学生的 GitHub 学习 Skill 目录。查看课件翻译、课程笔记、主动复习、论文研究和数学建模的用法及安装教程。">
-  <meta name="theme-color" content="#F6F3EA">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="留学工具箱 · GitHub 学习 Skill 目录">
   <meta property="og:description" content="按你用的工具安装学习 Skill，查看课件、建模和论文检索案例。">
   <meta property="og:type" content="website">
@@ -13,9 +13,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>留学工具箱 · GitHub 学习 Skill 目录</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=c18b5aab">
-  <script src="skill-data.js?v=bd7647dc" defer></script>
-  <script src="catalog.js?v=89a64fa5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=f2c96cc8">
+  <script src="skill-data.js?v=a1e427be" defer></script>
+  <script src="catalog.js?v=f15d3864" defer></script>
+  <script src="navigation.js?v=0f3602a4" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:image" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/assets/og-cover.png">
@@ -25,51 +26,46 @@
   <header class="site-header" id="top">
     <div class="shell header-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2.8-2.1-5.5-2.3-8.5-1v12c3-1.3 5.7-1.1 8.5 1 2.8-2.1 5.5-2.3 8.5-1V6c-3-1.3-5.7-1.1-8.5 1Z"></path><path d="M12 7v12"></path></svg></span>
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="36" height="36">
         <span>留学工具箱</span>
       </a>
-      <nav class="home-nav" aria-label="网站导航">
+      <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="网站导航" hidden><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#close"></use></svg></button>
+      <nav id="site-menu" aria-label="网站导航">
         <a href="#catalog">Skill 目录</a>
-        <a href="#examples">案例</a>
-        
+        <a href="#examples">学习案例</a>
+        <a href="install.html">安装教程</a>
+        <a href="#about">关于本站</a>
       </nav>
+      <a class="author" href="https://github.com/zhy-ai0626" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#external"></use></svg></a>
     </div>
   </header>
 
   <main>
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">从英文课件<br><em>到考前自测</em></h1>
-        <p class="hero-description">先把英文课件翻成同页双语版，再整理成讲义，最后做模拟题。这里也有论文检索和数学建模工具。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#catalog">浏览 Skills</a>
-          
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">从英文课件<br><em>到考前自测<svg viewbox="0 0 340 20" preserveaspectratio="none" aria-hidden="true"><path fill="#ffcb4b" d="M2 14Q156-9 337 9L327 16Q152 4 6 20Z"></path></svg></em></h1>
+          <p class="hero-description">把英文课件翻成双语版，整理成讲义，再生成自测题和闪卡。这里也有论文研究与数学建模工具。</p>
+          <div class="hero-actions">
+            <a class="button browse" href="#catalog"><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#grid"></use></svg>浏览 Skills</a>
+            <a class="button button-plain showcase-action" href="#examples">查看案例 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
+          </div>
         </div>
+        <img class="hero-art" src="assets/study-book.svg" width="620" height="400" alt="" fetchpriority="high">
       </div>
-      <figure class="hero-media">
-        <div class="slide-pair">
-          <img src="assets/demo/demo-subnet-mask-en.webp" width="2000" height="1125" alt="子网掩码英文原页，用二进制位区分网络与主机。" fetchpriority="high">
-          <img src="assets/demo/demo-subnet-mask-zh.webp" width="2000" height="1125" alt="同一页子网掩码课件，在英文说明下逐条补充中文。">
-        </div>
-        <figcaption class="hero-steps">
-          <a href="skill.html?skill=courseware-learning-flow#courseware">英文课件</a><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
-          <a href="skill.html?skill=pptx-add-zh-translation#courseware">同页双语</a><svg aria-hidden="true" viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg>
-          <a href="skill.html?skill=ingest-lecture#courseware">讲义与自测</a>
-        </figcaption>
-      </figure>
     </section>
 
     <section class="directory" id="catalog" aria-labelledby="catalog-title">
       <div class="shell">
         <div class="catalog-heading">
-          <div>
+          <div class="catalog-title">
             <h2 id="catalog-title">Skill 目录</h2>
-            <p>按任务筛选。「快速上手」提供安装步骤，「查看详情」展示用法和已有案例。</p>
+            <span id="result-count" role="status" aria-live="polite"></span>
           </div>
           <label class="search">
             <svg aria-hidden="true" viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4 4"></path></svg>
             <span class="sr-only">搜索技能</span>
-            <input type="search" id="search" placeholder="搜索双语课件、Obsidian、建模…" autocomplete="off">
+            <input type="search" id="search" placeholder="搜索名称、用途或关键词…" autocomplete="off">
           </label>
         </div>
         <div class="directory-layout">
@@ -85,7 +81,7 @@
           </div>
           </div>
           <div class="catalog-results">
-          <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+
         <div class="skill-grid" id="skill-grid"></div>
         <div class="empty" id="empty" hidden>
           <h3>没找到匹配的 Skill</h3>
@@ -98,7 +94,38 @@
       </div>
     </section>
 
-    <section class="examples shell" id="examples" aria-labelledby="examples-title">
+    <section class="examples shell" id="examples" aria-labelledby="slides-title">
+      <div class="slide-demo">
+        <div>
+          <h2 id="slides-title">第二年为什么多了 2.50 元？</h2>
+          <p>本金 1,000 元，年利率 5%，每年计息一次。跟着这页自编的金融学课件，从读懂单利和复利到自己算一遍。</p>
+          <div class="slide-switch" role="group" aria-label="切换案例步骤">
+            <button aria-pressed="false" aria-controls="original">英文原页</button>
+            <button aria-pressed="true" aria-controls="bilingual">双语版</button>
+            <button aria-pressed="false" aria-controls="notes">讲义</button>
+            <button aria-pressed="false" aria-controls="practice">自测题</button>
+          </div>
+          <a class="case-link" href="skill.html?skill=courseware-learning-flow#courseware">查看完整流程与下载文件 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
+        </div>
+        <a id="original" href="assets/demo/finance-interest-en.webp" target="_blank" rel="noopener" hidden><img src="assets/demo/finance-interest-en.webp" width="1440" height="810" loading="lazy" alt="查看单利与复利英文课件大图"></a>
+        <a id="bilingual" href="assets/demo/finance-interest-bilingual.webp" target="_blank" rel="noopener"><img src="assets/demo/finance-interest-bilingual.webp" width="1440" height="810" loading="lazy" alt="查看单利与复利双语课件大图"></a>
+        <article id="notes" class="case-page" hidden>
+          <h3>利息算在哪笔钱上？</h3>
+          <p>第一年都赚 50 元。第二年，单利仍按最初的 1,000 元计息，复利则把第一年的利息也算进本金。</p>
+          <p>单利（Simple interest）<br><strong>1,000 × 5% = 50 元</strong></p>
+          <p>复利（Compound interest）<br><strong>1,050 × 5% = 52.50 元</strong></p>
+          <p>多出的 2.50 元，正是第一年的 50 元利息又赚的 5%。</p>
+        </article>
+        <article id="practice" class="case-page" hidden>
+          <h3>如果年利率改成 10% 呢？</h3>
+          <p>把 1,000 元存两年，年利率固定，每年计息一次，中途不存取。两种算法分别能拿回多少钱？</p>
+          <details>
+            <summary>查看答案与解析</summary>
+            <p>单利每年赚 100 元，两年后共 1,200 元。复利第二年赚 1,100 × 10% = 110 元，两年后共 1,210 元。</p>
+            <p>相差的 10 元来自第一年的 100 元利息。</p>
+          </details>
+        </article>
+      </div>
       <div class="catalog-heading">
         <div>
           <h2 id="examples-title">学习笔记案例</h2>
@@ -215,8 +242,9 @@
           <ol id="quick-workbuddy-repack">
             <li><a class="quick-archive">下载仓库 ZIP</a>。</li>
             <li>解压后找到 <code class="quick-source-path"></code>。<span class="quick-rename" hidden></span></li>
-            <li>把这个 Skill 文件夹单独压缩成 ZIP，在 WorkBuddy「技能」里上传。</li>
+            <li>按下方说明整理文件夹后，单独压缩成 ZIP，在 WorkBuddy「技能」里上传。</li>
           </ol>
+          <p id="quick-workbuddy-plugin" hidden><a class="quick-archive">下载仓库 ZIP</a>，解压后将 <code class="quick-source-path"></code> 放入 WorkBuddy 的 skills/ 目录（macOS 为 ~/.workbuddy-ai/skills/），再复制下方共享文件。</p>
           <p id="quick-workbuddy-direct" hidden><a class="quick-archive">下载 Skill ZIP</a>，然后在 WorkBuddy「技能」里上传这个文件。</p>
           <p class="quick-note quick-plugin-note" hidden></p>
         </details>
@@ -261,6 +289,7 @@
   <template id="skill-card">
     <article class="skill-card">
       <div class="card-top">
+        <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#file"></use></svg></span>
         <h3 class="card-name"></h3>
         <span class="card-id" lang="en"></span>
         <span class="card-category"></span>

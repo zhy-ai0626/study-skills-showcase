@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#afc4ff"/></pattern>
+    <path id="star" d="M0-15Q2-2 13 0 2 2 0 15-2 2-13 0-2-2 0-15Z"/>
+    <path id="page" d="M92 76Q196 50 304 108Q404 50 516 77L503 293Q397 270 304 325Q208 268 104 293Z"/>
+  </defs>
+  <path fill="#dee7ff" d="M65 247C38 172 112 95 219 104S362-1 480 46 581 230 526 297 382 355 261 345 93 328 65 247Z"/>
+  <path fill="url(#dots)" d="M51 209h133v110H51zM405 35h111v95H405z"/>
+  <ellipse cx="319" cy="346" rx="227" ry="15" fill="#d2ddfe"/>
+  <g stroke="#284592" stroke-width="2.6">
+    <!-- A folded paper plane and its flight path -->
+    <path d="M15 204C-5 145 84 118 85 147S18 143 45 104Q62 80 114 69" stroke="#6284e3" stroke-width="2.5" stroke-dasharray="6 8"/>
+    <path d="m97 51 105-34-48 72-18-25Z" fill="white"/>
+    <path d="m136 64 66-47-76 40 1 24Z" fill="#87aaff"/>
+    <path d="m127 81 9-17 7 10Z" fill="#466bea"/>
+    <g transform="rotate(-6 304 213)">
+      <!-- Cloth hardcover, page edges, and bookmark -->
+      <path d="M76 98Q190 75 304 128Q422 69 533 98Q541 100 540 108L529 321Q528 330 518 329Q403 310 324 354Q305 370 283 354Q198 310 86 330Q77 331 76 322L65 109Q64 100 76 98Z" fill="#365fdf"/>
+      <path d="m82 114 9 200q104-21 199 32h28q86-50 199-32l11-200" fill="#bacdfd"/>
+      <use href="#page" transform="translate(0 14)" fill="#eef4ff"/>
+      <use href="#page" transform="translate(0 7)" fill="white"/>
+      <path d="M366 299v61l16-14 16 6v-66Z" fill="#ff8059"/>
+      <use href="#page" fill="#fffefa"/>
+      <path d="M303 110Q289 99 272 96L277 307 303 323Z" fill="#e5ecff" stroke="none"/>
+      <path d="M304 108v217M314 117l-1 190" stroke="#9ab1ee" stroke-width="2"/>
+      <path d="M304 108v217"/>
+      <path d="m163 68 1 53 13-10 13 12-1-53Z" fill="#ffc647"/>
+      <g transform="matrix(1 .09 .05 1 122 127)">
+        <path d="M0 22q42-9 124-2" stroke="#ffdf74" stroke-width="17"/>
+        <text x="1" y="20" fill="#223e89" stroke="none" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="30">Interest</text>
+        <path d="M3 48q55-7 134 2M4 63q61-7 110 0M5 78q58-6 128 1" stroke="#a8bce8" stroke-width="5"/>
+        <path d="M26 131h107M26 131V95" stroke="#9caeda"/>
+        <path d="M30 129 127 108" stroke="#16a891" stroke-width="4"/>
+        <path d="M30 129Q91 119 127 90" stroke="#4f78ee" stroke-width="4"/>
+        <circle cx="127" cy="90" r="5" fill="#ffcb4b" stroke-width="2"/>
+      </g>
+      <g transform="matrix(1 -.14 -.03 1 338 127)">
+        <path d="M2 14q58-10 108-3" stroke="#a9ebda" stroke-width="17"/>
+        <text x="4" y="15" fill="#203f90" stroke="none" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="bold" font-size="22">单利与复利</text>
+        <path d="M3 41q48-6 135-2M3 56q47-6 116-3" stroke-width="5" stroke="#a8bce8"/>
+        <g fill="#edf3ff" stroke="#678ae6" stroke-width="2">
+          <rect y="80" width="17" height="17" rx="3"/><rect y="109" width="17" height="17" rx="3"/><rect y="138" width="17" height="17" rx="3"/>
+        </g>
+        <path d="m3 85 6 6 13-16M3 114l6 6 13-16" stroke="#2559db" stroke-width="4"/>
+        <path d="M32 86q36-5 78-3M32 115q30-4 60-3M32 144l46-3" stroke="#a8bce8" stroke-width="5"/>
+      </g>
+      <path d="m498 115 38 2q5 0 5 5l-1 16q0 5-5 5l-38-2Z" fill="#ff906c"/>
+      <path d="m496 151 38 2q5 0 5 5l-1 16q0 5-5 5l-38-2Z" fill="#97e3dc"/>
+    </g>
+    <!-- Translation cards -->
+    <g transform="rotate(-11 104 253)">
+      <rect x="49" y="205" width="81" height="76" rx="15" fill="#375fdf"/>
+      <path d="m66 260 17-39 16 39m-26-12h20" stroke="white" stroke-width="5.5"/>
+    </g>
+    <g transform="rotate(8 140 283)">
+      <rect x="101" y="245" width="78" height="75" rx="15" fill="#9de7d9"/>
+      <path d="m138 258 4 6m-25 5h46m-11 1q-6 22-32 32m7-24q11 19 33 24" stroke-width="5"/>
+    </g>
+    <!-- Two-tone pencil -->
+    <g transform="translate(428 276) rotate(36)">
+      <path d="M-18-203h36v161L0 0l-18-42Z" fill="#ffda66"/>
+      <path d="M5-199h12v156L7-33Z" fill="#ffa044" stroke="none"/>
+      <path d="M-9-191v136" stroke="#fffbcd" stroke-width="4"/>
+      <path d="m-18-42 11 3 8-5 7 5 10-3L0 0Z" fill="#ffefd6"/>
+      <path d="M-6-14H6L0 0Z" fill="#284592"/>
+      <path d="M-18-210v-20q0-12 12-12H6q12 0 12 12v20Z" fill="#ff8667"/>
+      <path d="M-18-219h36v19h-36Z" fill="#edf4ff"/>
+      <path d="M-18-210h36" stroke="#859fda"/>
+    </g>
+    <g fill="#ffce4d" stroke-width="2">
+      <use href="#star" transform="translate(278 50) scale(1.2)"/>
+      <use href="#star" transform="translate(60 335)"/>
+      <use href="#star" transform="translate(585 222) scale(1.1)"/>
+    </g>
+    <path d="m565 342 10 10m-4-29 18 4m-44 19 3 12M340 47v13m-6-7h12" stroke="#7294ff" stroke-width="4"/>
+    <circle cx="27" cy="226" r="4" fill="#8cb4ff" stroke="none"/>
+    <circle cx="244" cy="363" r="5" fill="#6989ee" stroke="none"/>
+  </g>
+</svg>

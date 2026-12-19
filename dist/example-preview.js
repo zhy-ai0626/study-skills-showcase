@@ -71,7 +71,8 @@
     });
 
     update();
-    const observer = new ResizeObserver(update);
+    // 展开按钮会改变外层布局，等下一帧再改高度，避免重复触发同一轮尺寸观察。
+    const observer = new ResizeObserver(() => requestAnimationFrame(update));
     observer.observe(preview);
   });
 

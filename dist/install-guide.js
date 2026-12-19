@@ -32,9 +32,8 @@ function mountInstallGuide(container) {
     document.querySelector("#selected-category").textContent = skill.featured ? "整套流程" : categories[skill.category];
     document.querySelector("#selected-description").textContent = skill.description;
     const source = sources[skill.source];
-    const packaging = source.pluginFolder
-      ? `请保留 ${source.pluginFolder} 和共享脚本，并按 README 配置插件及依赖。`
-      : "如果需要手动上传，请准备只包含该 Skill 的 ZIP。";
+    const layout = skillLayoutNote(skill);
+    const packaging = layout || "如果需要手动上传，请准备只包含该 Skill 的 ZIP。";
     prompt.textContent = `请从 ${skillInstallSource(skill)} 把 ${skill.id} 安装到我当前使用的 Agent，保留 SKILL.md 和随附文件，并告诉我怎么调用。${packaging}`;
     status.textContent = "";
 
@@ -70,9 +69,7 @@ function mountInstallGuide(container) {
     archive.textContent = source.archive ? "下载 Skill ZIP" : "下载仓库 ZIP";
     archive.toggleAttribute("download", Boolean(source.archive));
     folder.textContent = extractedSkillFolder(skill);
-    folderNote.textContent = source.pluginFolder
-      ? `，同时保留完整的 ${source.pluginFolder} 插件目录和共享脚本。`
-      : `，保留整个文件夹，并确认文件夹名为 ${skill.id}。`;
+    folderNote.textContent = `，将它复制到 Agent 的 skills/ 目录下，文件夹名为 ${skill.id}。${layout}`;
   };
 }
 

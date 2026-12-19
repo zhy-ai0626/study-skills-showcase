@@ -24,7 +24,7 @@ const sources = {
       {
         label: "用 Git 下载",
         agents: [],
-        command: "git clone https://github.com/zhy-ai0626/pdf_translate.git",
+        command: "git clone https://github.com/zhy-ai0626/pdf_translate.git\ngit -C pdf_translate checkout --detach f64d3d8927022a0605ccd43806ba975115ccfd10",
         detail: "复制整个 pptx-add-zh-translation 文件夹。仓库推荐 Codex 和 DeepSeek Harness 放到 ~/.agents/skills/，Claude Code 放到 ~/.claude/skills/。WorkBuddy 也可在客户端上传单个 Skill 的 ZIP。",
       },
     ],
@@ -70,6 +70,7 @@ const sources = {
     ],
   },
   cumcm: {
+    skipNestedSkills: true,
     repo: "zhy-ai0626/shumoskill",
     ref: "0947526da184fecea9b1345507c226f54193ed71",
     folder: null,
@@ -78,13 +79,14 @@ const sources = {
       {
         label: "用 Git 下载",
         agents: [],
-        command: "git clone https://github.com/zhy-ai0626/shumoskill.git cumcm-abc",
-        detail: "把整个 cumcm-abc 文件夹放到你使用的 Agent 的技能目录。",
+        command: "git clone https://github.com/zhy-ai0626/shumoskill.git cumcm-abc\ngit -C cumcm-abc checkout --detach 0947526da184fecea9b1345507c226f54193ed71",
+        detail: "按下方说明复制仓库到技能目录。",
       },
     ],
     installNote: "安装及调用名称以仓库根目录的 SKILL.md 为准。渲染论文时再按仓库说明配置 Pandoc 和 TeX。",
   },
   mcm: {
+    skipNestedSkills: true,
     repo: "zhy-ai0626/meisai_skill",
     ref: "5057ad820b3e76a61ddfd97cd1073de4c0131367",
     folder: null,
@@ -94,7 +96,7 @@ const sources = {
       {
         label: "用 Git 下载",
         agents: [],
-        command: "git clone https://github.com/zhy-ai0626/meisai_skill.git mcm-icm",
+        command: "git clone https://github.com/zhy-ai0626/meisai_skill.git mcm-icm\ngit -C mcm-icm checkout --detach 5057ad820b3e76a61ddfd97cd1073de4c0131367",
         detail: "把整个 mcm-icm 文件夹放到你使用的 Agent 的技能目录。",
       },
     ],
@@ -116,7 +118,7 @@ const sources = {
         detail: "安装后重启 Claude Code，再从 Obsidian 知识库根目录启动。"
       }
     ],
-    installNote: "这三个 Skill 共用插件脚本。处理课件或习题文件时，按 README 的 Script dependencies 安装依赖。手动配置时保留整个 claudesidian-notes 插件目录及其中的 shared 文件。"
+    installNote: "Claude Code 可直接安装整个插件。手动安装时还要复制共享文件，处理课件前按 README 的 Script dependencies 安装依赖。"
   },
   scientific: {
     repo: "K-Dense-AI/scientific-agent-skills",
@@ -1105,6 +1107,18 @@ function skillInstallSource(skill) {
   // Resolve against the page being viewed, so each deployment points at its own copy of the ZIP.
   if (archive) return new URL(archive, document.baseURI).href;
   return skillSourceUrl(skill, { pinned: true });
+}
+
+// 解压后的布局与 SKILL.md 中的相对路径一致，避免只复制单个目录。
+function skillLayoutNote(skill) {
+  const source = sources[skill.source];
+  if (source.pluginFolder) {
+    return `把 ${source.pluginFolder}shared/ 复制到与 skills/ 同级的位置，确认从 ${skill.id}/ 可访问 ../../shared/scripts/ 和 ../../shared/assets/。已有同名文件时先核对版本，勿直接覆盖。单独上传 Skill ZIP 会缺少共享文件。`;
+  }
+  if (source.skipNestedSkills) {
+    return `复制时跳过仓库内的 skills/ 子目录，使用根目录的 SKILL.md，避免重复加载。其余文件保留在 ${skill.id}/ 下。`;
+  }
+  return "";
 }
 
 function skillDetailUrl(skill) {
