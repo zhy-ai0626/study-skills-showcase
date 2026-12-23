@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=f2c96cc8">
   <link rel="stylesheet" href="detail-examples.css?v=24b7366f">
-  <script src="skill-data.js?v=a1e427be" defer></script>
+  <script src="skill-data.js?v=c7f08611" defer></script>
   <script src="skill-detail.js?v=3ccc89ac" defer></script>
   <script src="canvas-preview.js?v=77124a3a" defer></script>
   <script src="example-preview.js?v=85ccd7e1" defer></script>
@@ -791,8 +791,59 @@ Network (AND)  10.24.56.0        00001010.00011000.00111000.00000000</code></pre
     <a class="example-download" href="examples/demo-network-lecture.md" download>下载完整讲义笔记（.md）</a>
   </template>
 
-  <template id="example-ingest-tutorial">
-    <p>早期案例已从历史中移除，现行案例见最新版本。</p>
+  <template id="example-ingest-tutorial" data-example-label="自编练习案例">
+    <h3 class="example-title">自编练习：给图书馆按需求划分子网</h3>
+    <div class="example-panels example-panels-result">
+      <div class="example-panel">
+        <h4>原题</h4>
+        <p lang="en">A campus library is given the block <code>10.24.8.0/22</code>. Four networks are needed: reader Wi-Fi (400 hosts), staff office (100 hosts), printers (25 hosts) and a router-to-router link (2 addresses). Allocate from the lowest address, largest network first. Give each network the smallest block that fits, keeping its own network and broadcast addresses. State the network address and prefix, usable range and broadcast address of each network. How many addresses are left?</p>
+      </div>
+      <div class="example-panel example-output">
+        <h4>Problem 1</h4>
+        <article class="note-preview">
+          <p><strong>中文翻译</strong>　校图书馆分到地址块 <code>10.24.8.0/22</code>，要划出四个网络：读者 Wi-Fi 400 台主机、员工办公室 100 台、打印机 25 台、两台路由器之间的链路 2 个地址。从最低地址开始，按从大到小的顺序分配，每个网络取够用的最小地址块，并各自保留网络地址和广播地址。写出每个网络的网络地址与前缀、可用范围和广播地址。最后还剩多少个地址？</p>
+          <p class="note-h2">关键公式</p>
+          <table class="note-table">
+            <thead><tr><th scope="col">公式</th><th scope="col">含义</th><th scope="col">本题用途</th></tr></thead>
+            <tbody>
+              <tr><td>2<sup>h</sup>-2 ≥ N</td><td>h 个主机位要放得下 N 台主机</td><td>求每个网络最小的 h</td></tr>
+              <tr><td>p=32-h</td><td>主机位和前缀长度互补</td><td>由 h 得到前缀</td></tr>
+              <tr><td>2<sup>h</sup></td><td>每块占用的地址数</td><td>确定下一块从哪里开始</td></tr>
+            </tbody>
+          </table>
+          <p><strong>已知条件</strong>　母网 <code>/22</code> 有 2<sup>10</sup>=1024 个地址，范围是 <code>10.24.8.0</code>–<code>10.24.11.255</code>。</p>
+          <p class="note-h2">分步解题</p>
+          <ol>
+            <li><strong>求每块的大小。</strong>主机数加 2，再向上取到 2 的幂：402 取 512（<code>/23</code>），102 取 128（<code>/25</code>），27 取 32（<code>/27</code>），4 取 4（<code>/30</code>）。</li>
+            <li><strong>从低到高排列。</strong>先放大块，四块依次从 <code>10.24.8.0</code>、<code>10.24.10.0</code>、<code>10.24.10.128</code>、<code>10.24.10.160</code> 开始。</li>
+            <li><strong>写可用范围。</strong>每块的第一个地址是网络地址，最后一个是广播地址，中间的才能分给主机。</li>
+            <li><strong>验算。</strong>已用 512+128+32+4=676 个，剩 1024-676=348 个。直接数剩下的地址：92+256=348 个，两种算法一致。</li>
+          </ol>
+          <aside class="callout" data-callout="summary">
+            <p class="callout-title">答案</p>
+            <table class="note-table">
+              <thead><tr><th scope="col">网络</th><th scope="col">网络地址与前缀</th><th scope="col">可用范围</th><th scope="col">广播地址</th><th scope="col">可用地址数</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">读者 Wi-Fi</th><td>10.24.8.0/23</td><td>10.24.8.1–10.24.9.254</td><td>10.24.9.255</td><td>510</td></tr>
+                <tr><th scope="row">员工办公室</th><td>10.24.10.0/25</td><td>10.24.10.1–10.24.10.126</td><td>10.24.10.127</td><td>126</td></tr>
+                <tr><th scope="row">打印机</th><td>10.24.10.128/27</td><td>10.24.10.129–10.24.10.158</td><td>10.24.10.159</td><td>30</td></tr>
+                <tr><th scope="row">路由器链路</th><td>10.24.10.160/30</td><td>10.24.10.161–10.24.10.162</td><td>10.24.10.163</td><td>2</td></tr>
+              </tbody>
+            </table>
+            <p>还剩 348 个地址。</p>
+          </aside>
+          <details class="callout" data-callout="warning">
+            <summary class="callout-title">易错点</summary>
+            <p><code>/23</code> 横跨第三字节的 8 和 9。<code>10.24.8.255</code> 和 <code>10.24.9.0</code> 都在 Wi-Fi 网络中间，是可以分给主机的普通地址，广播地址只有 <code>10.24.9.255</code>。</p>
+          </details>
+          <details class="callout" data-callout="note" lang="en">
+            <summary class="callout-title">English Concise Answer</summary>
+            <p>Wi-Fi 10.24.8.0/23, staff 10.24.10.0/25, printers 10.24.10.128/27, router link 10.24.10.160/30. They use 512 + 128 + 32 + 4 = 676 of 1024 addresses, so 348 are left.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+    <a class="example-download" href="examples/demo-ipv4-tutorial.md" download>下载两道题的完整题解（.md）</a>
   </template>
 
   <template id="example-distill-principles">

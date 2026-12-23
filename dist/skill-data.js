@@ -296,8 +296,8 @@ const skills = [
     use: "做习题或刷往年卷时，希望看到规范的分步推导、核对官方答案并查漏补缺。",
     input: "习题 PDF、Word（.doc/.docx）或图片，附课程代码与相关讲次。",
     output: "一份 T## 笔记，含公式速查、原题截图、逐题推导、验算和知识盲区。",
-    prompt: "用 ingest-tutorial 解这份习题里的子网划分与分片题。每题附原题截图、分步计算和最后一步验算，折叠易错点。",
-    keywords: "tutorial 习题 考卷 题解 subnetting 子网划分 验算 cst309",
+    prompt: "用 ingest-tutorial 解这份 IPv4 练习里的子网划分与分片题。每题附原题、中文翻译、分步计算和最后一步验算，折叠易错点。",
+    keywords: "tutorial 习题 考卷 题解 subnetting 子网划分 验算",
     highlights: {
       tagline: "解习题与考卷，按固定版式输出教学解答与验算",
       strengths: [
