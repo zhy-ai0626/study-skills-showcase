@@ -50,6 +50,11 @@
 html { scrollbar-color: var(--edge) var(--paper); caret-color: var(--navy); }
 body { margin: 0; color: var(--ink); background: var(--paper); font: var(--fs-base)/var(--leading) var(--font-body); }
 button, input, select, textarea { font: inherit; }
+/* Safari 会把原生下拉框压成 23px 高，并忽略内边距和圆角，所以自己画箭头。别处给下拉框设底色要用 background-color，否则箭头会消失。 */
+select:not([multiple]) { appearance: none; -webkit-appearance: none; padding-inline-end: 2.25rem; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: right 17px center, right 12px center; background-size: 6px 6px; background-repeat: no-repeat; }
+select:disabled { opacity: .6; cursor: not-allowed; }
+/* 高对比度模式会去掉背景图，换回系统自带的箭头。 */
+@media (forced-colors: active) { select:not([multiple]) { appearance: auto; -webkit-appearance: auto; background-image: none; } }
 button, summary { cursor: pointer; }
 a { color: var(--navy); text-underline-offset: var(--underline); }
 a:hover { text-decoration-thickness: .12em; }
@@ -192,7 +197,7 @@ article.platform-guide > h3 { margin: 0; font-size: var(--fs-lg); }
 .platform-guide li + li { margin-top: var(--s2); }
 .platform-guide p, .platform-guide li { color: var(--ink-2); }
 .skill-install-panel label { display: block; margin-bottom: var(--s2); font-size: var(--fs-sm); font-weight: 600; }
-.skill-install-panel select { max-width: 100%; min-height: var(--target); padding: var(--s2) var(--s5) var(--s2) var(--s3); border: 1px solid var(--edge); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 400 var(--fs-base)/var(--leading) var(--font-body); }
+.skill-install-panel select { max-width: 100%; min-height: var(--target); padding: var(--s2) 2.25rem var(--s2) var(--s3); border: 1px solid var(--edge); border-radius: var(--radius); background-color: var(--paper); color: var(--ink); font: 400 var(--fs-base)/var(--leading) var(--font-body); }
 .selected-entry { margin-top: var(--s2); }
 .selected-entry .card-description { flex-basis: 100%; margin-block: var(--s1) 0; }
 .prompt, .quick-panel, .install-commands pre, .install-archives { border: var(--hairline); border-radius: var(--radius); background: var(--tint); padding: var(--s3); }
