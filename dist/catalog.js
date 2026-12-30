@@ -288,3 +288,11 @@ for (const button of slideButtons) {
     }
   });
 }
+
+const flipCard = document.getElementById("flip-card");
+flipCard?.addEventListener("click", () => {
+  const back = flipCard.getAttribute("aria-pressed") !== "true";
+  flipCard.setAttribute("aria-pressed", String(back));
+  flipCard.children[0].hidden = back;
+  flipCard.children[1].hidden = !back;
+});

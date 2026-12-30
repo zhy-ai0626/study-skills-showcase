@@ -14,8 +14,9 @@
   <title>留学工具箱 · GitHub 学习 Skill 目录</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=69adf101">
+  <link rel="stylesheet" href="home.css?v=0d5f53ea">
   <script src="skill-data.js?v=c7f08611" defer></script>
-  <script src="catalog.js?v=f15d3864" defer></script>
+  <script src="catalog.js?v=7cea0900" defer></script>
   <script src="navigation.js?v=0f3602a4" defer></script>
 <link rel="canonical" href="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
   <meta property="og:url" content="https://liuxue-skills-showcase.moderntoast8.chatgpt.site/">
@@ -31,10 +32,10 @@
       </a>
       <button class="menu-button" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="网站导航" hidden><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#close"></use></svg></button>
       <nav id="site-menu" aria-label="网站导航">
-        <a href="#catalog">Skill 目录</a>
+        <a href="./" aria-current="page">首页</a>
         <a href="#examples">学习案例</a>
+        <a href="#catalog">Skill 目录</a>
         <a href="install.html">安装教程</a>
-        <a href="#about">关于本站</a>
       </nav>
       <a class="author" href="https://github.com/zhy-ai0626" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#external"></use></svg></a>
     </div>
@@ -44,14 +45,64 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <h1 id="hero-title">从英文课件<br><em>到考前自测<svg viewbox="0 0 340 20" preserveaspectratio="none" aria-hidden="true"><path fill="#ffcb4b" d="M2 14Q156-9 337 9L327 16Q152 4 6 20Z"></path></svg></em></h1>
-          <p class="hero-description">把英文课件翻成双语版，整理成讲义，再生成自测题和闪卡。这里也有论文研究与数学建模工具。</p>
+          <h1 id="hero-title">把英文课件<br>变成<em>好懂的讲义<svg viewbox="0 0 340 20" preserveaspectratio="none" aria-hidden="true"><path fill="#ffcb4b" d="M2 14Q156-9 337 9L327 16Q152 4 6 20Z"></path></svg></em></h1>
+          <p class="hero-description">从中英对照到整理笔记，再用自测题和闪卡巩固所学。</p>
           <div class="hero-actions">
             <a class="button browse" href="#catalog"><svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#grid"></use></svg>浏览 Skills</a>
-            <a class="button button-plain showcase-action" href="#examples">查看案例 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
+            <a class="button button-plain showcase-action" href="#examples">查看生成示例 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
           </div>
         </div>
         <img class="hero-art" src="assets/study-book.svg" width="620" height="400" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="shell study-example" id="examples" aria-labelledby="slides-title">
+      <div class="example-heading">
+        <h2 id="slides-title">一份课件，四种学法</h2>
+        <div class="slide-switch" role="group" aria-label="切换案例">
+          <button aria-pressed="true" aria-controls="notes">中文讲义</button>
+          <button aria-pressed="false" aria-controls="bilingual">双语翻译</button>
+          <button aria-pressed="false" aria-controls="practice">自测题</button>
+          <button aria-pressed="false" aria-controls="flash-demo">闪卡</button>
+        </div>
+      </div>
+      <div class="slide-demo">
+        <a id="original" href="assets/demo/finance-interest-en.webp" target="_blank" rel="noopener">
+          <span>英文原课件 <span>放大查看</span></span>
+          <img src="assets/demo/finance-interest-en.webp" width="1440" height="810" loading="lazy" alt="单利与复利英文课件">
+        </a>
+        <div class="example-result">
+        <article id="bilingual" class="case-page" hidden>
+          <h3>Simple and Compound Interest</h3>
+          <p>Simple interest uses the original principal each year.<br>单利每年都按最初的本金计算。</p>
+          <p>Compound interest uses the opening balance each year.<br>复利按每年年初的余额计算。</p>
+          <a class="case-link" href="assets/demo/finance-interest-bilingual.webp" target="_blank" rel="noopener">查看本地版的同页双语效果</a>
+        </article>
+        <article id="flash-demo" class="case-page" hidden>
+          <button type="button" id="flip-card" aria-pressed="false">
+            <span>复利每年按什么金额计算利息？</span>
+            <span hidden>每年年初的余额，包含之前累积的利息。</span>
+            <small>点击翻转</small>
+          </button>
+        </article>
+        <article id="notes" class="case-page">
+          <h3>第二年为什么多了 2.50 元？</h3>
+          <p>第一年都赚 50 元。第二年，单利仍按最初的 1,000 元计息，复利则把第一年的利息也算进本金。</p>
+          <p>单利（Simple interest）<br><strong>1,000 × 5% = 50 元</strong></p>
+          <p>复利（Compound interest）<br><strong>1,050 × 5% = 52.50 元</strong></p>
+          <p>多出的 2.50 元，正是第一年的 50 元利息又赚的 5%。</p>
+        </article>
+        <article id="practice" class="case-page" hidden>
+          <h3>如果年利率改成 10% 呢？</h3>
+          <p>把 1,000 元存两年，年利率固定，每年计息一次，中途不存取。两种算法分别能拿回多少钱？</p>
+          <details>
+            <summary>查看答案与解析</summary>
+            <p>单利每年赚 100 元，两年后共 1,200 元。复利第二年赚 1,100 × 10% = 110 元，两年后共 1,210 元。</p>
+            <p>相差的 10 元来自第一年的 100 元利息。</p>
+          </details>
+        </article>
+        <a class="case-link" href="skill.html?skill=courseware-learning-flow#courseware">查看完整流程与下载文件 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
+        </div>
       </div>
     </section>
 
@@ -94,38 +145,7 @@
       </div>
     </section>
 
-    <section class="examples shell" id="examples" aria-labelledby="slides-title">
-      <div class="slide-demo">
-        <div>
-          <h2 id="slides-title">第二年为什么多了 2.50 元？</h2>
-          <p>本金 1,000 元，年利率 5%，每年计息一次。跟着这页自编的金融学课件，从读懂单利和复利到自己算一遍。</p>
-          <div class="slide-switch" role="group" aria-label="切换案例步骤">
-            <button aria-pressed="false" aria-controls="original">英文原页</button>
-            <button aria-pressed="true" aria-controls="bilingual">双语版</button>
-            <button aria-pressed="false" aria-controls="notes">讲义</button>
-            <button aria-pressed="false" aria-controls="practice">自测题</button>
-          </div>
-          <a class="case-link" href="skill.html?skill=courseware-learning-flow#courseware">查看完整流程与下载文件 <svg class="icon" aria-hidden="true"><use href="assets/study-icons.svg#arrow"></use></svg></a>
-        </div>
-        <a id="original" href="assets/demo/finance-interest-en.webp" target="_blank" rel="noopener" hidden><img src="assets/demo/finance-interest-en.webp" width="1440" height="810" loading="lazy" alt="查看单利与复利英文课件大图"></a>
-        <a id="bilingual" href="assets/demo/finance-interest-bilingual.webp" target="_blank" rel="noopener"><img src="assets/demo/finance-interest-bilingual.webp" width="1440" height="810" loading="lazy" alt="查看单利与复利双语课件大图"></a>
-        <article id="notes" class="case-page" hidden>
-          <h3>利息算在哪笔钱上？</h3>
-          <p>第一年都赚 50 元。第二年，单利仍按最初的 1,000 元计息，复利则把第一年的利息也算进本金。</p>
-          <p>单利（Simple interest）<br><strong>1,000 × 5% = 50 元</strong></p>
-          <p>复利（Compound interest）<br><strong>1,050 × 5% = 52.50 元</strong></p>
-          <p>多出的 2.50 元，正是第一年的 50 元利息又赚的 5%。</p>
-        </article>
-        <article id="practice" class="case-page" hidden>
-          <h3>如果年利率改成 10% 呢？</h3>
-          <p>把 1,000 元存两年，年利率固定，每年计息一次，中途不存取。两种算法分别能拿回多少钱？</p>
-          <details>
-            <summary>查看答案与解析</summary>
-            <p>单利每年赚 100 元，两年后共 1,200 元。复利第二年赚 1,100 × 10% = 110 元，两年后共 1,210 元。</p>
-            <p>相差的 10 元来自第一年的 100 元利息。</p>
-          </details>
-        </article>
-      </div>
+    <section class="examples shell" aria-labelledby="examples-title">
       <div class="catalog-heading">
         <div>
           <h2 id="examples-title">学习笔记案例</h2>
