@@ -232,7 +232,7 @@ const skills = [
     input: "课程 PPTX 或 PDF，可提供英文原稿或 pptx-add-zh-translation 产出的双语版。推荐双语版，方便沿用课件的术语译法。请注明课程代码、周次与讲次。",
     output: "一份结构化的 L## 笔记，含知识结构图、公式代入、常见坑与重命名课件插图，并同步更新课程索引。",
     prompt: "用 ingest-lecture 整理【双语课件文件名】，课程 NET101 第 1 周 L01。术语沿用课件里的中文译法，保留子网掩码计算图，更新课程索引。",
-    keywords: "lecture 讲义 课件 pptx pdf mineru 课程笔记 cst309",
+    keywords: "lecture 讲义 课件 pptx pdf mineru 课程笔记 网络",
     highlights: {
       tagline: "把课件转为讲透优先的知识块笔记，保留原图",
       strengths: [
@@ -282,7 +282,7 @@ const skills = [
         "习题集或历年考卷的做题推导（请使用 ingest-tutorial）",
         "学术论文整理（请使用 ingest-paper）"
       ],
-      license: "仓库未声明",
+      license: "原插件 MIT，修改版仓库未声明",
       author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
     }
   },
@@ -347,7 +347,7 @@ const skills = [
         "代做需提交并计入平时成绩的正式课后作业（触发学术诚信拦截）",
         "纯课件讲义整理（请使用 ingest-lecture）"
       ],
-      license: "仓库未声明",
+      license: "原插件 MIT，修改版仓库未声明",
       author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
     }
   },
@@ -361,8 +361,8 @@ const skills = [
     use: "结课或期末总复习时，想把几十个零散公式按公理与推导关系串成一张知识图谱。",
     input: "课程全部 L## 笔记及相关 Tutorial，说明课程代码。",
     output: "一份 _principles.md，含根本起点、推导树、双语符号表和带编号的公式索引。",
-    prompt: "用 distill-principles 把 CST309 计算机网络全部讲义读薄。提炼根本公理、绘制推导树，并生成带编号的公式索引总览。",
-    keywords: "principles 第一原理 推导树 公式索引 复习 读薄 cst309",
+    prompt: "用 distill-principles 把 NET101 计算机网络全部讲义读薄。提炼根本公理、绘制推导树，并生成带编号的公式索引总览。",
+    keywords: "principles 第一原理 推导树 公式索引 复习 读薄 网络",
     highlights: {
       tagline: "把课程讲义浓缩为第一原理、推导树与公式索引",
       strengths: [
@@ -412,7 +412,7 @@ const skills = [
         "刚学第 1 讲、缺乏全课程素材时的单节课笔记整理",
         "需要详尽背景故事或大量例题推演的长篇教材"
       ],
-      license: "仓库未声明",
+      license: "原插件 MIT，修改版仓库未声明",
       author: "zhy-ai0626（基于 iZHENGjy 的 claudesidian-notes）"
     }
   },

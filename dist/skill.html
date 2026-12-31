@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=69adf101">
   <link rel="stylesheet" href="detail-examples.css?v=24b7366f">
-  <script src="skill-data.js?v=c7f08611" defer></script>
+  <script src="skill-data.js?v=154bc93f" defer></script>
   <script src="skill-detail.js?v=3ccc89ac" defer></script>
   <script src="canvas-preview.js?v=77124a3a" defer></script>
   <script src="example-preview.js?v=85ccd7e1" defer></script>
@@ -846,52 +846,43 @@ Network (AND)  10.24.56.0        00001010.00011000.00111000.00000000</code></pre
     <a class="example-download" href="examples/demo-ipv4-tutorial.md" download>下载两道题的完整题解（.md）</a>
   </template>
 
-  <template id="example-distill-principles">
-    <h3 class="example-title">将 9 讲网络笔记蒸馏为第一原理与推导树</h3>
+  <template id="example-distill-principles" data-example-label="自编节选样稿">
+    <h3 class="example-title">把一讲网络笔记整理成原理与推导</h3>
     <div class="example-panels example-panels-result">
       <div class="example-panel">
-        <h4>输入讲次清单（L00–L04C 共 9 讲）</h4>
-        <ol class="example-states" aria-label="输入讲次清单">
-          <li>L00 课程说明与学习路线</li>
-          <li>L01 网络入门（第一部分）</li>
-          <li>L01B 网络入门（第二部分）</li>
-          <li>L02 物理层与信道极限</li>
-          <li>L03 链路层（上）与介质访问</li>
-          <li>L03B 链路层（下）无线局域网</li>
-          <li>L04 网络层（上）IP 地址与子网</li>
-          <li>L04B 网络层（下）IP 与 ICMP</li>
-          <li>L04C 网络层（第三部分）路由</li>
+        <h4>输入：示意课程 NET101 的讲义</h4>
+        <ol class="example-states" aria-label="讲义里的知识块">
+          <li>协议分层与封装</li>
+          <li>分组交换与电路交换</li>
+          <li>IPv4 子网掩码与 CIDR</li>
         </ol>
-        <p>计算机网络体系建立在物理信号限制、统计复用分组交换、分层抽象以及层次化拓扑四个根本公理之上。</p>
+        <p>这是一份节选样稿，参照这个 Skill 的写法手工编写，不是运行结果。它只覆盖一讲自编讲义，没有按完整模板展开。真实使用时，把一门课的全部讲义一起交给它。</p>
+        <p>三条根本起点：分层封装、资源有限、地址分两段。后面的公式都从这里推出来。</p>
       </div>
       <div class="example-panel example-output">
-        <h4>第一原理与推导节选</h4>
+        <h4>原理与推导节选</h4>
         <article class="note-preview">
-          <p class="note-h1">§4 层次化子网划分与 MTU 分片推导</p>
-          <p>本章由层次化寻址公理 (1.7) 及分层封装公理 (1.6) 派生。</p>
-          <p class="note-h2">§4.1 子网借位与可用主机容量</p>
-          <p>给定前缀长度为 p 的无分类网段（CIDR），地址空间按 32 位全长细分。</p>
+          <p class="note-h1">§4 从地址分两段推出子网划分</p>
           <p><strong>推导</strong>：</p>
           <ol>
-            <li>剩余主机位数为 32 - p。</li>
-            <li>该网段所覆盖的连续 IP 地址总块大小为 2<sup>32-p</sup>：<p><code>B = 2<sup>32-p</sup> (4.1)</code></p></li>
-            <li>扣除全 0 网络地址与全 1 广播地址两个特殊保留项，实际可用主机数为：<p><code>N<sub>usable</sub> = 2<sup>32-p</sup> - 2 = B - 2 (4.2)</code></p></li>
-            <li>若需将前缀为 p 的网络划分为至少 K 个子网，需向主机位借取 b 位，借位数由对数向上取整决定：<p><code>b = ⌈log<sub>2</sub> K⌉ (4.3)</code></p></li>
+            <li>前缀占 p 位，剩下的主机位是 32 - p 位，所以一个地址块的大小是：<p><code>B = 2<sup>32-p</sup> (4.1)</code></p></li>
+            <li>主机位全 0 是网络地址，全 1 是广播地址，都不能分给主机。p ≤ 30 时可用主机数是：<p><code>N = 2<sup>32-p</sup> - 2 (4.2)</code></p></li>
+            <li>要把这一块平均分成至少 K 个子网，需要借的主机位数和新前缀是：<p><code>b = ⌈log<sub>2</sub> K⌉，p′ = p + b (4.3)</code></p></li>
           </ol>
-          <p>此时新子网前缀扩展为 p<sub>new</sub> = p + b。</p>
+          <p><strong>代入算一次</strong>：把 <code>10.24.56.0/24</code> 分成至少 5 个子网，要借 3 位，新前缀是 <code>/27</code>，得到 8 个子网，每个有 30 个可用主机地址。</p>
           <p class="note-h2">§6 公式索引</p>
           <table class="note-table">
-            <thead><tr><th scope="col">主题</th><th scope="col">公式编号</th><th scope="col">物理意义与核心规则</th><th scope="col">出处</th></tr></thead>
+            <thead><tr><th scope="col">主题</th><th scope="col">编号</th><th scope="col">用来做什么</th><th scope="col">出处</th></tr></thead>
             <tbody>
-              <tr><td>寻址与子网</td><td>(4.1)</td><td>CIDR 子网地址区块总容量</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
-              <tr><td>寻址与子网</td><td>(4.2)</td><td>子网实际可用主机数（扣除网络与广播）</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T07_ip_subnetting_ensp</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
-              <tr><td>寻址与子网</td><td>(4.3)</td><td>划分 K 个子网需借取的主机位数</td><td><span class="wikilink">L04_ip_address</span>, <span class="wikilink">T09_tutorial3_ipv4_subnetting_fragmentation</span></td></tr>
+              <tr><td>寻址与子网</td><td>(4.1)</td><td>一个地址块有多少地址</td><td><span class="wikilink">demo-network-lecture</span></td></tr>
+              <tr><td>寻址与子网</td><td>(4.2)</td><td>一个子网能放多少台主机</td><td><span class="wikilink">demo-network-lecture</span></td></tr>
+              <tr><td>寻址与子网</td><td>(4.3)</td><td>分成 K 个子网要借几位</td><td>由 (4.1) 推出</td></tr>
             </tbody>
           </table>
         </article>
       </div>
     </div>
-    <a class="example-download" href="examples/cst309-principles.md" download>下载课程原理总览（.md）</a>
+    <a class="example-download" href="examples/demo-network-principles.md" download>下载原理总览样稿（.md）</a>
   </template>
 
   <template id="example-paper-lookup">
